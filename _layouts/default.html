@@ -7,7 +7,7 @@
 <meta name="description" content="{{ site.description }}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
-<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="alternate" type="text/plain" title="llms.txt" href="{{ '/llms.txt' | relative_url }}">
 </head>
 {% assign idx = 0 %}{% for path in site.header_pages %}{% if path == page.path %}{% assign idx = forloop.index %}{% endif %}{% endfor %}
@@ -104,7 +104,7 @@
   document.querySelector('#lcd-count + small').textContent = rules.length ? 'rules here' : 'rules';
   // the ruler: one bar per rule; the playhead follows the scroll like Bitwig's follows the transport
   marks.forEach(function (r, i) {
-    var t = document.createElement('a'); t.className = 'tick'; t.href = '#' + (r.el.querySelector ? (r.el.querySelector('h3') || r.el).id : '');
+    var t = document.createElement('a'); t.className = 'rtick'; t.href = '#' + (r.el.querySelector ? (r.el.querySelector('h3') || r.el).id : '');
     t.style.left = (i / marks.length * 100) + '%'; t.textContent = rules.length ? r.id : (i + 1);
     ruler.appendChild(t);
   });

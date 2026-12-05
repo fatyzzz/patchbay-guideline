@@ -66,8 +66,8 @@ svg { width: 15px; height: 15px; fill: currentColor; }
 /* timeline ruler with one bar per rule */
 .ruler { position: sticky; top: 58px; z-index: 5; height: 24px; background: var(--insp); border-bottom: 1px solid #0e0e0e;
   background-image: repeating-linear-gradient(90deg, transparent 0 24px, #2a2a2a 24px 25px); }
-.tick { position: absolute; top: 0; bottom: 0; padding: 3px 0 0 5px; border-left: 1px solid #555; font-size: 11px; color: var(--text); }
-.tick:hover { color: #fff; text-decoration: none; background: #262626; }
+.rtick { position: absolute; top: 0; bottom: 0; padding: 3px 0 0 5px; border-left: 1px solid #555; font-size: 11px; color: var(--text); }
+.rtick:hover { color: #fff; text-decoration: none; background: #262626; }
 .playhead { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px solid var(--bright); pointer-events: none; z-index: 2; opacity: .55; }
 .playhead::before { content: ""; position: absolute; top: 0; left: -6px; border: 6px solid transparent; border-top: 8px solid var(--bright); }
 
