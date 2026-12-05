@@ -5,41 +5,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.url != "/" %}{{ page.title }} · {% endif %}{{ site.title }}</title>
 <meta name="description" content="{{ site.description }}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 <link rel="alternate" type="text/plain" title="llms.txt" href="{{ '/llms.txt' | relative_url }}">
 </head>
-<body>
+{% assign idx = 0 %}{% for path in site.header_pages %}{% if path == page.path %}{% assign idx = forloop.index %}{% endif %}{% endfor %}
+{% assign colours = "#8a8a8a,#e5c12c,#a8cc3c,#3ed3b6,#3cc3f2,#c7a6e6,#ff6524" | split: "," %}
+<body style="--track: {{ colours[idx] }}">
 <header class="transport">
-  <a class="brand" href="{{ '/' | relative_url }}"><span class="logo" aria-hidden="true"></span>Patchbay mod guideline</a>
-  <span class="tag">v0 · unofficial</span>
-  <nav class="tabs">
-    {% for path in site.header_pages %}{% assign p = site.pages | where: "path", path | first %}
-    <a href="{{ p.url | relative_url }}"{% if page.url == p.url %} class="on" aria-current="page"{% endif %}>{{ p.title }}</a>{% endfor %}
-  </nav>
-  <a class="llms" href="{{ '/llms-full.txt' | relative_url }}" title="All rules in one plain-text file">llms-full.txt</a>
+  <div class="menus">
+    <a class="brand" href="{{ '/' | relative_url }}"><span class="logo" aria-hidden="true"></span>PATCHBAY GUIDELINE</a>
+    {% assign prev = idx | minus: 1 %}{% assign next = idx | plus: 1 %}
+    {% for path in site.header_pages %}{% if forloop.index == prev %}{% assign pp = path %}{% endif %}{% if forloop.index == next %}{% assign np = path %}{% endif %}{% endfor %}
+    {% if pp %}{% assign p = site.pages | where: "path", pp | first %}{% assign prevurl = p.url %}{% elsif idx == 1 %}{% assign prevurl = "/" %}{% endif %}
+    {% if np %}{% assign p = site.pages | where: "path", np | first %}{% assign nexturl = p.url %}{% endif %}
+    <nav class="tbtns" aria-label="Previous and next page">
+      {% if prevurl %}<a class="tb" href="{{ prevurl | relative_url }}" title="Previous page" aria-label="Previous page"><svg viewBox="0 0 16 16"><path d="M3 3h2v10H3zM13 3v10L6 8z"/></svg></a>{% else %}<span class="tb off"><svg viewBox="0 0 16 16"><path d="M3 3h2v10H3zM13 3v10L6 8z"/></svg></span>{% endif %}
+      <a class="tb" href="{{ '/' | relative_url }}" title="Home" aria-label="Home"><svg viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9"/></svg></a>
+      {% if nexturl %}<a class="tb play" href="{{ nexturl | relative_url }}" title="Next page" aria-label="Next page"><svg viewBox="0 0 16 16"><path d="M4 2.5v11L13.5 8z"/></svg></a>{% else %}<span class="tb off"><svg viewBox="0 0 16 16"><path d="M4 2.5v11L13.5 8z"/></svg></span>{% endif %}
+    </nav>
+  </div>
+  <div class="display" aria-hidden="true">
+    <div class="lcd"><b id="lcd-count">37</b><small>rules</small></div>
+    <div class="lcd"><b id="lcd-pos">{{ idx }}.1.1</b><small id="lcd-sub">{{ page.title }}</small></div>
+  </div>
+  <div class="menus right">
+    <a class="menu" href="{{ '/llms.txt' | relative_url }}">LLMS.TXT</a>
+    <a class="menu" href="{{ '/llms-full.txt' | relative_url }}">LLMS-FULL.TXT</a>
+    <a class="menu" href="https://github.com/fatyzzz/patchbay-guideline">GITHUB</a>
+  </div>
 </header>
+
 <div class="frame">
-  <aside class="browser" aria-label="Rules on this page">
-    <div class="pane-title">{{ page.title }}</div>
+  <aside class="inspector" aria-label="Rules on this page">
+    <div class="sect"><span class="chev">▾</span><span id="sect-title">{{ page.title | upcase }}</span></div>
+    <div class="clipname"><i></i>{{ page.title }}</div>
     <ol id="toc"></ol>
+    <div class="sect"><span class="chev">▾</span>LEGEND</div>
+    <div class="row"><span class="lbl">Must</span><span class="fld toggle on">ON</span></div>
+    <div class="row"><span class="lbl">Should</span><span class="fld toggle">OFF</span></div>
+    <div class="row"><span class="lbl">Version</span><span class="fld">0.1.0</span></div>
+    <div class="row"><span class="lbl">Status</span><span class="fld">unofficial</span></div>
   </aside>
-  <main class="editor">
-    <div class="pane-title">{{ page.title }}</div>
+
+  <main class="arranger">
+    <div class="ruler" id="ruler" aria-hidden="true"><div class="playhead" id="playhead"></div></div>
+    <div class="trackhead"><i></i><span>{{ page.title }}</span><span class="sm"><b>S</b><b>M</b></span></div>
     <article class="content">
 {{ content }}
     </article>
-    <footer class="status">
-      Unofficial, by <a href="https://github.com/fatyzzz">fatyzzz</a>. Not by the authors of Patchbay, Patchbay Launcher or Bitwig GmbH.
+    <footer class="credits">
+      Unofficial, by <a href="https://github.com/fatyzzz">fatyzzz</a>. Not by the authors of Patchbay, Patchbay Launcher or Bitwig GmbH. Bitwig is a trademark of Bitwig GmbH.
       <a href="https://github.com/fatyzzz/patchbay-guideline/issues">Issues</a> ·
-      <a href="https://github.com/fatyzzz/patchbay-guideline/edit/main/{{ page.path }}">Edit this page</a> ·
-      <a href="{{ '/llms.txt' | relative_url }}">llms.txt</a>
+      <a href="https://github.com/fatyzzz/patchbay-guideline/edit/main/{{ page.path }}">Edit this page</a>
     </footer>
   </main>
 </div>
+
+<nav class="statusbar" aria-label="Pages">
+  <a href="{{ '/' | relative_url }}"{% if idx == 0 %} class="on" aria-current="page"{% endif %}>HOME</a>
+  {% for path in site.header_pages %}{% assign p = site.pages | where: "path", path | first %}
+  <a href="{{ p.url | relative_url }}" style="--c: {{ colours[forloop.index] }}"{% if page.url == p.url %} class="on" aria-current="page"{% endif %}>{{ p.name | remove: ".md" | upcase }}</a>{% endfor %}
+</nav>
+
 <script>
-// Each "### X1. Rule" with what follows becomes one device panel, like a device in Bitwig's chain.
 (function () {
-  var art = document.querySelector('.content'), toc = document.getElementById('toc');
+  var art = document.querySelector('.content'), toc = document.getElementById('toc'), ruler = document.getElementById('ruler');
+  var rules = [];
+  // Each "### X1. Rule" with what follows becomes one device, like a device in Bitwig's chain.
   art.querySelectorAll('h3').forEach(function (h) {
     var dev = document.createElement('section'), body = document.createElement('div');
     dev.className = 'device'; body.className = 'device-body';
@@ -47,27 +81,46 @@
     h.parentNode.insertBefore(dev, h);
     dev.appendChild(h); dev.appendChild(body);
     while (dev.nextSibling && !/^H[1-3]$/.test(dev.nextSibling.nodeName)) body.appendChild(dev.nextSibling);
-    var mark = body.querySelector('p > strong:only-child');
+    var mark = body.querySelector('p > strong:only-child'), kind = '';
     if (mark && /^(Must|Should)$/.test(mark.textContent.trim())) {
-      var kind = mark.textContent.trim().toLowerCase();
-      dev.classList.add(kind); mark.parentNode.remove();
-      var b = document.createElement('span'); b.className = 'badge ' + kind; b.textContent = kind; h.appendChild(b);
+      kind = mark.textContent.trim().toLowerCase(); dev.classList.add(kind); mark.parentNode.remove();
     }
-    if (m) {
-      h.innerHTML = '<span class="rid">' + m[1] + '</span><span class="rname">' + m[2] + '</span>' + (h.querySelector('.badge') ? h.querySelector('.badge').outerHTML : '');
-      var li = document.createElement('li');
-      li.innerHTML = '<a href="#' + h.id + '"><span class="rid">' + m[1] + '</span>' + m[2] + '</a>' + (dev.classList.contains('must') ? '<i class="dot"></i>' : '');
-      toc.appendChild(li);
-    }
+    if (!m) return;
+    h.innerHTML = '<span class="power" title="' + (kind || '') + '"></span><span class="rid">' + m[1] + '</span><span class="rname">' + m[2] + '</span>' +
+      (kind ? '<span class="badge ' + kind + '">' + kind + '</span>' : '');
+    var li = document.createElement('li');
+    li.innerHTML = '<a href="#' + h.id + '"><span class="lbl">' + m[2] + '</span><span class="fld' + (kind === 'must' ? ' must' : '') + '">' + m[1] + '</span></a>';
+    toc.appendChild(li);
+    rules.push({ id: m[1], el: dev, li: li });
   });
-  // pages without rules list their sections instead
-  if (!toc.children.length) art.querySelectorAll('h2, h4').forEach(function (h) {
-    var li = document.createElement('li'); li.className = h.nodeName === 'H4' ? 'sub' : 'sec';
-    li.innerHTML = '<a href="#' + h.id + '">' + h.textContent + '</a>'; toc.appendChild(li);
+  var secs = [];
+  if (!rules.length) art.querySelectorAll('h2').forEach(function (h) {
+    var li = document.createElement('li');
+    li.innerHTML = '<a href="#' + h.id + '"><span class="lbl">' + h.textContent + '</span></a>';
+    toc.appendChild(li); secs.push({ id: h.textContent, el: h, li: li });
   });
-  if (!toc.children.length) document.querySelector('.browser').classList.add('empty');
-  // checklist: tick boxes remembered in this browser
-  // GitHub Pages' kramdown turns "- [ ]" into disabled boxes; plain text "[ ]" is handled too
+  var marks = rules.length ? rules : secs;
+  document.getElementById('lcd-count').textContent = rules.length || 37;
+  document.querySelector('#lcd-count + small').textContent = rules.length ? 'rules here' : 'rules';
+  // the ruler: one bar per rule; the playhead follows the scroll like Bitwig's follows the transport
+  marks.forEach(function (r, i) {
+    var t = document.createElement('a'); t.className = 'tick'; t.href = '#' + (r.el.querySelector ? (r.el.querySelector('h3') || r.el).id : '');
+    t.style.left = (i / marks.length * 100) + '%'; t.textContent = rules.length ? r.id : (i + 1);
+    ruler.appendChild(t);
+  });
+  var pos = document.getElementById('lcd-pos'), sub = document.getElementById('lcd-sub'), ph = document.getElementById('playhead');
+  var page = pos.textContent.split('.')[0];
+  function onScroll() {
+    var max = document.documentElement.scrollHeight - innerHeight, f = max > 0 ? scrollY / max : 0;
+    ph.style.left = (f * 100) + '%';
+    var cur = -1;
+    marks.forEach(function (r, i) { if (r.el.getBoundingClientRect().top < innerHeight * 0.35) cur = i; });
+    marks.forEach(function (r, i) { r.li.classList.toggle('cur', i === cur); });
+    pos.textContent = page + '.' + (cur + 2) + '.1';
+    if (cur >= 0) sub.textContent = rules.length ? marks[cur].id + ' · ' + marks[cur].li.querySelector('.lbl').textContent : marks[cur].id;
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  // checklist tick boxes, remembered in this browser (kramdown's disabled boxes or plain "[ ]")
   art.querySelectorAll('li').forEach(function (li, i) {
     var c = li.querySelector(':scope > input[type=checkbox]'), t = li.firstChild;
     if (!c) {
