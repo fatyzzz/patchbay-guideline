@@ -1,0 +1,7 @@
+title: Patchbay mod guideline
+description: An unofficial design guideline for Patchbay mods for Bitwig Studio. Not by the authors of Patchbay or by Bitwig GmbH.
+header_pages: [place.md, data.md, look.md, input.md, words.md, checklist.md]
+exclude: [README.md, LICENSE, build-llms.py]
+defaults:
+  - scope: {path: ""}
+    values: {layout: default}

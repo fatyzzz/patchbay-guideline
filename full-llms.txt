@@ -1,0 +1,774 @@
+# Patchbay mod guideline
+
+> Unofficial design guideline for Patchbay (BML) mods for Bitwig Studio, by fatyzzz. v0 draft, one author's opinion. Source: https://fatyzzz.github.io/patchbay-guideline/
+
+
+---
+
+<!-- https://fatyzzz.github.io/patchbay-guideline/index.html -->
+
+# Patchbay mod guideline
+
+A design guideline for mods that run in Bitwig Studio through Patchbay (BML). It is about how a mod should feel
+and behave for the person using it: where it lives, what it does to the project, how it looks, what it does with
+keys and sound, and what it says about itself.
+
+It is not about how to build a mod. For that, read
+[Patchbay's SDK docs](https://github.com/shaboogen-dev/Patchbay/tree/main/docs/sdk).
+
+## Disclaimer
+
+Unofficial. Written by fatyzzz, the author of fatyzzz tools, as a v0 draft: it is one author's opinion on what
+makes a mod feel like a part of Bitwig. Not by the authors of Patchbay (shaboogen), of Patchbay Launcher
+(Marius R.) or by Bitwig GmbH. Disagree or miss a rule: open an Issue or a pull request.
+
+## The seven principles
+
+1. It lives where Bitwig would have put it. ([Where things go](https://fatyzzz.github.io/patchbay-guideline/place.html))
+2. It edits the real project. ([Project data and safety](https://fatyzzz.github.io/patchbay-guideline/data.html))
+3. Without the mod the project is the same. ([Project data and safety](https://fatyzzz.github.io/patchbay-guideline/data.html))
+4. It looks like the theme the user chose. ([Look](https://fatyzzz.github.io/patchbay-guideline/look.html))
+5. It never takes a key or the transport from Bitwig. ([Keys, mouse and sound](https://fatyzzz.github.io/patchbay-guideline/input.html))
+6. When it fails, Bitwig is stock. ([Project data and safety](https://fatyzzz.github.io/patchbay-guideline/data.html))
+7. It says honestly what was tested. ([Words, docs and releases](https://fatyzzz.github.io/patchbay-guideline/words.html))
+
+## Pages
+
+- [Where things go](https://fatyzzz.github.io/patchbay-guideline/place.html): menus, Inspector, Settings, actions, names, switches.
+- [Project data and safety](https://fatyzzz.github.io/patchbay-guideline/data.html): real data, Undo, projects without the mod, failing safely.
+- [Look](https://fatyzzz.github.io/patchbay-guideline/look.html): theme colours, fonts, contrast, layout.
+- [Keys, mouse and sound](https://fatyzzz.github.io/patchbay-guideline/input.html): shortcuts, note offs, the transport, the mouse.
+- [Words, docs and releases](https://fatyzzz.github.io/patchbay-guideline/words.html): labels, README, support table, changelog, releases, tests.
+- [Checklist](https://fatyzzz.github.io/patchbay-guideline/checklist.html): every rule as a tick box.
+
+## How to read a rule
+
+Each rule has a stable ID (P1, D3, L2, K4, W5), so it can be cited in a review or an Issue, and one mark:
+
+- **Must**: ignoring it can break a user's project or data, Bitwig itself, or another mod.
+- **Should**: taste and polish. Break it when you have a reason, and know that you did.
+
+Then come the reason, one Do, one Don't and one real example.
+
+## About the examples
+
+Every example is taken from the public
+[fatyzzz tools](https://github.com/fatyzzz/fatyzzz-tools) and says how that mod does it, not that the mod is
+finished. Those mods are a beta. The Tracker is at version 0.1.0: parts of it were checked by its offline
+self-test only, hearing its notes was confirmed through logs and not yet by ear, and Windows and Linux are
+untested. Several rules name a place where the mods themselves fall short.
+
+## Propose a change
+
+Open an Issue or a pull request at
+[fatyzzz/patchbay-guideline](https://github.com/fatyzzz/patchbay-guideline). A new rule needs the same parts as
+the others: an imperative sentence, the reason, a Do, a Don't and a real example from a public mod. Rules keep
+their IDs; a removed rule's ID is not reused.
+
+
+---
+
+<!-- https://fatyzzz.github.io/patchbay-guideline/place.html -->
+
+# Where things go
+
+A mod should feel like a part of Bitwig that was always there. That starts with where the user finds it. How to
+build any of this is in [Patchbay's SDK docs](https://github.com/shaboogen-dev/Patchbay/tree/main/docs/sdk); this
+page is only about where things go.
+
+The examples show how the fatyzzz mods do it today. They are a beta, not proof that a rule is fully met.
+
+### P1. Put it where Bitwig keeps it
+
+**Should**
+
+Users look where Bitwig keeps things of that kind: a menu, the Inspector, a Settings section, the Commander, a
+mode list. A separate window is the last resort.
+
+- **Do:** add to the place that already holds the same kind of control.
+- **Don't:** open your own window when Bitwig has a home for it.
+
+**Example:** [fatyzzz Stretch](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-slice) adds F-Beats to
+the Inspector's stretch Mode menu. [fatyzzz Tempo](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tempo)
+has its Tempo changes row in Settings > Behavior > Audio import. The
+[Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) is a panel in Bitwig's lower panel
+with a bottom-bar button.
+
+### P2. Use the frameworks for shared surfaces
+
+**Must**
+
+Bitwig builds its actions, menus, Settings pages, Inspector, panels and notifications once. Two mods that patch
+the same builder break each other; the frameworks let them share it.
+
+- **Do:** register through the framework. See
+  [Using the frameworks](https://github.com/shaboogen-dev/Patchbay/blob/main/docs/sdk/frameworks.md).
+- **Don't:** add a hook of your own on something a framework already covers.
+
+**Example:** the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) gets its panel,
+actions and settings through the frameworks; its mod.json declares no hooks of its own. Not every mod follows yet:
+fatyzzz Chords and Transients still hook Inspector block building themselves, which the Inspector framework covers.
+
+### P3. Put mod rows below Bitwig rows
+
+**Should**
+
+Bitwig's layout is muscle memory. A mod that pushes in between Bitwig's rows, or reorders them, moves things the
+user finds by position.
+
+- **Do:** add after Bitwig's own entries and leave their order alone.
+- **Don't:** reorder, rename or hide Bitwig's UI to make room.
+
+**Example:** the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) button comes after
+Detail Editor, Devices and Mixer in the bottom bar. The
+[fatyzzz Transients](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-transients) block sits at the end
+of the audio event Inspector.
+
+### P4. Register only actions that work on their own
+
+**Should**
+
+Every registered action shows up in Settings > Shortcuts and in the Commander. A control that only makes sense
+inside your panel is noise there.
+
+- **Do:** register what is useful from anywhere; keep the rest as keys and controls of the panel.
+- **Don't:** register one action per button.
+
+**Example:** the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) has dozens of keys
+but registers three actions: Step Audition, Step Audition All Tracks and Stop All Notes. Show Tracker comes from
+the Panels framework.
+
+### P5. Prefix action IDs and never change them
+
+**Must**
+
+Bitwig stores a user's shortcut under the action's ID. A changed ID silently drops the shortcut, and an ID
+without a prefix can collide with another mod's.
+
+- **Do:** start every ID with your mod ID, hyphens as underscores (`my_mod_…`), and treat it as frozen once
+  released. See [Using the frameworks](https://github.com/shaboogen-dev/Patchbay/blob/main/docs/sdk/frameworks.md).
+- **Don't:** rename an ID to tidy up. Change the label instead.
+
+**Example:** the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) uses
+`fatyzzz_tracker_step_audition`, `fatyzzz_tracker_step_audition_all` and `fatyzzz_tracker_panic`. It is at its
+first release, so "never change" is a promise here, not a record.
+
+### P6. Name the mod as Area then what it does
+
+**Should**
+
+The part before the colon tells the user, and a launcher's list, which part of Bitwig the mod changes.
+
+- **Do:** name it `Area: What it does`, where the area is a place in Bitwig: Piano Roll, Audio Editor, Arranger.
+  See [What a BML mod is](https://github.com/shaboogen-dev/Patchbay/blob/main/docs/sdk/mods.md).
+- **Don't:** lead with your brand or a version number.
+
+**Example:** the fatyzzz mods break this: "Piano Roll: fatyzzz Tracker" and "Audio Editor: fatyzzz Tempo" put
+the brand right after the colon. The
+[Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) does set its `area` field.
+
+### P7. Make every feature switchable
+
+**Must**
+
+A user must be able to get stock Bitwig back without uninstalling. Tools for developers must not run on a normal
+user's machine at all.
+
+- **Do:** give each feature a switch; off means Bitwig's own behaviour. Ship developer tools switched off.
+- **Don't:** leave part of a feature active while it is off.
+
+**Example:** in [fatyzzz Tempo](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tempo), switching off
+"Use fatyzzz tempo detection for audio files" gives Bitwig's detection back.
+[fatyzzz Devtools](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-devtools) does nothing until the
+developer creates a marker file.
+
+
+---
+
+<!-- https://fatyzzz.github.io/patchbay-guideline/data.html -->
+
+# Project data and safety
+
+The project belongs to the user and will outlive your mod. Most rules on this page are Must: ignoring them loses
+notes, breaks Undo or takes Bitwig down.
+
+The examples show how the fatyzzz mods do it today. They are a beta, not proof that a rule is fully met.
+
+### D1. Edit the real project data
+
+**Must**
+
+A private copy drifts from what Bitwig plays, saves and undoes. If the mod works on the clip's own notes and
+markers, there is nothing to keep in sync.
+
+- **Do:** read and write the clip's real notes, warp markers and automation.
+- **Don't:** keep a second model of the music and write it back later.
+
+**Example:** the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) edits the open
+clip's notes directly, so the piano roll shows the same thing.
+[fatyzzz Tempo](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tempo) writes ordinary warp markers and
+tempo automation.
+
+### D2. Make one user action one Undo step
+
+**Must**
+
+Users trust Undo to take back exactly what they just did. Several steps for one key press, or none, breaks that
+trust.
+
+- **Do:** put everything one action changes into a single step, also the part that arrives late.
+- **Don't:** leave half an action behind after one Undo.
+
+**Example:** a MIDI file import in the
+[Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) is one Undo step.
+[fatyzzz Tempo](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tempo) adds a tempo that arrives after
+the import to the import's own step, while that is still the latest one.
+
+### D3. Keep the project playable without the mod
+
+**Must**
+
+Projects are shared and outlive mods. What plays must not depend on the mod being installed, and should sound
+the same.
+
+- **Do:** store only what Bitwig understands. Keep view state on your side, where losing it is harmless.
+- **Don't:** save anything a stock Bitwig cannot open.
+
+**Example:** the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) keeps rows per beat
+and column layout in its own settings; the notes are plain notes. An honest exception: F-Beats in
+[fatyzzz Stretch](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-slice) opens anywhere as a stock
+mode but sounds different there, and its README says so.
+
+### D4. Never show as saved what is not saved
+
+**Must**
+
+If the screen shows something the project does not hold, the user loses it on reload and has no idea why.
+
+- **Do:** show only what is really in the project. Say in words what a one-off command did.
+- **Don't:** keep labels or values on screen that live only in memory.
+
+**Example:** an Fx command in the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker)
+runs once when typed. The cells then show the notes and values it produced and the status line names it. The
+command text is not kept, because a clip stores notes, not commands.
+
+### D5. Never destroy neighbouring data
+
+**Must**
+
+Bitwig holds one note per key at a time and cuts whatever a new note overlaps. An edit that ignores this deletes
+notes the user never touched.
+
+- **Do:** make room first. Test the edges: same pitch, overlap, clip end, odd grids.
+- **Don't:** leave it to Bitwig to resolve overlaps.
+
+**Example:** in the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) a new note ends
+before the next note of its pitch, and a note whose transposed pitch would overlap another note there is not moved.
+This is checked by its offline self-test, not by a full live pass.
+
+### D6. Keep settings and state in the mod data folder
+
+**Should**
+
+Patchbay gives each mod a data folder that survives updates and is right on every OS. A path built by hand is
+wrong somewhere.
+
+- **Do:** ask Patchbay for the settings store or the folder. See
+  [What a BML mod is](https://github.com/shaboogen-dev/Patchbay/blob/main/docs/sdk/mods.md).
+- **Don't:** assemble a path from the home folder and a guess about the OS.
+
+**Example:** the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) keeps options, key
+remaps and view state in its settings store, but builds its MIDI export folder, `~/Music/fatyzzz-tracker`, by
+hand. The map cache of [fatyzzz Tempo](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tempo) also
+sits in a folder of its own.
+
+### D7. Keep callbacks short and edit after the click
+
+**Must**
+
+Callbacks run on Bitwig's UI thread: slow work freezes Bitwig. Changing the project while Bitwig is still
+handling the click or value change can leave it half updated.
+
+- **Do:** analyse in the background. Make the edit once Bitwig has finished the event. See
+  [Using the frameworks](https://github.com/shaboogen-dev/Patchbay/blob/main/docs/sdk/frameworks.md) and
+  `PianoRoll.later` in the
+  [Piano Roll framework](https://github.com/shaboogen-dev/Patchbay/blob/main/frameworks/piano-roll-framework/README.md).
+- **Don't:** decode files or wait for anything inside a callback.
+
+**Example:** [fatyzzz Chords](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-chords) runs each
+Inspector button's edit after Bitwig has finished handling the click.
+[fatyzzz Tempo](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tempo) analyses in the background and
+writes the tempo when it is ready.
+
+### D8. Guard every entry point and fall back to stock
+
+**Must**
+
+An exception that escapes your code lands in Bitwig's. A patch applied to a build you do not know can do
+anything.
+
+- **Do:** catch at every handler, log one line, carry on as stock Bitwig. On an unknown build do nothing.
+- **Don't:** retry, show dialogs or guess.
+
+**Example:** the
+[Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) handlers each catch and log one
+line, but after an error the key handler swallows the key instead of passing it on.
+[fatyzzz Engine](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-engine) checks the audio
+engine it lands in and leaves it stock on a build it does not recognise.
+
+### D9. Never ship Bitwig files
+
+**Must**
+
+Bitwig's icons, fonts and images belong to Bitwig. Copies in your zip are a licence problem and go stale with
+the next version.
+
+- **Do:** reference Bitwig's own file, or draw your own. See
+  [What a BML mod is](https://github.com/shaboogen-dev/Patchbay/blob/main/docs/sdk/mods.md).
+- **Don't:** bundle copies of Bitwig's assets.
+
+**Example:** [fatyzzz Quantize](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-quantize) declares its
+action icon as a reference to Bitwig's own quantize icon and ships no image. The
+[Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) ships only its own button icon and
+reads Bitwig's monospace font from the installed Bitwig.
+
+
+---
+
+<!-- https://fatyzzz.github.io/patchbay-guideline/look.html -->
+
+# Look
+
+The user chose a theme, a font size and a window layout. A mod that follows them looks native; one that brings
+its own looks pasted on. All rules here are Should: breaking them hurts nobody's project, only the feel.
+
+The examples show how the fatyzzz mods do it today. They are a beta, not proof that a rule is fully met.
+
+### L1. Read colours from the active theme
+
+**Should**
+
+Users pick a theme, often a third-party one. Hard-coded colours make your panel the one thing that ignores it.
+
+- **Do:** read theme colours by name at run time, with a fallback for names a theme lacks.
+- **Don't:** hard-code a dark palette and call it Bitwig's.
+
+**Example:** the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) reads the names
+theme packs use, such as "Accent (default)" and the Grey steps, or the stock theme's, such as "Knob Value Color".
+A missing colour keeps a built-in value shifted to the theme's brightness. It re-reads them while Bitwig runs.
+
+### L2. Use Bitwig fonts and follow the UI scale
+
+**Should**
+
+A different typeface or a fixed pixel size is the fastest way to look foreign, and it breaks on a scaled display.
+
+- **Do:** take fonts from Bitwig's font styles, the monospace one for grids, and derive every size from the UI
+  scale.
+- **Don't:** bundle a font or size things in fixed pixels.
+
+**Example:** the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) asks for the
+"Fixed Grid FieldFont" style, then "Console", for its grid, and sizes everything from Bitwig's UI font size. On
+Windows and Linux this is untested and the fallback may not be monospace.
+
+### L3. Use one accent and keep cursor selection and playhead apart
+
+**Should**
+
+In Bitwig the accent means active, yours to edit. If where you are, what you selected and where it plays look
+alike, the user misreads the grid.
+
+- **Do:** use one accent, and give each of the three its own shape.
+- **Don't:** add a second highlight colour for decoration.
+
+**Example:** in the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) the cursor is
+the accent colour, a selection is an accent tint behind the cells, and the playhead is a band with a gutter
+marker. Short of the rule: the EDIT frame is red and the Free playhead blue.
+
+### L4. Keep text readable on its real background
+
+**Should**
+
+Text is read on the background it is actually drawn on, in every theme. The usual target is a contrast of 4.5:1.
+
+- **Do:** measure against the real background. Choose dark or light text from how light that background is.
+- **Don't:** put white text on every coloured face.
+
+**Example:** on coloured faces the
+[Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) uses near-black or white text,
+whichever contrasts more. That is the method, not a claim that every pair in every theme reaches 4.5:1.
+
+### L5. Never show state by colour alone
+
+**Should**
+
+Colours shift between themes and not everyone sees them the same way. A mode that changes what keys do must be
+visible without them.
+
+- **Do:** pair colour with shape, text or position.
+- **Don't:** signal a mode by a tint only.
+
+**Example:** with EDIT on, the cursor of the
+[Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) becomes a filled block and the grid
+gets a frame. Without keyboard focus the cursor goes grey and the panel says in words to click it.
+
+### L6. Use Bitwig widgets and icons first
+
+**Should**
+
+Bitwig's own controls already drag, double-click, scale and follow the theme. Every control you draw has to
+learn all of that again.
+
+- **Do:** build from Bitwig's widgets through the frameworks. Draw your own only where Bitwig has none.
+- **Don't:** redraw a checkbox or number field that exists.
+
+**Example:** [fatyzzz Quantize](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-quantize) adds rows to
+Bitwig's own Quantize dialog and a block to the Note Inspector. The
+[Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) falls short: its toggles and
+number fields are hand-drawn, and clicking a field's left or right half is a gesture of its own.
+
+### L7. Keep everything reachable in a narrow panel
+
+**Should**
+
+Panels get resized and zoomed. A control that falls off the edge is gone for that user.
+
+- **Do:** when space runs out, move controls into a menu or let the content scroll. Check the smallest panel at
+  every zoom.
+- **Don't:** clip or overlap.
+
+**Example:** when the toolbar of the
+[Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) does not fit, the size field and
+the column switches leave it and stay in the right-click menu; the key list scrolls. Not solved yet: scrolling
+sideways inside one track with many columns.
+
+### L8. Show less by default
+
+**Should**
+
+A first-time user should see the core of the mod, not every option it has. The rest can wait behind a switch.
+
+- **Do:** default to the small set and make the rest opt-in.
+- **Don't:** show every column and option because it exists.
+
+**Example:** a new clip in the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker)
+shows note, velocity and delay; the Pan, Timbre, Pressure, Chance and Fx columns are switched on per track. In
+[fatyzzz Tempo](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tempo), Tempo changes is Off by default.
+
+
+---
+
+<!-- https://fatyzzz.github.io/patchbay-guideline/input.html -->
+
+# Keys, mouse and sound
+
+Keys, the transport and what comes out of the speakers are Bitwig's. A mod borrows them for a moment and gives
+them back.
+
+The examples show how the fatyzzz mods do it today. They are a beta: the Tracker's sound was confirmed through
+logs, not yet by a listening test, and Windows and Linux are untested.
+
+### K1. Leave Bitwig shortcuts alone
+
+**Must**
+
+Bitwig's keys are the user's habits and their own shortcut settings. A mod that grabs keys globally breaks both,
+and breaks other mods too.
+
+- **Do:** handle keys only while your panel has keyboard focus, pass on what you do not handle, and ship actions
+  without a default key.
+- **Don't:** bind global keys or swallow Bitwig's shortcuts.
+
+**Example:** the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) takes keys only
+after a click on the panel, other Cmd keys such as save and Undo go to Bitwig, and Show Tracker has no key until
+the user gives it one.
+
+### K2. Give every function a route without Fn
+
+**Should**
+
+Laptop keyboards have no Insert key or keypad, and on a Mac the F-keys need Fn by default. Modifier names differ
+per OS.
+
+- **Do:** give each function a second route: a plain key, a toolbar control or a menu item. Show Cmd and Option
+  on macOS, Ctrl and Alt elsewhere.
+- **Don't:** make an F-key the only way.
+
+**Example:** every F-key action of the
+[Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) also has a toolbar control, a menu
+item or a Cmd key, and its key list prints the modifier names of the OS it runs on.
+
+### K3. Name things as Bitwig names them
+
+**Should**
+
+Users compare what your mod shows with what Bitwig shows. Two names for one thing read as a bug.
+
+- **Do:** copy Bitwig's names, units and numbering.
+- **Don't:** bring another program's convention along.
+
+**Example:** the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) writes MIDI note 60
+as `C-3`, because Bitwig's piano roll calls that note C3.
+
+### K4. Guarantee a note off for every note on
+
+**Must**
+
+A hanging note is the worst thing an input mod can do in a session.
+
+- **Do:** end every note from a timer of your own that needs neither the panel visible, nor key-ups in order, nor
+  focus. Add a stop-all.
+- **Don't:** tie the note off to a key-up event alone.
+
+**Example:** the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) ends notes from its
+own timer, also while the panel is hidden, stops held notes when focus leaves, and has Stop All Notes. Hearing
+this was confirmed through logs only; the listening test is still open.
+
+### K5. Play through the track device chain
+
+**Should**
+
+The user wants to hear the sound they will get, with their instrument and their effects.
+
+- **Do:** send notes to the track so its own devices play them.
+- **Don't:** bring a private synth or a preview sample.
+
+**Example:** the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) plays typed notes
+and rows through the track's own instrument. The track does not need to be armed.
+
+### K6. Leave the transport alone
+
+**Must**
+
+Starting playback, moving the playhead or arming a track changes what the user hears and records.
+
+- **Do:** touch the transport only when that is the action the user pressed. Write down any side effect.
+- **Don't:** start Bitwig to preview something.
+
+**Example:** Enter in the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) plays a row
+while Bitwig stays stopped. In Sync mode Space is still Bitwig's play; in Free mode the Tracker uses it for its
+own playback. Enter does move Bitwig's playhead and play-start
+marker; the README lists that under Known limits.
+
+### K7. Make the mouse behave as in Bitwig
+
+**Should**
+
+Users already know how a Bitwig number field drags, what a right-click does and where to hover.
+
+- **Do:** reuse Bitwig's own drag, open a context menu on right-click, and name range and shortcut in the tooltip.
+- **Don't:** invent gestures.
+
+**Example:** a scroll in [fatyzzz Trackpad](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-trackpad)
+drives Bitwig's own value drag, so stepped parameters, ranges and automation touch behave like dragging, with one
+Undo step per gesture. The
+[Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) opens its menu on right-click, and
+its tooltips give name and key, and the column tooltips give value ranges.
+
+
+---
+
+<!-- https://fatyzzz.github.io/patchbay-guideline/words.html -->
+
+# Words, docs and releases
+
+What a mod says about itself is part of the mod: its labels, its README, its changelog and what it claims to
+have been tested on.
+
+The examples show how the fatyzzz mods do it today. They are a beta, not proof that a rule is fully met.
+
+### W1. Use plain words and helpful empty states
+
+**Should**
+
+A newcomer reads your labels long before your README. A word Bitwig does not use, or a blank panel, stops them.
+
+- **Do:** use Bitwig's terms. When there is nothing to show, say what to do next.
+- **Don't:** leave a panel empty or explain it in jargon.
+
+**Example:** with no clip the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) says
+"Click a note clip in the arranger or the launcher to edit it here." On an audio clip it says that it edits note
+clips. Its README has a Words table.
+
+### W2. Write a README a newcomer can follow
+
+**Should**
+
+The README is the manual. Someone who just ticked the mod wants to find it and try it, not learn how it works
+inside.
+
+- **Do:** in this order: where to find it in Bitwig, a first minute, settings, known limits.
+- **Don't:** open with the internals.
+
+**Example:** the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) README has Where to
+find it, First minute, Settings, Known limits and Not there yet. The README of
+[fatyzzz Tempo](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tempo) still opens with how it works.
+
+### W3. Publish an honest support table
+
+**Must**
+
+Users decide from it whether to trust a project to your mod. "Should work" is not "tested".
+
+- **Do:** per OS and Bitwig version say which it is: tested live, checked offline, or untested.
+- **Don't:** round up.
+
+**Example:** the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) README has a table
+by Bitwig version and OS: macOS 6.1.7 and 6.1.10 tested live, Windows and Linux not tested.
+[fatyzzz Engine](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-engine) marks three of its four
+platforms as included but not run live.
+
+### W4. Keep a changelog and one version number
+
+**Should**
+
+Users want to know what changed for them, and which version they have.
+
+- **Do:** keep one CHANGELOG per mod, in sentences a user understands. The version in mod.json is the version of
+  the released zip.
+- **Don't:** paste commit messages.
+
+**Example:** the changelog of [fatyzzz Tempo](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tempo)
+describes each fix as the user saw it. The packaging script names the zip from mod.json and stops when the built
+mod.json differs from the repository's. Three of the twelve mods have no changelog yet.
+
+### W5. Release one checked zip per mod
+
+**Should**
+
+One file per mod, the same for every OS, is easy to install, to verify and to roll back.
+
+- **Do:** ship one zip per mod and version, with checksums, and only after it passes Patchbay's offline check. See
+  [Building and checking a mod](https://github.com/shaboogen-dev/Patchbay/blob/main/docs/sdk/building.md).
+- **Don't:** release a build that was only tried on your machine.
+
+**Example:** each fatyzzz release has one zip per mod, the same for every OS. The build of, say,
+[fatyzzz Transients](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-transients) writes a
+SHA256SUMS.txt into the mod folder and runs the offline check.
+
+### W6. Test offline what you can and list the live checks
+
+**Should**
+
+Logic that does not need Bitwig can be tested in seconds on every build. What only Bitwig can show needs a
+written list, or nobody checks it.
+
+- **Do:** write an offline self-test for the pure logic, and a numbered live check list in the README.
+- **Don't:** call something tested because the self-test passed.
+
+**Example:** the core of the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) has a
+self-test that runs without Bitwig, and its README lists twelve live checks under Testing.
+
+
+---
+
+<!-- https://fatyzzz.github.io/patchbay-guideline/checklist.html -->
+
+# Checklist
+
+Every rule of the guideline as one line. Go through it before a release. The ID links to the rule.
+
+## Must
+
+Ignoring one of these can break a user's project or data, Bitwig itself, or another mod.
+
+**Where things go**
+
+- [ ] Shared surfaces (actions, menus, Settings, Inspector, panels, notifications) go through the frameworks, with
+  no hooks of your own on them. [P2](https://fatyzzz.github.io/patchbay-guideline/place.html#p2-use-the-frameworks-for-shared-surfaces)
+- [ ] Action IDs start with the mod's name and have not changed since release.
+  [P5](https://fatyzzz.github.io/patchbay-guideline/place.html#p5-prefix-action-ids-and-never-change-them)
+- [ ] Every feature has a switch, off is stock Bitwig, and developer tools ship switched off.
+  [P7](https://fatyzzz.github.io/patchbay-guideline/place.html#p7-make-every-feature-switchable)
+
+**Project data and safety**
+
+- [ ] The mod edits the project's real notes, markers and automation, not a copy.
+  [D1](https://fatyzzz.github.io/patchbay-guideline/data.html#d1-edit-the-real-project-data)
+- [ ] One user action is one Undo step. [D2](https://fatyzzz.github.io/patchbay-guideline/data.html#d2-make-one-user-action-one-undo-step)
+- [ ] The project opens and plays on a Bitwig without the mod.
+  [D3](https://fatyzzz.github.io/patchbay-guideline/data.html#d3-keep-the-project-playable-without-the-mod)
+- [ ] Nothing on screen looks saved that is not in the project.
+  [D4](https://fatyzzz.github.io/patchbay-guideline/data.html#d4-never-show-as-saved-what-is-not-saved)
+- [ ] No edit deletes or cuts data next to it; same pitch, overlap, clip end and odd grids are tested.
+  [D5](https://fatyzzz.github.io/patchbay-guideline/data.html#d5-never-destroy-neighbouring-data)
+- [ ] Callbacks are short, and project edits happen after Bitwig has finished the click.
+  [D7](https://fatyzzz.github.io/patchbay-guideline/data.html#d7-keep-callbacks-short-and-edit-after-the-click)
+- [ ] Every entry point is guarded; an error is one log line and stock Bitwig; an unknown build is left alone.
+  [D8](https://fatyzzz.github.io/patchbay-guideline/data.html#d8-guard-every-entry-point-and-fall-back-to-stock)
+- [ ] The zip holds no copies of Bitwig's files. [D9](https://fatyzzz.github.io/patchbay-guideline/data.html#d9-never-ship-bitwig-files)
+
+**Keys, mouse and sound**
+
+- [ ] Keys are taken only while the panel has focus, and unhandled keys go back to Bitwig.
+  [K1](https://fatyzzz.github.io/patchbay-guideline/input.html#k1-leave-bitwig-shortcuts-alone)
+- [ ] Every note on gets its note off without the panel, key-up order or focus.
+  [K4](https://fatyzzz.github.io/patchbay-guideline/input.html#k4-guarantee-a-note-off-for-every-note-on)
+- [ ] The transport, the playhead and record arm change only when the user pressed that action.
+  [K6](https://fatyzzz.github.io/patchbay-guideline/input.html#k6-leave-the-transport-alone)
+
+**Words, docs and releases**
+
+- [ ] The support table says tested live, checked offline or untested, per OS and Bitwig version.
+  [W3](https://fatyzzz.github.io/patchbay-guideline/words.html#w3-publish-an-honest-support-table)
+
+## Should
+
+Taste and polish. Break one when you have a reason.
+
+**Where things go**
+
+- [ ] The feature sits where Bitwig keeps that kind of thing. [P1](https://fatyzzz.github.io/patchbay-guideline/place.html#p1-put-it-where-bitwig-keeps-it)
+- [ ] Mod rows come after Bitwig's own, and Bitwig's UI is not reordered.
+  [P3](https://fatyzzz.github.io/patchbay-guideline/place.html#p3-put-mod-rows-below-bitwig-rows)
+- [ ] Only actions that work on their own are registered.
+  [P4](https://fatyzzz.github.io/patchbay-guideline/place.html#p4-register-only-actions-that-work-on-their-own)
+- [ ] The mod is named `Area: What it does`. [P6](https://fatyzzz.github.io/patchbay-guideline/place.html#p6-name-the-mod-as-area-then-what-it-does)
+
+**Project data and safety**
+
+- [ ] Settings and state live in the data folder Patchbay gives the mod.
+  [D6](https://fatyzzz.github.io/patchbay-guideline/data.html#d6-keep-settings-and-state-in-the-mod-data-folder)
+
+**Look**
+
+- [ ] Colours come from the active theme at run time, with a fallback.
+  [L1](https://fatyzzz.github.io/patchbay-guideline/look.html#l1-read-colours-from-the-active-theme)
+- [ ] Fonts are Bitwig's, and sizes follow the UI scale. [L2](https://fatyzzz.github.io/patchbay-guideline/look.html#l2-use-bitwig-fonts-and-follow-the-ui-scale)
+- [ ] One accent colour; cursor, selection and playhead each look different.
+  [L3](https://fatyzzz.github.io/patchbay-guideline/look.html#l3-use-one-accent-and-keep-cursor-selection-and-playhead-apart)
+- [ ] Text is readable on its real background, aiming at 4.5:1.
+  [L4](https://fatyzzz.github.io/patchbay-guideline/look.html#l4-keep-text-readable-on-its-real-background)
+- [ ] No state is shown by colour alone. [L5](https://fatyzzz.github.io/patchbay-guideline/look.html#l5-never-show-state-by-colour-alone)
+- [ ] Bitwig's widgets and icons are used before drawing your own.
+  [L6](https://fatyzzz.github.io/patchbay-guideline/look.html#l6-use-bitwig-widgets-and-icons-first)
+- [ ] Everything stays reachable in a narrow panel and at every zoom.
+  [L7](https://fatyzzz.github.io/patchbay-guideline/look.html#l7-keep-everything-reachable-in-a-narrow-panel)
+- [ ] Advanced columns and options are opt-in. [L8](https://fatyzzz.github.io/patchbay-guideline/look.html#l8-show-less-by-default)
+
+**Keys, mouse and sound**
+
+- [ ] Every function has a route without Fn, and modifier names match the OS.
+  [K2](https://fatyzzz.github.io/patchbay-guideline/input.html#k2-give-every-function-a-route-without-fn)
+- [ ] Names, units and numbering are Bitwig's. [K3](https://fatyzzz.github.io/patchbay-guideline/input.html#k3-name-things-as-bitwig-names-them)
+- [ ] Sound comes from the track's own devices. [K5](https://fatyzzz.github.io/patchbay-guideline/input.html#k5-play-through-the-track-device-chain)
+- [ ] Drags, right-click and tooltips work as in Bitwig. [K7](https://fatyzzz.github.io/patchbay-guideline/input.html#k7-make-the-mouse-behave-as-in-bitwig)
+
+**Words, docs and releases**
+
+- [ ] Labels use plain words, and an empty state says what to do next.
+  [W1](https://fatyzzz.github.io/patchbay-guideline/words.html#w1-use-plain-words-and-helpful-empty-states)
+- [ ] The README has: where to find it, a first minute, settings, known limits.
+  [W2](https://fatyzzz.github.io/patchbay-guideline/words.html#w2-write-a-readme-a-newcomer-can-follow)
+- [ ] There is a user-facing CHANGELOG, and mod.json has the version of the zip.
+  [W4](https://fatyzzz.github.io/patchbay-guideline/words.html#w4-keep-a-changelog-and-one-version-number)
+- [ ] One zip per mod, the same for every OS, with checksums, passing Patchbay's offline check.
+  [W5](https://fatyzzz.github.io/patchbay-guideline/words.html#w5-release-one-checked-zip-per-mod)
+- [ ] Pure logic has an offline self-test, and the README lists the live checks.
+  [W6](https://fatyzzz.github.io/patchbay-guideline/words.html#w6-test-offline-what-you-can-and-list-the-live-checks)
+
+## What this list is for
+
+This list is meant to become the bar for mods that a launcher shows by default: a mod that ticks every Must, and
+says which Should it skips, would be listed without a warning. That is an idea, not something in force. No
+launcher uses this list today, and nobody but its author has agreed to it.

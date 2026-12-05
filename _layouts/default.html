@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.url != "/" %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+<link rel="alternate" type="text/plain" title="llms.txt" href="{{ '/llms.txt' | relative_url }}">
+</head>
+<body>
+<header class="transport">
+  <a class="brand" href="{{ '/' | relative_url }}"><span class="logo" aria-hidden="true"></span>Patchbay mod guideline</a>
+  <span class="tag">v0 · unofficial</span>
+  <nav class="tabs">
+    {% for path in site.header_pages %}{% assign p = site.pages | where: "path", path | first %}
+    <a href="{{ p.url | relative_url }}"{% if page.url == p.url %} class="on" aria-current="page"{% endif %}>{{ p.title }}</a>{% endfor %}
+  </nav>
+  <a class="llms" href="{{ '/llms-full.txt' | relative_url }}" title="All rules in one plain-text file">llms-full.txt</a>
+</header>
+<div class="frame">
+  <aside class="browser" aria-label="Rules on this page">
+    <div class="pane-title">{{ page.title }}</div>
+    <ol id="toc"></ol>
+  </aside>
+  <main class="editor">
+    <div class="pane-title">{{ page.title }}</div>
+    <article class="content">
+{{ content }}
+    </article>
+    <footer class="status">
+      Unofficial, by <a href="https://github.com/fatyzzz">fatyzzz</a>. Not by the authors of Patchbay, Patchbay Launcher or Bitwig GmbH.
+      <a href="https://github.com/fatyzzz/patchbay-guideline/issues">Issues</a> ·
+      <a href="https://github.com/fatyzzz/patchbay-guideline/edit/main/{{ page.path }}">Edit this page</a> ·
+      <a href="{{ '/llms.txt' | relative_url }}">llms.txt</a>
+    </footer>
+  </main>
+</div>
+<script>
+// Each "### X1. Rule" with what follows becomes one device panel, like a device in Bitwig's chain.
+(function () {
+  var art = document.querySelector('.content'), toc = document.getElementById('toc');
+  art.querySelectorAll('h3').forEach(function (h) {
+    var dev = document.createElement('section'), body = document.createElement('div');
+    dev.className = 'device'; body.className = 'device-body';
+    var m = h.textContent.match(/^([A-Z]\d+)\.\s*(.*)$/);
+    h.parentNode.insertBefore(dev, h);
+    dev.appendChild(h); dev.appendChild(body);
+    while (dev.nextSibling && !/^H[1-3]$/.test(dev.nextSibling.nodeName)) body.appendChild(dev.nextSibling);
+    var mark = body.querySelector('p > strong:only-child');
+    if (mark && /^(Must|Should)$/.test(mark.textContent.trim())) {
+      var kind = mark.textContent.trim().toLowerCase();
+      dev.classList.add(kind); mark.parentNode.remove();
+      var b = document.createElement('span'); b.className = 'badge ' + kind; b.textContent = kind; h.appendChild(b);
+    }
+    if (m) {
+      h.innerHTML = '<span class="rid">' + m[1] + '</span><span class="rname">' + m[2] + '</span>' + (h.querySelector('.badge') ? h.querySelector('.badge').outerHTML : '');
+      var li = document.createElement('li');
+      li.innerHTML = '<a href="#' + h.id + '"><span class="rid">' + m[1] + '</span>' + m[2] + '</a>' + (dev.classList.contains('must') ? '<i class="dot"></i>' : '');
+      toc.appendChild(li);
+    }
+  });
+  art.querySelectorAll('h2').forEach(function (h) {
+    if (toc.children.length && !art.querySelector('h3')) return;
+    if (!art.querySelector('h3')) { var li = document.createElement('li'); li.className = 'sec'; li.innerHTML = '<a href="#' + h.id + '">' + h.textContent + '</a>'; toc.appendChild(li); }
+  });
+  if (!toc.children.length) document.querySelector('.browser').classList.add('empty');
+  // checklist: tick boxes remembered in this browser
+  // GitHub Pages' kramdown turns "- [ ]" into disabled boxes; plain text "[ ]" is handled too
+  art.querySelectorAll('li').forEach(function (li, i) {
+    var c = li.querySelector(':scope > input[type=checkbox]'), t = li.firstChild;
+    if (!c) {
+      if (!t || t.nodeType !== 3 || !/^\s*\[[ xX]\]/.test(t.nodeValue)) return;
+      t.nodeValue = t.nodeValue.replace(/^\s*\[[ xX]\]\s*/, '');
+      c = document.createElement('input'); c.type = 'checkbox';
+    }
+    var key = 'pg:' + location.pathname + ':' + i;
+    c.disabled = false; c.checked = localStorage.getItem(key) === '1';
+    c.onchange = function () { localStorage.setItem(key, c.checked ? '1' : '0'); };
+    li.classList.add('tick'); li.insertBefore(c, li.firstChild);
+  });
+})();
+</script>
+</body>
+</html>
