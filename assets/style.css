@@ -91,6 +91,8 @@ li.tick:has(input:checked) { color: var(--faint); }
   .frame { grid-template-columns: 1fr; }
   .browser { display: none; }
   .tag { display: none; }
+  .transport { flex-wrap: wrap; height: auto; padding: 8px 12px 0; row-gap: 4px; }
+  .tabs { order: 3; flex-basis: 100%; margin: 0 -12px; padding: 0 8px 6px; }
   .content { padding: 16px; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
