@@ -8,6 +8,10 @@
 - [Where things go](https://fatyzzz.github.io/patchbay-guideline/place.html): rules P1, P2, P3, P4, P5, P6, P7
 - [Project data and safety](https://fatyzzz.github.io/patchbay-guideline/data.html): rules D1, D2, D3, D4, D5, D6, D7, D8, D9
 - [Look](https://fatyzzz.github.io/patchbay-guideline/look.html): rules L1, L2, L3, L4, L5, L6, L7, L8
+- [Colour](https://fatyzzz.github.io/patchbay-guideline/colour.html): rules C1, C2, C3, C4, C5, C6, C7, C8
+- [Type](https://fatyzzz.github.io/patchbay-guideline/type.html): rules T1, T2, T3, T4, T5
+- [Metrics](https://fatyzzz.github.io/patchbay-guideline/metrics.html): rules M1, M2, M3, M4, M5, M6, M7
+- [Components](https://fatyzzz.github.io/patchbay-guideline/components.html): rules U1, U2, U3, U4, U5, U6, U7, U8, U9, U10, U11, U12, U13, U14, U15, U16, U17, U18, U19, U20, U21, U22
 - [Keys, mouse and sound](https://fatyzzz.github.io/patchbay-guideline/input.html): rules K1, K2, K3, K4, K5, K6, K7
 - [Words, docs and releases](https://fatyzzz.github.io/patchbay-guideline/words.html): rules W1, W2, W3, W4, W5, W6
 - [Checklist](https://fatyzzz.github.io/patchbay-guideline/checklist.html): rules overview

@@ -5,6 +5,9 @@ title: Look
 The user chose a theme, a font size and a window layout. A mod that follows them looks native; one that brings
 its own looks pasted on. All rules here are Should: breaking them hurts nobody's project, only the feel.
 
+The exact values are on four pages of their own: [Colour](colour.md) has the theme keys and stock values,
+[Type](type.md) the font styles, [Metrics](metrics.md) the sizes, and [Components](components.md) each control.
+
 The examples show how the fatyzzz mods do it today. They are a beta, not proof that a rule is fully met.
 
 ### L1. Read colours from the active theme
@@ -16,8 +19,8 @@ Users pick a theme, often a third-party one. Hard-coded colours make your panel 
 - **Do:** read theme colours by name at run time, with a fallback for names a theme lacks.
 - **Don't:** hard-code a dark palette and call it Bitwig's.
 
-**Example:** the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) reads the names
-theme packs use, such as "Accent (default)" and the Grey steps, or the stock theme's, such as "Knob Value Color".
+**Example:** the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) reads names of
+Bitwig's run-time theme, such as "Accent (default)", the Grey steps and "Knob Value Color".
 A missing colour keeps a built-in value shifted to the theme's brightness. It re-reads them while Bitwig runs.
 
 ### L2. Use Bitwig fonts and follow the UI scale
@@ -31,7 +34,8 @@ A different typeface or a fixed pixel size is the fastest way to look foreign, a
 - **Don't:** bundle a font or size things in fixed pixels.
 
 **Example:** the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) asks for the
-"Fixed Grid FieldFont" style, then "Console", for its grid, and sizes everything from Bitwig's UI font size. On
+"Fixed Grid FieldFont" style, then "Console", for its grid, and sizes everything from Bitwig's UI font size. Only
+"Console" is one of the 29 run-time styles; the first name exists only in the theme file. On
 Windows and Linux this is untested and the fallback may not be monospace.
 
 ### L3. Use one accent and keep cursor selection and playhead apart

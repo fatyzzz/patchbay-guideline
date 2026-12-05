@@ -4,7 +4,7 @@ Run after editing any page; both files are committed so GitHub Pages serves them
 import re, pathlib
 
 SITE = "https://fatyzzz.github.io/patchbay-guideline"
-PAGES = ["index.md", "place.md", "data.md", "look.md", "input.md", "words.md", "checklist.md"]
+PAGES = ["index.md", "place.md", "data.md", "look.md", "colour.md", "type.md", "metrics.md", "components.md", "input.md", "words.md", "checklist.md"]
 root = pathlib.Path(__file__).parent
 
 def split(path):

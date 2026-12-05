@@ -11,7 +11,7 @@
 <link rel="alternate" type="text/plain" title="llms.txt" href="{{ '/llms.txt' | relative_url }}">
 </head>
 {% assign idx = 0 %}{% for path in site.header_pages %}{% if path == page.path %}{% assign idx = forloop.index %}{% endif %}{% endfor %}
-{% assign colours = "#8a8a8a,#e5c12c,#a8cc3c,#3ed3b6,#3cc3f2,#c7a6e6,#ff6524" | split: "," %}
+{% assign colours = "#808080,#dca313,#799e18,#04ab99,#ff5d09,#dc3e76,#c07cf1,#8a90e2,#049fdb,#d4bdde,#ff8713" | split: "," %}
 <body style="--track: {{ colours[idx] }}">
 <header class="transport">
   <div class="menus">
@@ -27,7 +27,7 @@
     </nav>
   </div>
   <div class="display" aria-hidden="true">
-    <div class="lcd"><b id="lcd-count">37</b><small>rules</small></div>
+    <div class="lcd"><b id="lcd-count">79</b><small>rules</small></div>
     <div class="lcd"><b id="lcd-pos">{{ idx }}.1.1</b><small id="lcd-sub">{{ page.title }}</small></div>
   </div>
   <div class="menus right">
@@ -72,6 +72,7 @@
 <script>
 (function () {
   var art = document.querySelector('.content'), toc = document.getElementById('toc'), ruler = document.getElementById('ruler');
+  var on = document.querySelector('.statusbar .on'); if (on) on.parentNode.scrollLeft = on.offsetLeft - 40;  // ten tabs scroll on a phone
   var rules = [];
   // Each "### X1. Rule" with what follows becomes one device, like a device in Bitwig's chain.
   art.querySelectorAll('h3').forEach(function (h) {
@@ -100,7 +101,7 @@
     toc.appendChild(li); secs.push({ id: h.textContent, el: h, li: li });
   });
   var marks = rules.length ? rules : secs;
-  document.getElementById('lcd-count').textContent = rules.length || 37;
+  document.getElementById('lcd-count').textContent = rules.length || 79;
   document.querySelector('#lcd-count + small').textContent = rules.length ? 'rules here' : 'rules';
   // the ruler: one bar per rule; the playhead follows the scroll like Bitwig's follows the transport
   marks.forEach(function (r, i) {

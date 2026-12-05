@@ -37,6 +37,10 @@ makes a mod feel like a part of Bitwig. Not by the authors of Patchbay (shabooge
 - [Where things go](https://fatyzzz.github.io/patchbay-guideline/place.html): menus, Inspector, Settings, actions, names, switches.
 - [Project data and safety](https://fatyzzz.github.io/patchbay-guideline/data.html): real data, Undo, projects without the mod, failing safely.
 - [Look](https://fatyzzz.github.io/patchbay-guideline/look.html): theme colours, fonts, contrast, layout.
+- [Colour](https://fatyzzz.github.io/patchbay-guideline/colour.html): theme keys by role, the grey ladder, the accent, track colours.
+- [Type](https://fatyzzz.github.io/patchbay-guideline/type.html): font styles, case, number formats.
+- [Metrics](https://fatyzzz.github.io/patchbay-guideline/metrics.html): control heights, row pitch, insets, radii, strokes.
+- [Components](https://fatyzzz.github.io/patchbay-guideline/components.html): every stock control with size, states, keys and a live sample.
 - [Keys, mouse and sound](https://fatyzzz.github.io/patchbay-guideline/input.html): shortcuts, note offs, the transport, the mouse.
 - [Words, docs and releases](https://fatyzzz.github.io/patchbay-guideline/words.html): labels, README, support table, changelog, releases, tests.
 - [Checklist](https://fatyzzz.github.io/patchbay-guideline/checklist.html): every rule as a tick box.
@@ -342,6 +346,9 @@ reads Bitwig's monospace font from the installed Bitwig.
 The user chose a theme, a font size and a window layout. A mod that follows them looks native; one that brings
 its own looks pasted on. All rules here are Should: breaking them hurts nobody's project, only the feel.
 
+The exact values are on four pages of their own: [Colour](https://fatyzzz.github.io/patchbay-guideline/colour.html) has the theme keys and stock values,
+[Type](https://fatyzzz.github.io/patchbay-guideline/type.html) the font styles, [Metrics](https://fatyzzz.github.io/patchbay-guideline/metrics.html) the sizes, and [Components](https://fatyzzz.github.io/patchbay-guideline/components.html) each control.
+
 The examples show how the fatyzzz mods do it today. They are a beta, not proof that a rule is fully met.
 
 ### L1. Read colours from the active theme
@@ -353,8 +360,8 @@ Users pick a theme, often a third-party one. Hard-coded colours make your panel 
 - **Do:** read theme colours by name at run time, with a fallback for names a theme lacks.
 - **Don't:** hard-code a dark palette and call it Bitwig's.
 
-**Example:** the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) reads the names
-theme packs use, such as "Accent (default)" and the Grey steps, or the stock theme's, such as "Knob Value Color".
+**Example:** the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) reads names of
+Bitwig's run-time theme, such as "Accent (default)", the Grey steps and "Knob Value Color".
 A missing colour keeps a built-in value shifted to the theme's brightness. It re-reads them while Bitwig runs.
 
 ### L2. Use Bitwig fonts and follow the UI scale
@@ -368,7 +375,8 @@ A different typeface or a fixed pixel size is the fastest way to look foreign, a
 - **Don't:** bundle a font or size things in fixed pixels.
 
 **Example:** the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) asks for the
-"Fixed Grid FieldFont" style, then "Console", for its grid, and sizes everything from Bitwig's UI font size. On
+"Fixed Grid FieldFont" style, then "Console", for its grid, and sizes everything from Bitwig's UI font size. Only
+"Console" is one of the 29 run-time styles; the first name exists only in the theme file. On
 Windows and Linux this is untested and the fallback may not be monospace.
 
 ### L3. Use one accent and keep cursor selection and playhead apart
@@ -454,6 +462,1634 @@ A first-time user should see the core of the mod, not every option it has. The r
 **Example:** a new clip in the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker)
 shows note, velocity and delay; the Pan, Timbre, Pressure, Chance and Fx columns are switched on per track. In
 [fatyzzz Tempo](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tempo), Tempo changes is Off by default.
+
+
+---
+
+<!-- https://fatyzzz.github.io/patchbay-guideline/colour.html -->
+
+# Colour
+
+Bitwig holds its colours in a theme of 261 named colours that exists while it runs. A mod reads a colour by its
+key name, so it follows the theme the user chose and the contrast the user set. This page lists the keys that are
+confirmed, with their stock values. The general rule is [L1](https://fatyzzz.github.io/patchbay-guideline/look.html#l1-read-colours-from-the-active-theme); the
+rules here say which keys.
+
+## Scope
+
+Measured on Bitwig Studio 6.1.10, macOS, stock theme, in a session without theme mods. Unofficial: the values
+come from a dump of the run-time theme and from pixels of screenshots, not from Bitwig GmbH. Windows and Linux
+were not measured. A stock value is the value in the run-time theme; at the factory contrast setting it is also
+the colour on screen (see [Contrast setting](#contrast-setting)).
+
+## Keys, not hex
+
+A hex value is right for one theme at one contrast setting. A key is right for all of them.
+
+- The run-time theme has 261 colours and 29 font styles. It is defined in Bitwig's code. A mod's look-up by name
+  sees only these names.
+- `default.theme` in Bitwig's Resources folder is a second theme with partly different names. Only 164 of the 261
+  run-time names also exist there, and 91 of those have a different value. Names such as "Panel body", "On",
+  "Selection" and "Hole (dark)" exist only in the file: a mod cannot look them up.
+- "Grey 0" to "Grey 6" and "Accent (default)" exist only at run time.
+
+Evidence in the tables below:
+
+- **screen**: a pixel in a stock screenshot equals the key's value after the contrast curve of that capture.
+- **file**: `default.theme` uses the same name for that part of a widget. This says what the name means; it is
+  weaker than a pixel.
+
+## The grey ladder
+
+Seven greys, darkest first. The panels on screen are painted with them.
+
+<div class="ladder"><span style="--c:#0f0f0f">Grey 0<br>#0f0f0f</span><span style="--c:#1a1a1a">Grey 1<br>#1a1a1a</span><span style="--c:#262626">Grey 2<br>#262626</span><span style="--c:#323232">Grey 3<br>#323232</span><span style="--c:#3d3d3d">Grey 4<br>#3d3d3d</span><span style="--c:#494949">Grey 5<br>#494949</span><span style="--c:#5a5a5a">Grey 6<br>#5a5a5a</span></div>
+
+Grey 0 to Grey 5 were each matched to a pixel. Grey 6 has one match (the gap between mixer strips) and no other
+evidence.
+
+## Surfaces
+
+| Role | Key | Stock value | Evidence |
+|---|---|---|---|
+| Deepest surface: browser list, device panel behind the devices | `Grey 0` | <i class="sw" style="--c:#0f0f0f"></i>`#0f0f0f` | screen |
+| Arranger background, track and scene area | `Grey 1` | <i class="sw" style="--c:#1a1a1a"></i>`#1a1a1a` | screen |
+| Gap between panels (window showing through) | `Grey 2` | <i class="sw" style="--c:#262626"></i>`#262626` | screen |
+| Ruler, status bar, Inspector section card | `Grey 3` | <i class="sw" style="--c:#323232"></i>`#323232` | screen |
+| One point sampled in the device chain | `Grey 4` | <i class="sw" style="--c:#3d3d3d"></i>`#3d3d3d` | screen |
+| Panel frame: toolbar, Inspector header, track header, dividers | `Grey 5` | <i class="sw" style="--c:#494949"></i>`#494949` | screen |
+| Window background | `Window background` | <i class="sw" style="--c:#0f0f0f"></i>`#0f0f0f` | file; same value as Grey 0 |
+| Text field, slider track, transport display | `Display Background` | <i class="sw" style="--c:#1c1c1c"></i>`#1c1c1c` | screen |
+| Value box in the Inspector | `Grey Display Background` | <i class="sw" style="--c:#1d1d1d64"></i>`#1d1d1d64` | screen, drawn opaque |
+| Tooltip background | `Tooltip Background` | <i class="sw" style="--c:#3c3c3c"></i>`#3c3c3c` | file |
+| Unselected tab | `Color of unselected tabs` | <i class="sw" style="--c:#323232"></i>`#323232` | file |
+
+"Grey Display Background" is stored with alpha `64`, but the value box on screen equals its colour drawn opaque.
+`default.theme` gives the value box to "Display Background" instead, which is one step off on screen. Which of
+the two keys Bitwig reads there is not established.
+
+The device chain has two readings that disagree: the pixel runs next to the devices give Grey 0, and one sampled
+point in the chain gives Grey 4. Which parts each covers is not established.
+
+## Strokes
+
+| Role | Key | Stock value | Evidence |
+|---|---|---|---|
+| Outline of buttons, dropdowns, light value boxes | `Button stroke` | <i class="sw" style="--c:#282828"></i>`#282828` | screen and file |
+| Tooltip outline | `Tooltip Stroke` | <i class="sw" style="--c:#a4a4a4"></i>`#a4a4a4` | file |
+| Dark rounded sub-frame outline | `Dark Panel Sub-frame Stroke` | <i class="sw" style="--c:#383838"></i>`#383838` | file |
+| List separator | `List Separator` | <i class="sw" style="--c:#9c9c9c"></i>`#9c9c9c` | file |
+| Separator line in dark lists | `Dark tree separator` | <i class="sw" style="--c:#565656"></i>`#565656` | file |
+
+## Controls
+
+| Role | Key | Stock value | Evidence |
+|---|---|---|---|
+| Push button face | `Button background` | <i class="sw" style="--c:#3b3b3b80"></i>`#3b3b3b80` | file; does not explain the screen, see below |
+| Push button face, pressed | `Pressed button background` | <i class="sw" style="--c:#28282880"></i>`#28282880` | file |
+| View toggle, selected | `Pressed view button background` | <i class="sw" style="--c:#373737"></i>`#373737` | file |
+| Light value box (Settings) | `Field background` | <i class="sw" style="--c:#d1d1d1"></i>`#d1d1d1` | screen and file |
+| Number field value bar | `Number field bar background` | <i class="sw" style="--c:#e57e0e"></i>`#e57e0e` | file |
+| Knob value arc | `Knob Value Color` | <i class="sw" style="--c:#ff7d0f"></i>`#ff7d0f` | screen and file |
+| Knob outline | `Knob Stroke` | <i class="sw" style="--c:#232323"></i>`#232323` | file |
+| Scrollbar handle (classic) | `Scrollbar` | <i class="sw" style="--c:#787878"></i>`#787878` | file |
+| Close button hover | `Close button mouse over background` | <i class="sw" style="--c:#0000005a"></i>`#0000005a` | file |
+
+The plain button is not settled. Its face on screen is a vertical gradient that no key explains: "Button
+background" is `#3b3b3b` at half alpha and does not give the measured colour over Grey 5. Which key the button
+really uses is not established.
+
+## State
+
+| Role | Key | Stock value | Evidence |
+|---|---|---|---|
+| Lit toggle, selected segment, active view, value line | `Accent (default)` | <i class="sw" style="--c:#ff8713"></i>`#ff8713` | screen |
+| Implicit on (subtle accent) | `Implicit On (subtle)` | <i class="sw" style="--c:#e47611"></i>`#e47611` | file |
+| Text on a lit control | `Dark Text` | <i class="sw" style="--c:#000000"></i>`#000000` | screen and file |
+| Drop indicator | `Drop Indicator` | <i class="sw" style="--c:#ffffff"></i>`#ffffff` | file |
+| Toggle icon under the mouse | `Mouse Over Toggle Icon` | <i class="sw" style="--c:#bababa"></i>`#bababa` | file |
+| Selected row in a dark list, list not focused | `Dark tree background (standby selected)` | <i class="sw" style="--c:#2c3b45"></i>`#2c3b45` | file |
+
+Bitwig has a second, blue accent, "Accent (hitech)" <i class="sw" style="--c:#3ebaff"></i>`#3ebaff`. The transport
+numbers and the playhead marker are close to it on screen, but neither is an exact match, so it is unconfirmed.
+
+## Text
+
+| Role | Key | Stock value | Evidence |
+|---|---|---|---|
+| Primary text: names, button labels | `Light Text` | <i class="sw" style="--c:#ffffff"></i>`#ffffff` | screen and file |
+| Secondary text: labels, ruler numbers, status bar | `Medium Light Text` | <i class="sw" style="--c:#ffffffb4"></i>`#ffffffb4` | screen |
+| Dimmed text: hints, placeholder | `Subtle Light Text` | <i class="sw" style="--c:#ffffff78"></i>`#ffffff78` | screen and file |
+| Menu item text | `Menu text` | <i class="sw" style="--c:#ffffff"></i>`#ffffff` | screen and file |
+| Menu shortcut text | `Menu Icon` | <i class="sw" style="--c:#c3c3c3"></i>`#c3c3c3` | screen |
+| Typed user input text | `User input text` | <i class="sw" style="--c:#ff8200"></i>`#ff8200` | file |
+| Error text | `Error Text` | <i class="sw" style="--c:#ff3232c8"></i>`#ff3232c8` | file |
+| Text in dark lists | `Dark tree text` | <i class="sw" style="--c:#ffffff"></i>`#ffffff` | screen and file |
+
+"Medium Light Text" and "Subtle Light Text" are white with alpha (`b4` and `78`). They get their grey from the
+surface behind them.
+
+## Semantic
+
+| Role | Key | Stock value | Evidence |
+|---|---|---|---|
+| Record arm, lit | `Record button color` | <i class="sw" style="--c:#ec0808"></i>`#ec0808` | file |
+| Monitoring toggle, lit | `Monitoring buttons color` | <i class="sw" style="--c:#cfc500"></i>`#cfc500` | file |
+| Automation override indicator | `User Automation Override Color` | <i class="sw" style="--c:#27d927"></i>`#27d927` | file |
+| Track automation button | `Track Automation Button Color` | <i class="sw" style="--c:#4f9ddb"></i>`#4f9ddb` | file |
+| Clip automation button | `Clip Automation Button Color` | <i class="sw" style="--c:#d93232"></i>`#d93232` | file |
+| Add-modulation button | `Add Modulation Button Color` | <i class="sw" style="--c:#bb33b1"></i>`#bb33b1` | file |
+| Send knob value, pre fader | `Send (pre) value color` | <i class="sw" style="--c:#4df4ff"></i>`#4df4ff` | file |
+| Send knob value, post fader | `Send (post) value color` | <i class="sw" style="--c:#ffe019"></i>`#ffe019` | file |
+| Level meter | `Meter Normal` | <i class="sw" style="--c:#8ccb2a"></i>`#8ccb2a` | file |
+| Level meter, clipping | `Meter Clipping` | <i class="sw" style="--c:#ff0000"></i>`#ff0000` | file |
+| Level meter, track muted | `Meter Muted` | <i class="sw" style="--c:#979797"></i>`#979797` | file |
+| Progress bar | `Progress bar` | <i class="sw" style="--c:#5cbcff"></i>`#5cbcff` | file |
+
+## Lists and menus
+
+| Role | Key | Stock value | Evidence |
+|---|---|---|---|
+| Menu and popup background | `Menu background` | <i class="sw" style="--c:#3f3f3f"></i>`#3f3f3f` | screen and file |
+| Menu and popup outline | `Menu stroke` | <i class="sw" style="--c:#272727"></i>`#272727` | screen |
+| Menu separator line | `Menu separator` | <i class="sw" style="--c:#8c8c8c"></i>`#8c8c8c` | file |
+| Selected row in dark lists | `Dark tree background (selected)` | <i class="sw" style="--c:#387097"></i>`#387097` | file |
+| Light list row background | `List Item Background` | <i class="sw" style="--c:#d1d1d1"></i>`#d1d1d1` | file |
+| Light tree row, selected | `Selected Tree Item Background` | <i class="sw" style="--c:#9e9e9e"></i>`#9e9e9e` | file |
+
+## Timeline
+
+| Role | Key | Stock value | Evidence |
+|---|---|---|---|
+| Time selection fill | `Time Selection Fill` | <i class="sw" style="--c:#7dc3d05d"></i>`#7dc3d05d` | file |
+| Time selection outline | `Time Selection Stroke` | <i class="sw" style="--c:#f7f7f7"></i>`#f7f7f7` | file |
+| Loop region shade | `Loop Region Background` | <i class="sw" style="--c:#ffffff32"></i>`#ffffff32` | file |
+
+That is 60 roles with a key.
+
+## Track colours
+
+The track and clip palette is in neither theme. These 27 swatches were measured from the colour chooser at
+the top of the track context menu. They are screen values from a capture taken at Midtones 57, Black level 64;
+the stored palette values are not established.
+
+<div class="palette"><span style="--c:#5a5a59">#5a5a59</span><span style="--c:#808080">#808080</span><span style="--c:#cdcdcd">#cdcdcd</span><span style="--c:#8c8fb0">#8c8fb0</span><span style="--c:#a87f48">#a87f48</span><span style="--c:#caa475">#caa475</span><span style="--c:#5d67ca">#5d67ca</span><span style="--c:#8a90e2">#8a90e2</span><span style="--c:#9b4fcf">#9b4fcf</span><span style="--c:#dc3e76">#dc3e76</span><span style="--c:#dc3428">#dc3428</span><span style="--c:#ff5d09">#ff5d09</span><span style="--c:#dca313">#dca313</span><span style="--c:#799e18">#799e18</span><span style="--c:#04a34c">#04a34c</span><span style="--c:#04ab99">#04ab99</span><span style="--c:#049fdb">#049fdb</span><span style="--c:#c07cf1">#c07cf1</span><span style="--c:#e36c96">#e36c96</span><span style="--c:#ed675c">#ed675c</span><span style="--c:#ff8943">#ff8943</span><span style="--c:#e6bc53">#e6bc53</span><span style="--c:#a5c451">#a5c451</span><span style="--c:#44be67">#44be67</span><span style="--c:#49d5bd">#49d5bd</span><span style="--c:#4accfe">#4accfe</span><span style="--c:#d4bdde">#d4bdde</span></div>
+
+## Contrast setting
+
+Settings > User Interface > Contrast has Midtones and Black level. Bitwig runs every drawn colour through a
+curve made from the two, per colour channel, and leaves alpha alone. At the factory values, 50 and 50, the curve
+changes nothing: the stock values on this page are the colours on screen. At any other setting they are not. At
+Midtones 57 and Black level 64, "Accent (default)" `#ff8713` is drawn as `#ff8d17` and Grey 5 `#494949` as
+`#4f4f4f`. A mod that draws through Bitwig with a key gets the curve for free.
+
+## Not established
+
+- A key for: lit solo (sampled `#d9d004`), lit mute (none on any screenshot), the playhead (sampled `#44beff`),
+  the hover state of ordinary buttons, disabled or dimmed controls.
+- The key of the plain button face, and of the hovered menu row (sampled `#c8c8c8`).
+- Which widgets draw from the run-time theme and which from `default.theme`.
+- The stored track palette values.
+- Tooltips, lit mute, time selections, loop region, meters with signal and light lists were not on any
+  screenshot: their rows above rest on the file only.
+
+### C1. Use the run-time key names
+
+**Should**
+
+A mod can look up only the 261 names of the run-time theme. A name copied from `default.theme` may not exist
+there, or may hold another value.
+
+- **Do:** take key names from the tables on this page, and keep a fallback for a name a theme lacks.
+- **Don't:** look up "Panel body", "On" or "Selection": they exist only in the theme file.
+
+**Example:** "Window background" is `#0f0f0f` at run time and `#2e2e2e` in `default.theme`. The panels on screen
+match the run-time greys, not the file's "Panel body" `#464646`.
+
+### C2. Never copy a colour from a screenshot
+
+**Should**
+
+A screenshot shows colours after the user's contrast curve. A value sampled from one is wrong on every machine
+with another setting.
+
+- **Do:** read the key and let Bitwig draw it. To compare a pixel with a key, run the key's value through the
+  curve first.
+- **Don't:** paste a sampled hex into the mod.
+
+**Example:** a lit toggle sampled at Midtones 57, Black level 64 is `#ff8d17`. The key behind it,
+"Accent (default)", is `#ff8713`.
+
+### C3. Build surfaces from the grey ladder
+
+**Should**
+
+Bitwig's panels are Grey 0 to Grey 6. A surface in a grey of your own sits between two steps and looks like a
+foreign panel.
+
+- **Do:** pick the step Bitwig uses for the same kind of surface: Grey 0 for a list, Grey 3 for a section card,
+  Grey 5 for a frame.
+- **Don't:** mix a grey by hand.
+
+**Example:** in the Inspector the frame is Grey 5, the section cards are Grey 3 and the window between panels is
+Grey 2.
+
+### C4. Use Accent (default) for the lit state
+
+**Should**
+
+Lit toggles, the selected segment and the active view are all drawn in "Accent (default)". The more general rule
+is [L3](https://fatyzzz.github.io/patchbay-guideline/look.html#l3-use-one-accent-and-keep-cursor-selection-and-playhead-apart).
+
+- **Do:** read "Accent (default)" for what is on, and put "Dark Text" on it.
+- **Don't:** invent an orange, or use the theme file's "On" `#d8720f`.
+
+**Example:** the lit Peak/RMS segment in Settings is "Accent (default)" with black text. The same key colours
+the ARRANGE label in the status bar.
+
+### C5. Use the three levels of light text
+
+**Should**
+
+Bitwig tells primary, secondary and dimmed text apart by three keys. Two of them carry alpha, so they stay
+readable on any of the greys.
+
+- **Do:** use "Light Text" for names, "Medium Light Text" for labels and "Subtle Light Text" for hints and
+  placeholders.
+- **Don't:** hard-code a grey for text: it is tuned for one surface only.
+
+**Example:** the Inspector label "Voices" is "Medium Light Text" over Grey 3. The placeholder "User-defined name"
+is "Subtle Light Text" over the text field.
+
+### C6. Keep semantic colours for their meaning
+
+**Should**
+
+Red means record and the meter colours mean level. A user reads them without looking twice.
+
+- **Do:** use "Record button color" only for recording, and the meter keys only for level.
+- **Don't:** use a semantic colour as decoration or as a second accent.
+
+**Example:** the lit record arm button of a track is "Record button color" `#ec0808` in both themes.
+
+### C7. Take track colours from the track
+
+**Should**
+
+The palette is not in the theme, and the user picks a colour per track and clip. The swatches above are for
+recognising them, not for copying.
+
+- **Do:** read the colour of the track or clip you are showing.
+- **Don't:** hard-code the swatches, or colour things by track when they do not belong to one.
+
+**Example:** an arranger track header shows its track's colour as a strip 15 px wide at its left edge.
+
+### C8. Blend alpha colours over the real background
+
+**Should**
+
+Several keys are stored with alpha. Dropping the alpha, or blending over the wrong surface, gives a colour
+Bitwig never shows.
+
+- **Do:** draw the key with its alpha on the surface it sits on.
+- **Don't:** flatten "Medium Light Text" to one grey and reuse it everywhere.
+
+**Example:** "Medium Light Text" is `#ffffffb4`. Over Grey 3 it comes out as `#c3c3c3`, the colour of labels,
+ruler numbers and status bar text.
+
+
+---
+
+<!-- https://fatyzzz.github.io/patchbay-guideline/type.html -->
+
+# Type
+
+Bitwig's interface font is Lato. A mod does not pick a face and a size: it asks for one of Bitwig's 29 font
+styles by name and gets the face, the size and the user's scaling with it. The general rule is
+[L2](https://fatyzzz.github.io/patchbay-guideline/look.html#l2-use-bitwig-fonts-and-follow-the-ui-scale); this page lists the styles and the habits that go
+with them.
+
+## Scope
+
+Measured on Bitwig Studio 6.1.10, macOS, stock theme. Unofficial. The styles come from a dump of the run-time
+theme, the faces from the font files Bitwig ships, and "where used" from letter heights measured in screenshots,
+to about half a pixel. Several styles share a face and a size, so a measurement often cannot tell them apart;
+the table says where that is the case. Windows and Linux were not measured.
+
+## Font styles
+
+The size is the bare number from the dump. On screen, Default (11) matches Lato set at 11 logical px at 100 %
+scaling. That was measured on one example and is not a documented unit.
+
+| Style | Face | Size | Where used |
+|---|---|---|---|
+| Default | Lato Regular | 11 | Push button text, Inspector labels and values, Settings labels. The exact style per widget is not established: Tree and Number display have the same face and size |
+| Tree | Lato Regular | 11 | By name: tree and list rows. Not separable from Default on screen |
+| Number display | Lato Regular | 11 | By name: numeric value displays. Not separable from Default on screen |
+| Uppercase header | Lato Semibold | 10.25 | Toolbar buttons (FILE), likely. Bold Smaller is the same face and size |
+| Title | Lato Regular | 12 | Mixer section header (RETURNS). Detail editor title font is identical |
+| Menu | Lato Regular | 13 | Menus, by name. On screen the context menu text is larger and heavier than this predicts: size and weight are not fully reconciled |
+| Transport Small | Lato Semibold | 15 | The tempo fits its height, but the digit shapes fit CPMono better: the tempo's face is not established |
+| Transport | Lato Semibold | 19 | By name: transport. The tempo field does not use it |
+| Console | Source Code Pro Regular | 12 | By name: console, error and user input text |
+| Beat Grid | CPMono Plain | 30 | By name: beat grid. Not identified on screen |
+| Detail editor title font | Lato Regular | 12 | By name: the detail editor title toggle |
+| Popup overlay | Lato Light | 19 | By name: popup overlay text. Not measured |
+| Small Clip Header | Lato Regular | 9 | By name: clip header text. Not measured |
+| Mapping Overlay | Lato Semibold | 9 | By name: mapping overlay. Not measured |
+| Invoke Action Name | Lato Light | 18 | By name: action names and the search field of the action popup |
+| Invoke Action Category | Lato Semibold | 17 | By name: category names of the action popup |
+| Alert Title | Lato Regular | 19 | By name: alert dialogs |
+| Alert Regular | Lato Regular | 13.5 | By name: alert dialogs |
+| Alert Medium | Lato Medium | 13.5 | By name: alert dialogs |
+| Alert Bold | Lato Semibold | 15 | By name: alert dialogs |
+| Small | Lato Regular | 9 | Use not established |
+| Tiny | Lato Medium | 9 | Use not established |
+| Bold | Lato Semibold | 11 | Use not established |
+| Bold Smaller | Lato Semibold | 10.25 | Use not established |
+| Italic | Lato Italic | 11 | Use not established |
+| Italic Smaller | Lato Italic | 10.25 | Use not established |
+| Light Large | Lato Light | 14 | Use not established |
+| Title large | Lato Light | 24 | Use not established |
+| Section Header | Lato Semibold | 9 | Use not established |
+
+Names such as "Fixed Grid FieldFont", "Bold Bigger" and "Bold Title" exist only in `default.theme`, whose font
+styles still point at OpenSans and DroidSansMono. Bitwig 6.1.10 ships neither file: those names are stale.
+
+## Specimens
+
+Set in Lato from Google Fonts, which serves weights 400 and 700 only. Bitwig's own Medium (500), Semibold (600)
+and Light (300) differ slightly from what you see here: Semibold is shown as 700 and Light as 400. Source Code
+Pro and CPMono are shown in this site's monospace font.
+
+<div class="spec" style="font: 400 11px Lato">Default 11: Show Help, Voice Stacking, Steal same key</div>
+<div class="spec" style="font: 700 10.25px Lato">UPPERCASE HEADER 10.25: FILE PLAY ADD EDIT</div>
+<div class="spec" style="font: 400 12px Lato">Title 12: RETURNS</div>
+<div class="spec" style="font: 400 13px Lato">Menu 13: Track active, Open in Editor</div>
+<div class="spec" style="font: 700 15px Lato">Transport Small 15: 250.00 (the tempo fits its height; its face is not established)</div>
+<div class="spec" style="font: 700 19px Lato">Transport 19: 0123456789 (use not established)</div>
+<div class="spec" style="font: 400 24px Lato">Title large 24: Abc 123 (use not established)</div>
+<div class="spec" style="font: 12px var(--mono)">Console 12: Source Code Pro in Bitwig</div>
+
+## Measured letter heights
+
+| Text | Cap height, logical px |
+|---|---|
+| Buttons, Inspector labels and values, Settings labels, toolbar buttons | 7.5 (8 where the label has ascenders) |
+| Mixer section header (RETURNS) | 8.5 |
+| Menu and popup items | 10 |
+| Tempo digits | 11 |
+
+Measured from the ink of the glyphs, to about ±0.5 logical px.
+{: .fn}
+
+## Letter case
+
+- **Upper case:** toolbar menu buttons (FILE, PLAY, ADD, EDIT), view buttons (DEVICE), Settings tabs (SETTINGS,
+  PACKAGES), the mixer section header (RETURNS), the Inspector panel header (INSTRUMENT TRACK), popup section
+  headers (DEVICE PAGES), the edit buttons of the context menu (CUT, COPY, DUPL., DELETE), the status bar view
+  buttons (ARRANGE, MIX, EDIT) and the vertical titles in the device chain.
+- **Sentence case:** Inspector labels (Voice Stacking, Steal same key, Note Priority), menu items (Track active),
+  Settings options (Show loop region).
+- **Title case:** push buttons (Show Help, Activate Audio Engine), Settings categories (User Interface).
+- **As typed:** track, device and clip names. The one exception is the vertical title in the device chain, which
+  shows a track name in upper case.
+
+Whether a font style upper-cases its text by itself is not established: the text in the widget is already in
+upper case.
+
+## Number formats
+
+| What | Written as | Rule |
+|---|---|---|
+| Tempo | `250.00` | Two decimals, no unit |
+| Meter peak | `-4.2` | One decimal, no unit |
+| Track volume | `−9.0 dB` | One decimal, space, `dB`. The minus is a wide dash; its code point is not established |
+| Delay compensation | `16.6 ms` | One decimal, space, `ms` |
+| Voice count | `0 / 16` | Spaces around the slash |
+| Grid | `1/16` | No spaces |
+| Time signature | `4/4` | No spaces |
+| Transport position | `31.1.1.50` | bars.beats.sixteenths.ticks |
+| Transport time | `0:28.830` | min:sec.millis |
+| Note names | `C2`, `C♯2` | A real sharp sign, the octave right after |
+| Settings values | `57`, `Auto`, `K-20`, `24-bit`, `24 FPS` | Integers have no unit |
+| Version, date | `6.1.10`, `2026-11-25` | The date is ISO |
+
+## Alignment in value boxes
+
+| Box | Alignment |
+|---|---|
+| Dark value box in the Inspector (`16`) | Centred |
+| Light value box in Settings (`57`) | Right-aligned |
+| Track volume box (`−9.0 dB`) | Right-aligned |
+
+## Fonts and licences
+
+Bitwig ships its fonts in its own Resources folder. A mod running in Bitwig uses them through the font styles
+and ships no font file ([D9](https://fatyzzz.github.io/patchbay-guideline/data.html#d9-never-ship-bitwig-files)).
+
+| Font | Licence as recorded in the font file |
+|---|---|
+| Lato Regular, Medium, Semibold, Light, Italic (version 2.015) | SIL Open Font License |
+| Source Code Pro Regular (1.017) | Adobe copyright, Reserved Font Name "Source". The OFL.txt in the folder names it |
+| CPMono Plain | None: the file has no copyright, licence or designer record |
+| Bitwig Symbols | None in the file. It is Bitwig's own icon font: do not copy it |
+| Noto Sans, per script | SIL Open Font License |
+
+For a web page about a mod, checked on 2026-12-05:
+
+- The Google Fonts API serves Lato 400 and 700, also 300 and 400 italic. It does not serve Lato Medium (500) or
+  Semibold (600).
+- The `google/fonts` repository holds Lato Medium and SemiBold files under the OFL, so they can be self-hosted.
+  Whether they are the same version and outlines as Bitwig's is not established.
+- Source Code Pro is on Google Fonts as a variable font, not the static file Bitwig ships.
+- CPMono is not on Google Fonts under that name.
+
+## Not established
+
+- The unit of the stored size.
+- Which style a widget uses where styles share a face and size: Default, Tree and Number display; Title and
+  Detail editor title font; Transport Small and Alert Bold.
+- The face of the tempo field, and the exact size and weight of context menu text.
+- The use of Small, Small Clip Header, Bold, Bold Smaller, Italic, Italic Smaller, Light Large, Title large,
+  Popup overlay, Tiny, Mapping Overlay, Section Header, Beat Grid and the Alert styles on screen.
+- Which font the Apache licence file in the fonts folder covers, and whether the Creative Commons licence file
+  there is CPMono's.
+
+### T1. Ask for a font style by name
+
+**Should**
+
+A style carries face, size and the user's scaling. A face and a size of your own carry none of that and break
+when Bitwig changes its fonts.
+
+- **Do:** look up one of the 29 run-time styles, with a fallback style for a name that is missing.
+- **Don't:** load a font file by path, or ask for a name that exists only in `default.theme`.
+
+**Example:** "Console" is a run-time style (Source Code Pro 12). "Fixed Grid FieldFont" is a name from the theme
+file and is not among the 29.
+
+### T2. Use Default for labels and values
+
+**Should**
+
+Almost all text in Bitwig's panels is one size: Lato Regular 11. A second size inside a panel reads as a
+heading even when it is not one.
+
+- **Do:** set labels, values and button text in Default, and keep larger styles for what Bitwig uses them for.
+- **Don't:** enlarge text to make it stand out. Use the text colours for that.
+
+**Example:** in the Inspector the button "Show Help", the toggle label "Enable" and the value "16" all measure the same
+cap height, 7.5.
+
+### T3. Follow Bitwig letter case
+
+**Should**
+
+Case tells the user what a text is: upper case is a header or a toolbar button, sentence case a label, title
+case a push button.
+
+- **Do:** copy the case of the same kind of control.
+- **Don't:** write Inspector labels in upper case, or change the case of a name the user typed.
+
+**Example:** the toolbar says FILE, the Inspector says "Steal same key", the button says "Show Help".
+
+### T4. Write numbers the way Bitwig does
+
+**Should**
+
+Users compare your numbers with Bitwig's. Another count of decimals or a missing space reads as another value.
+See also [K3](https://fatyzzz.github.io/patchbay-guideline/input.html#k3-name-things-as-bitwig-names-them).
+
+- **Do:** copy the format from the table above: decimals, the space before the unit, the real sharp sign.
+- **Don't:** print raw floats, or glue the unit to the number.
+
+**Example:** track volume reads `−9.0 dB` and delay compensation `16.6 ms`, both with one decimal and a space.
+
+### T5. Align value text as that kind of box does
+
+**Should**
+
+Dark value boxes centre their text and light editable fields align it right. A mix inside one panel looks
+unfinished.
+
+- **Do:** centre the value in a dark display box, and right-align it in a light field and in a volume box.
+- **Don't:** left-align numbers in a value box.
+
+**Example:** the Inspector's "16" sits centred in its dark box. "57" in the Settings Midtones box sits at the
+right edge.
+
+
+---
+
+<!-- https://fatyzzz.github.io/patchbay-guideline/metrics.html -->
+
+# Metrics
+
+The sizes Bitwig's stock interface is built from: control heights, row pitches, insets, radii, strokes and text
+boxes. Use them when you lay out a panel, so that your rows line up with Bitwig's. Each control on its own is on
+[Components](https://fatyzzz.github.io/patchbay-guideline/components.html).
+
+## Scope
+
+Measured on Bitwig Studio 6.1.10, macOS, stock theme. Unofficial. The captures were taken on a Retina display at
+200 % scaling; every value here is in logical px (device px / 2), which is what the interface shows at 100 %
+scale. Half-pixel values are real: they are one device pixel. Windows and Linux were not measured. Colours on
+this page are named by their key, see [Colour](https://fatyzzz.github.io/patchbay-guideline/colour.html).
+
+How each value was measured is given under its table: **tree** means read from the rectangles of Bitwig's widget
+tree, **pixels** means measured on the screenshot.
+{: .fn}
+
+## The numbers that define the system
+
+| Property | Value | Notes |
+|---|---|---|
+| Standard control height | 21 px | Buttons, toggles, segmented groups, fields, dropdowns, sliders, value boxes |
+| Row pitch in Inspector and Settings | 24 px | 21 px plus a gap of 3 px |
+| Small control height | 17 px | Track buttons, volume fields, transport rows, the inner box of a slider |
+| Toolbar button | 41 × 37 px | Grouped buttons share a 1 px border, so their pitch is 40 px |
+| List rows | 23 px, 25 px, 9 px, 43 px | Browser row, menu or popup item, menu separator, track row |
+| Raised control | 1 px stroke, 0.5 px top highlight, radius 3 px | Buttons, segmented groups, dropdowns |
+| Sunken field | No stroke, flat dark fill, radius 2.5 px | Text, numeric and search fields, slider track |
+| Large containers | Radius 8 px | Device frame, transport display. Panels 3.75 px |
+| Gap between panels | 2 px | The window shows through |
+| Text box | 13 px high | 15.5 px in menus |
+
+## Grid
+
+There is no strict base unit. Of 773 controls counted, 706 (91%) have a height of the form 4n+1, and the main
+row pitches are multiples of 4. Neighbours share a 1 px border, which is where the +1 comes from.
+
+Heights seen, most common first: 21 px (375 controls), 17 px (233), 37 px (46), 15 px (28), 33 px (27), 23 px
+(24), 117 px (18), 13 px (6), 31 px (6), 24 px (3), 27 px (3), 43 px (3), 25 px (1).
+
+<div class="scale">
+<span style="--h:13px">13</span><span style="--h:17px">17</span><span class="main" style="--h:21px">21</span><span style="--h:25px">25</span><span style="--h:29px">29</span><span style="--h:33px">33</span><span style="--h:37px">37</span><span style="--h:41px">41</span><span style="--h:45px">45</span><span style="--h:61px">61</span>
+</div>
+
+The 4n+1 heights at true size: text box 13, small control 17, control 21, menu row 25, Settings list row 29,
+status bar 33, toolbar button 37, toolbar strip 41, knob box 45, Settings tab 61.
+{: .fn}
+
+Exceptions among controls are 15, 23, 24, 27, 31 and 43. List rows break the rhythm too: browser rows are 23,
+a menu row with its separator is 25 + 9, a popup header is 19.5 and the Inspector header bar is 18.5.
+
+## Row pitches
+
+| Rows | Pitch | Made of |
+|---|---|---|
+| Inspector rows | 24 px | Row 21 px, gap 3 px |
+| Settings rows | 24 px | Row 21 px, gap 3 px |
+| Inspector parameter rows | 25 px | Rows of 26 px overlapping by 1 px |
+| Toolbar grouped buttons | 40 px | Button 41 px wide, neighbours share 1 px |
+| Track rows | 44 px | Row 43 px, gap 1 px |
+| Browser rows | 23 px | Row 23 px, no gap |
+| Menu and popup items | 25 px | Row 25 px, no gap. A separator row adds 9 px |
+| Settings section list | 36 px | Row 29 px, gap 7 px |
+| Knobs in a device | 52 px | Knob box 45 px |
+| Mixer strips | 86 px | Strip 85 px, gap 1 px |
+
+Measured: tree.
+{: .fn}
+
+## Control heights
+
+| Control | Height |
+|---|---|
+| Plain button, labelled toggle, checkbox row, segmented group, dropdown, text field, search field, value box, slider track | 21 px |
+| Track header buttons, volume field, Inspector value line, transport rows, inner slider box, mixer pan bar | 17 px |
+| Toolbar button | 37 px |
+| Status bar and its icon buttons | 33 px |
+| Menu or popup item | 25 px |
+| Browser row | 23 px |
+| Inspector parameter title line | 23 px |
+| Arranger overview scrollbar | 29 px |
+| Settings tab cell | 61 px |
+
+Measured: tree.
+{: .fn}
+
+## Insets and gaps
+
+| Where | Value |
+|---|---|
+| Between panels (Inspector, arranger, device panel, browser, status bar) | 2 px |
+| Panel content inside its frame | 2 px |
+| Inspector: frame to section card | 2 px |
+| Inspector: section card edge to content | 3 px on every side |
+| Inspector: content from the panel edge | 5 px |
+| Inspector: between section cards | 2 px |
+| Inspector: between rows in a section | 3 px |
+| Inspector: content to content across a section break | 8 px (3 + 2 + 3) |
+| Between neighbouring buttons | 3 px |
+| Slider track to its value box | 3 px |
+| Caption above a segmented group to the group | 3 px |
+| Between two labelled toggles in a row | 14 px |
+| Between toolbar groups | 8 px |
+| Above and below a Settings divider | 8 px |
+| Status bar content from the bar ends | 8 px |
+| Menu and popup: window edge to rows | 3 px, of which 1 px is the drawn border |
+| Browser list from its panel | 3 px |
+| Mixer strip body to its content | 3 px |
+
+Measured: tree, and pixels for the Inspector frame, the gap between cards and the gap between panels (both
+methods agree on 2).
+{: .fn}
+
+## Radii
+
+| Shape | Radius |
+|---|---|
+| Raised controls: plain button, toolbar button, dropdown, segmented group (outer corners), light value box | 3 px |
+| Sunken fields: text field, search field, dark value box, slider track | 2.5 px |
+| Track volume field | 2.25 px |
+| Arranger overview scrollbar thumb | 3.25 px |
+| Panel outer corner | 3.75 px |
+| Hovered menu row | 5 px |
+| Device frame, transport display | 8 px |
+| Inspector section card, menu and popup window, inner corners of grouped buttons, list scrollbar thumb | 0 |
+
+Measured: pixels, by fitting a circle to the anti-aliased corner. The fit resolves about 0.1 device px; the
+toolbar button fits 3.1 and is treated as 3. The right end of the track header button group fits 2.7, 0.9 and
+2.3 on three tracks: the instances disagree.
+{: .fn}
+
+## Strokes
+
+| Element | Stroke |
+|---|---|
+| Raised control | 1 px outline in "Button stroke", then a 0.5 px lighter line under the top edge |
+| Sunken field | None: a flat dark fill straight on the surface |
+| Grouped buttons, segmented cells | One shared 1 px line between neighbours |
+| Menu and popup window | 1 px outline in "Menu stroke" |
+| Menu separator | One device pixel line in "Menu separator", in a row 9 px high |
+| Settings divider, tab row divider, transport separators | 1 px in Grey 5 |
+| Arranger overview scrollbar thumb | 1 px outline |
+| Slider value line | 1.5 px in "Accent (default)" |
+| Settings list selection bar | 2 px wide, 23 px high, in "Accent (default)" |
+| Knob value ring | 1.5 px solid core, 2.5 px with its anti-aliasing |
+
+Measured: pixels.
+{: .fn}
+
+## Text boxes
+
+| Text | Box height | Cap height |
+|---|---|---|
+| Labels, button text, values | 13 px | 7.5 px, 8 px where the label has ascenders |
+| Inspector header bar | 12.5 px | 7.5 px |
+| Inspector parameter labels | 12.5 px | Not measured |
+| Menu and popup items | 15.5 px | 10 px |
+| Settings tab labels | 29 px | 17 px |
+| Status bar view labels | 13 px | 7.5 to 8.5 px (instances disagree) |
+
+Text boxes: tree. Cap heights: pixels. The font and its size cannot be read from the tree, see [Type](https://fatyzzz.github.io/patchbay-guideline/type.html).
+{: .fn}
+
+## Containers
+
+| Container | Size |
+|---|---|
+| Inspector panel | 161 px wide |
+| Toolbar strip | 41 px high, buttons inset 2 px from its top |
+| Transport display | 454.5 × 41 px |
+| Status bar | 33 px high |
+| Track header column | 200 px wide, rows 43 px high |
+| Device | 219 px high, header strip 27 px wide, slot between devices 21 px wide |
+| Device panel | 247 px high |
+| Mixer strip | 85 px wide |
+| Context menu | 253 px wide on the measured track menu |
+| Settings: label column and control column | 185 px and 373 px, 3 px apart |
+
+Measured: tree.
+{: .fn}
+
+## Tree and pixels disagree
+
+The widget rectangle is not always what is drawn. Use the drawn size for looks and the tree size for layout.
+
+| Value | Tree | Pixels |
+|---|---|---|
+| Toggle icon | 15 px box | 17 px disc |
+| Checkbox glyph | 11 px box | 17 px disc |
+| Text field text inset | 3 px | 3.5 px |
+| Dropdown arrow right inset | 3 px | 4 px |
+| Menu outer border | 3 px inset | 1 px drawn |
+| Knob | 45 px box | 44 px ring |
+
+## Not measured
+
+- Hover and pressed looks of buttons: the hover captures show no change, and no pressed state was captured. The
+  only hover measured is the menu row.
+- Shadows of menus and popups: the captures are cropped to the window, so whether one exists is unknown.
+- The radius of a list scrollbar thumb at larger sizes; scrollbars in the Inspector and in Settings.
+- Drum pads, the mixer fader handle and the RETURNS block.
+- Plain button padding: labels are centred and the width comes from the layout, so there is no constant.
+- Settings tab pitch: 187 or 187.5, the instances disagree.
+
+### M1. Make a control 21 high
+
+**Should**
+
+Nearly every control in the Inspector and in Settings is 21 px high. A row of another height stands out before
+the user has read a word.
+
+- **Do:** use 21 px for buttons, toggles, fields and dropdowns, and 17 px for the small set inside dense rows.
+- **Don't:** size a control from its font or its padding.
+
+**Example:** the button "Show Help", the text field under it and the value box of "Voices" are all 21 px high.
+
+### M2. Step rows by 24
+
+**Should**
+
+Inspector and Settings rows sit 24 px apart: a 21 px control and a 3 px gap. A panel on another pitch drifts out
+of line with the panel beside it.
+
+- **Do:** stack rows of 21 px with a gap of 3 px.
+- **Don't:** add air between rows to make a panel look lighter.
+
+**Example:** the rows under Contrast in Settings start at y 340, 364, 388, 412 and 436.
+
+### M3. Let neighbours share one border
+
+**Should**
+
+Grouped controls overlap by 1 px so that one line divides them. Two full borders side by side make a 2 px line
+that Bitwig has nowhere.
+
+- **Do:** overlap the cells of a group by 1 px and square their inner corners.
+- **Don't:** put a gap or a double line inside a group.
+
+**Example:** the toolbar buttons of the PLAY group are 41 px wide and sit 40 px apart. Segmented cells and the
+track header buttons do the same.
+
+### M4. Inset by 2, 3 and 5
+
+**Should**
+
+The Inspector has one set of insets: 2 px of frame, 3 px inside a section card, which puts content 5 px from the
+panel edge. A panel with other margins does not line up with it.
+
+- **Do:** keep 2 px between panels and between cards, and 3 px between a card's edge and its content.
+- **Don't:** pad a panel generously. Bitwig's panels are dense.
+
+**Example:** the Inspector is 161 px wide and its content is 151 px wide, 5 px from each edge.
+
+### M5. Round by role
+
+**Should**
+
+The radius says what a shape is: 3 px is a raised control, 2.5 px a sunken field, 8 px a large container, and a
+card or a menu has square corners.
+
+- **Do:** use the radius of the same kind of shape.
+- **Don't:** use one radius for everything, or round a section card.
+
+**Example:** a plain button fits a radius of 3, the Inspector's value box 2.5, the device frame 8 and the
+Inspector's section card 0.
+
+### M6. Stroke raised controls and leave fields flat
+
+**Should**
+
+A raised control has a 1 px dark outline and a 0.5 px highlight under its top edge. A sunken field has neither:
+it is a flat dark fill.
+
+- **Do:** outline what can be pressed and leave what holds a value flat.
+- **Don't:** draw an outline around a text field or a value box in a dark panel.
+
+**Example:** the button "Show Help" has the outline and the highlight. The text field and the "Voices" value box
+below it have no stroke at all.
+
+### M7. Give text a 13 high box
+
+**Should**
+
+Label, button and value text sits in a box 13 px high, centred in its 21 px control. Menu text is the one larger
+case, 15.5 px in a 25 px row.
+
+- **Do:** centre a 13 px text box in the control, and let the layout set the width.
+- **Don't:** set padding around a label and let the control grow from it.
+
+**Example:** the label of "Show Help" is a box 13 px high in a button 21 px high, and its width, 151 px, comes
+from the panel.
+
+
+---
+
+<!-- https://fatyzzz.github.io/patchbay-guideline/components.html -->
+
+# Components
+
+Every stock control a mod is likely to sit next to: its size, its parts, the states that were captured and the
+theme keys it draws with. The samples are built in HTML and CSS from the measured numbers, at 1 logical px = 1
+CSS px, in the stock colours. They are drawings for comparison, not Bitwig's widgets.
+
+The first choice is always the native way: take Bitwig's own widget through a framework
+([L6](https://fatyzzz.github.io/patchbay-guideline/look.html#l6-use-bitwig-widgets-and-icons-first), [P2](https://fatyzzz.github.io/patchbay-guideline/place.html#p2-use-the-frameworks-for-shared-surfaces)).
+Draw a control yourself only where Bitwig has none, and then to these numbers.
+
+## Scope
+
+Measured on Bitwig Studio 6.1.10, macOS, stock theme. Unofficial. Sizes are logical px (device px / 2), as shown
+at 100 % scale; see [Metrics](https://fatyzzz.github.io/patchbay-guideline/metrics.html). Colours are named by key with the stock value, see
+[Colour](https://fatyzzz.github.io/patchbay-guideline/colour.html). A colour marked **sampled** has no established key: it was taken from a capture at Midtones
+57, Black level 64 and is a little lighter than at the factory setting. Windows and Linux were not measured.
+
+About the samples: icons are not copied. A dashed box marks the place and size of an icon or of a part that was
+not measured. The web font is Lato 400 and 700, so weights differ slightly from Bitwig's. Half-pixel lines show
+on a Retina display only. The shape of ticks, arrows, knob pointers and knob arcs was not measured.
+{: .fn}
+
+Hover and pressed looks are missing for every control but the menu row: the hover captures show no change on a
+button, and no pressed state was captured. Disabled looks were not captured either.
+
+## Button
+
+A raised control with a centred label, in title case.
+
+<div class="stage"><span class="bw-btn" style="width:151px">Show Help</span><span class="bw-btn on" style="width:81px">Auto</span></div>
+
+| Part | Value |
+|---|---|
+| Height | 21 px |
+| Width | Set by the layout, not by the label: 151 px, 91 px, 81 px seen |
+| Outline | 1 px, "Button stroke" `#282828` |
+| Top highlight | 0.5 px under the top outline, sampled `#898989` on grey, `#ffa84e` on orange |
+| Fill | Vertical gradient, sampled `#646464` to `#545454`. Key not established |
+| Corner radius | 3 px |
+| Label | Text box 13 px high, centred. Cap height 7.5 px |
+| Gap to a neighbouring button | 3 px |
+
+States captured: off, and on (the lit "Auto" button: sampled gradient `#ff8d17` to `#fa8a17`, which is
+"Accent (default)" `#ff8713` at that contrast, with "Dark Text"). Native way: a button added through the
+Inspector or Settings framework is Bitwig's own.
+
+Measured: tree for sizes, pixels for strokes, fill and radius, on four buttons.
+{: .fn}
+
+### U1. Make a button a raised control 21 high
+
+**Should**
+
+The outline, the highlight and the gradient are what tells a user that something can be pressed.
+
+- **Do:** draw the 1 px outline, the top highlight and the radius of 3 px, and centre the label.
+- **Don't:** make a flat coloured rectangle a button, or size it from its label.
+
+**Example:** "Show Help" in the Inspector is 151 × 21 px: its width is the panel's content width.
+
+## Toolbar button
+
+The large buttons of the top toolbar: an upper case label or an icon. A corner triangle marks a menu.
+
+<div class="stage g5"><span class="bw-hrow" style="gap:8px"><span class="bw-tbtn menu">File</span><span class="bw-tgroup"><span class="bw-tbtn menu">Play</span><span class="bw-tbtn"><i class="bw-ico" style="width:17px;height:17px" title="play icon"></i></span><span class="bw-tbtn"><i class="bw-ico" style="width:17px;height:17px" title="stop icon"></i></span><span class="bw-tbtn"><i class="bw-ico" style="width:17px;height:17px" title="record icon"></i></span><span class="bw-tbtn"><i class="bw-ico" style="width:25px;height:19px" title="automation icon"></i></span></span></span></div>
+
+| Part | Value |
+|---|---|
+| Box | 41 × 37 px |
+| Outline and top highlight | 1 px and 0.5 px |
+| Corner radius | 3 px. The corner that holds the menu triangle is square |
+| Menu triangle | Right-angled, legs of 8 px, inside the outline, light grey. Its hit box is 13 × 13 px |
+| Label | Upper case, cap height 7.5 px, centred |
+| Icon box | 17 × 17 px (play, stop, record), 25 × 19 px (automation, overdub) |
+| Group | Neighbours overlap by 1 px and share that line. Inner corners square, outer ends 3 px |
+| Gap between groups | 8 px |
+| Toolbar strip | 41 px high, buttons inset 2 px from its top |
+
+States captured: off only. The fill was not sampled on its own; the sample uses the plain button's. Native way:
+an action registered through the frameworks gets its button from Bitwig.
+
+Measured: tree for boxes and gaps, pixels for strokes, radii and the triangle (FILE, PLAY, ADD, EDIT).
+{: .fn}
+
+### U2. Group toolbar buttons that belong together
+
+**Should**
+
+A group reads as one unit because its buttons share their borders. Loose buttons at the same distance read as
+unrelated.
+
+- **Do:** overlap grouped buttons by 1 px, square the inner corners and leave 8 px between groups.
+- **Don't:** mark a menu with a text arrow. Bitwig uses the corner triangle.
+
+**Example:** the PLAY group is five buttons, each 41 px wide, 40 px apart. FILE stands alone, 8 px to its left.
+
+## Toggle
+
+An icon toggle with a label: a disc that is lit when on.
+
+<div class="stage"><span class="bw-hrow" style="gap:14px"><span class="bw-tog"><i class="bw-disc" title="power icon in a lit disc"></i>Enable</span><span class="bw-tog"><i class="bw-disc" title="chip icon in a lit disc"></i>Active</span></span></div>
+
+| Part | Value |
+|---|---|
+| Height | 21 px |
+| Disc, as drawn | 17 px across. Its box in the widget tree is 15 px: the drawing is 1 px larger on every side |
+| Disc to label | 7 px in the tree; 6 to 7 px from the drawn disc to the ink (instances disagree) |
+| Label | Text box 13 px high, ends at the toggle's right edge |
+| Gap between two toggles | 14 px |
+
+States captured: on only (lit disc in "Accent (default)"). The off look was not captured. Native way: a toggle
+added through the Inspector framework is Bitwig's own.
+
+Measured: tree for boxes and gaps, pixels for the drawn disc (Enable, Active).
+{: .fn}
+
+### U3. Show a toggle as a lit disc with its label
+
+**Should**
+
+The disc carries the state and the label says what it switches. Colour is not the only sign: the icon sits in
+the disc ([L5](https://fatyzzz.github.io/patchbay-guideline/look.html#l5-never-show-state-by-colour-alone)).
+
+- **Do:** light the disc with "Accent (default)" when on, and put the label right after it.
+- **Don't:** show on and off by the colour of the label alone.
+
+**Example:** "Enable" and "Active" in the Inspector are two such toggles in one row, 14 px apart.
+
+## Segmented group
+
+A few exclusive choices in one raised control. The selected cell is lit.
+
+<div class="stage"><span class="bw-seg" style="width:185px"><span class="on">Peak/RMS</span><span>K-20</span></span><span class="bw-seg dim"><span>Never</span><span>Note on</span><span class="on">Always</span></span></div>
+
+| Part | Value |
+|---|---|
+| Height | 21 px |
+| Cell | 51 × 21 px with three cells in the Inspector, 93 × 21 px with two in Settings |
+| Cells | Overlap by 1 px; one 1 px line divides them |
+| Outline and top highlight | 1 px and 0.5 px |
+| Corner radius | 3 px on the outer corners only |
+| Label | Text box 13 px high, centred in its cell |
+| Caption above the group | Box 16 px high, 3 px above the group |
+
+States captured: in Settings, off (the button gradient) and selected ("Accent (default)" with "Dark Text"). In
+the Inspector a dimmed variant: outline and dividers sampled `#323232`, off cells sampled `#404040` to
+`#454545`, selected cell sampled `#61503f`, a dimmed orange. The label colours of the dimmed variant were not
+sampled. Native way: a choice added through the Inspector or Settings framework is Bitwig's own.
+
+Measured: tree for sizes, pixels for strokes, radius and colours, on five groups.
+{: .fn}
+
+### U4. Use a segmented group for a few exclusive choices
+
+**Should**
+
+Two or three choices that exclude each other are all visible at once in a segmented group. A dropdown hides
+them behind a click.
+
+- **Do:** give every cell the same width and light exactly one.
+- **Don't:** use it for on and off (that is a toggle), or for a long list (that is a dropdown).
+
+**Example:** "Never / Note on / Always" under Retrigger is one group 151 px wide with three cells of 51 px.
+
+## Numeric field
+
+A value box. In the Inspector it is a flat dark box; in Settings it is a light, raised, editable field.
+
+<div class="stage"><span class="bw-row">Voices<span class="bw-num">16</span></span><span class="bw-num light">57</span></div>
+
+| Part | Value |
+|---|---|
+| Box | 42 × 21 px |
+| Dark box | No stroke, flat fill, radius 2.5 px. Value centred |
+| Dark fill | "Grey Display Background" `#1d1d1d`, drawn opaque. "Display Background" `#1c1c1c` is the other candidate, see [Colour](https://fatyzzz.github.io/patchbay-guideline/colour.html#surfaces) |
+| Light box | 1 px outline in "Button stroke", fill "Field background" `#d1d1d1`, radius 3 px. Value right-aligned |
+| Digits | Height 7.5 px |
+| Row | Label at 8 px from the panel edge, box at the right, 5 px from the panel edge |
+| Inspector value line | A smaller box, 45 × 17 px |
+
+States captured: at rest only. The digits are orange in the dark box and dark in the light one; their keys are
+not established. Native way: a number added through the Inspector or Settings framework is Bitwig's own field,
+with Bitwig's own drag ([K7](https://fatyzzz.github.io/patchbay-guideline/input.html#k7-make-the-mouse-behave-as-in-bitwig)).
+
+Measured: tree for boxes, pixels for fill, radius and alignment, on three Inspector boxes and three in Settings.
+{: .fn}
+
+### U5. Show a value in a flat dark box
+
+**Should**
+
+In a dark panel a value sits in a sunken box without an outline. The outline is kept for what can be pressed.
+
+- **Do:** use the 42 × 21 px box with a radius of 2.5 px and centre the value.
+- **Don't:** outline it, or let its width follow the number.
+
+**Example:** the boxes of "Voices" (16), "Voice Stacking" (Off) and "Steal fade time" (10) are all 42 × 21 px.
+
+## Text field
+
+A sunken field for a name or a search.
+
+<div class="stage"><span class="bw-text">User-defined name</span><span class="bw-search"><i class="bw-ico" style="width:17px;height:11px" title="search icon"></i><span style="width:158px"></span><i class="bw-ico" style="width:13px;height:13px" title="clear icon"></i></span></div>
+
+| Part | Value |
+|---|---|
+| Box | 151 × 21 px in the Inspector; the browser's search field is 204 × 21 px |
+| Stroke | None |
+| Fill | Text field: "Display Background" `#1c1c1c`. Search field: Grey 0 `#0f0f0f` |
+| Corner radius | 2.5 px |
+| Text area | Inset 3 px from the left and 2 px from the top, 17 px high |
+| Placeholder | Italic, "Subtle Light Text" |
+| Search field parts | Icon box 17 × 11 px at 5 px from the left, 2 px gap, input 158 × 17 px, clear button 13 × 13 px at 7 px from the right |
+
+States captured: empty with placeholder. Focus and typed text were not captured. Native way: a text field added
+through a framework is Bitwig's own, with its own editing keys.
+
+Measured: tree for boxes, pixels for fill and radius. One text field and one search field were on screen.
+{: .fn}
+
+### U6. Leave a text field flat and without an outline
+
+**Should**
+
+A text field is a sunken area, darker than its panel. An outlined light box looks like a web form.
+
+- **Do:** fill it with "Display Background", round it by 2.5 px, and show an italic placeholder in "Subtle Light
+  Text".
+- **Don't:** outline it, or put a label inside it that stays while typing.
+
+**Example:** the Inspector's name field is 151 × 21 px and shows "User-defined name" in italics.
+
+## Dropdown
+
+A raised control that opens a popup list. A small down arrow at the right marks it.
+
+<div class="stage"><span class="bw-dd" style="width:151px">English</span></div>
+
+| Part | Value |
+|---|---|
+| Height | 21 px |
+| Width | Set by the layout: 373 px, 151 px, 47.5 px seen |
+| Outline, highlight, fill, radius | As the plain button: 1 px, 0.5 px, the grey gradient, 3 px |
+| Label | Left-aligned, 6 px from the left edge (4 px on one instance), text box 13 px high |
+| Arrow | Down triangle 5 × 3 px, 4 px from the right edge, 9 px from top and bottom. Its box in the tree is 7 × 7 px |
+
+States captured: closed, at rest. The open list is [Popup list](#popup-list). Native way: a choice added through
+the Inspector or Settings framework is Bitwig's own.
+
+Measured: tree for boxes, pixels for strokes, radius and the arrow, on four dropdowns.
+{: .fn}
+
+### U7. Mark a dropdown with the small down arrow
+
+**Should**
+
+Without the arrow a dropdown is a button, and the user expects it to act instead of opening a list.
+
+- **Do:** left-align the current choice and put the arrow at the right edge.
+- **Don't:** centre the label as on a button, or use a large chevron.
+
+**Example:** the Language dropdown in Settings reads "English" at 6 px from its left edge, with the arrow 4 px
+from the right.
+
+## Checkbox
+
+A disc with a tick, and a label. It is round, like the toggle.
+
+<div class="stage g5"><span class="bw-tog"><i class="bw-disc tick"></i>Steal same key</span><span class="bw-tog"><i class="bw-disc off"></i>Absolute mouse mode</span></div>
+
+| Part | Value |
+|---|---|
+| Row height | 21 px |
+| Disc, as drawn | 17 px across, checked and unchecked. Its box in the widget tree is 11 px |
+| Checked | Orange disc with a dark tick |
+| Unchecked | Dark grey disc, no tick. Its colour was not sampled |
+| Disc to label | 6 px from the drawn disc to the ink; 9 px between the tree boxes |
+
+States captured: checked and unchecked. In the sample the checked disc is "Accent (default)" and the unchecked
+one "Checkbox background", a run-time key that is unconfirmed for it. Native way: an on/off setting added through
+the Settings or Inspector framework is Bitwig's own.
+
+Measured: tree for the row, pixels for the drawn discs, on five checkboxes.
+{: .fn}
+
+### U8. Draw a checkbox as a disc with a tick
+
+**Should**
+
+Bitwig's checkbox is round. A square box with a cross belongs to another program. The tick, not the colour
+alone, carries the state.
+
+- **Do:** draw a 17 px disc, lit with a dark tick when checked and dark without one when not.
+- **Don't:** draw a square box.
+
+**Example:** "Steal same key" in the Inspector and "Show loop region" in Settings are the same control.
+
+## Slider with value box
+
+A sunken track with a filled part, and the value in a box beside it.
+
+<div class="stage"><span class="bw-hrow"><span class="bw-slider"><i style="width:57%"></i></span><span class="bw-num light">57</span></span></div>
+
+| Part | Value |
+|---|---|
+| Track box | 140 × 21 px |
+| Dark frame | 2 px on every side, so the inner slider is 136 × 17 px. "Display Background" |
+| Filled part | Sampled `#69431d`, a dim orange. Key not established |
+| Value line | 1.5 px wide at the end of the filled part, "Accent (default)" |
+| Empty part | As the frame |
+| Track corner radius | 2.5 px |
+| Gap to the value box | 3 px |
+| Value box | 42 × 21 px, the light field of [Numeric field](#numeric-field) |
+
+States captured: at rest only. Native way: a ranged setting added through the Settings framework is Bitwig's
+own slider.
+
+Measured: tree for boxes, pixels for the frame, colours and radius, on the four Contrast sliders in Settings.
+{: .fn}
+
+### U9. Pair a slider with its value box
+
+**Should**
+
+The track shows roughly where the value is; the box shows the number and lets the user type it.
+
+- **Do:** put the 42 px value box 3 px to the right of the track, and end the fill with the accent line.
+- **Don't:** show a slider without its number, or draw a round handle.
+
+**Example:** "Midtones" in Settings is a track of 140 px, a gap of 3 px and a box of 42 px that reads 57.
+
+## Section header
+
+The bar that names a block of the Inspector, and the label with a divider that names a block of Settings.
+
+<div class="stage g2"><div class="bw-panel"><div class="bw-head">Device</div><div class="bw-card"><span class="bw-btn">Show Help</span><div class="bw-text">User-defined name</div><div class="bw-hrow" style="gap:14px;padding-left:14px"><span class="bw-tog"><i class="bw-disc"></i>Enable</span><span class="bw-tog"><i class="bw-disc"></i>Active</span></div></div><div class="bw-card"><div class="bw-row">Voices<span class="bw-num">16</span></div><div class="bw-cap">Retrigger</div><div class="bw-seg dim"><span>Never</span><span>Note on</span><span class="on">Always</span></div></div></div><div class="bw-set"><div class="bw-setrow"><span>Contrast</span><span>Midtones</span><span class="bw-hrow"><span class="bw-slider"><i style="width:57%"></i></span><span class="bw-num light">57</span></span></div><div class="bw-div"></div><div class="bw-setrow"><span>View</span><span class="bw-tog"><i class="bw-disc tick"></i>Show loop region</span></div></div></div>
+
+| Part | Value |
+|---|---|
+| Inspector header bar | 157 × 18.5 px box; the visible band from the panel top to the first card is 22.5 px |
+| Its text | Upper case, centred, text box 12.5 px high, cap height 7.5 px |
+| Its colour | The band is the panel frame, Grey 5 |
+| Section card | Grey 3, square corners, 2 px from the frame and from the next card |
+| Inside a card | Content 3 px from the card's edge, rows 3 px apart |
+| Panel | 161 px wide, outer corner radius 3.75 px |
+| Settings label column | 185 px wide; text box 13 px high, 4 px from the top of its 21 px row |
+| Settings control column | 373 px wide, 3 px after the label column |
+| Settings divider | 1 px high, 561 px wide, Grey 5, with 8 px above and below |
+
+States captured: at rest. The style of the header text is not established. Native way: a block added through the
+Inspector framework gets Bitwig's header and card; a section added through the Settings framework gets its label
+and divider.
+
+Measured: tree for boxes, pixels for the band, the radii and the divider.
+{: .fn}
+
+### U10. Head a section with Bitwig's own bar or label
+
+**Should**
+
+The Inspector separates blocks by cards with a centred upper case bar, Settings by a label at the left and a
+thin divider. The user finds a block by that pattern.
+
+- **Do:** in the Inspector use the centred upper case bar and one card per block; in Settings a label in the
+  left column and a 1 px divider between blocks.
+- **Don't:** use bold headings, boxes with titles in the outline, or a larger font.
+
+**Example:** the Inspector's "DEVICE" bar is 18.5 px high above a card that starts with "Show Help". In Settings,
+"Contrast" sits in the 185 px label column with its sliders in the control column.
+
+## Inspector row
+
+A parameter row of the Inspector: a title line with the label at the left, and for some an extra value line.
+
+<div class="stage g2"><div class="bw-panel"><div class="bw-card" style="padding:0"><div class="bw-prow">Pressure<i class="bw-ico" style="width:19px;height:23px" title="modulation button"></i></div><div class="bw-prow">ADSR<i class="bw-ico" style="width:19px;height:23px" title="modulation button"></i></div><div class="bw-vline"><span class="bw-num line">0.320</span></div></div></div></div>
+
+| Part | Value |
+|---|---|
+| Title line | 23 px high |
+| Row without a value line | 26 px high at a pitch of 25 px: rows overlap by 1 px |
+| Row with a value line | 43 px high |
+| Label | 9 px from the panel edge, text box 12.5 px high |
+| Modulation button | Box 19 × 23 px at the right, 9 px from the panel edge |
+| Value line | 17 px high, with a value box of 45 × 17 px |
+| Plain label and value row | Label at 8 px, a 42 × 21 px box at the right, 5 px from the panel edge |
+
+States captured: at rest. Native way: a row added through the Inspector framework is laid out by Bitwig.
+
+Measured: tree, on seven parameter rows and three label and value rows.
+{: .fn}
+
+### U11. Put the label left and the value right
+
+**Should**
+
+Every Inspector row reads the same way: name at the left edge, value or button at the right edge. The eye runs
+down two straight columns.
+
+- **Do:** start labels at the same inset and end value boxes at the same right edge.
+- **Don't:** centre a row, or put the label above its value when the panel is wide enough.
+
+**Example:** "Voices", "Voice Stacking" and "Steal fade time" start at 8 px, and their boxes all end 5 px from
+the panel's right edge.
+
+## Tab row
+
+The large tabs at the top of the Settings window.
+
+<div class="stage"><div class="bw-tabs"><span class="on">Settings</span><span>Packages</span><span>Help</span></div></div>
+
+| Part | Value |
+|---|---|
+| Tab cell | 185 × 61 px |
+| Pitch | 187 or 187.5 px (instances disagree) |
+| Label | Upper case, text box 29 px high, 16 px from the cell top, starting at the cell's left edge. Cap height 17 px |
+| Selected | Label `#ffffff` |
+| Unselected | Label sampled `#969696`. No underline and no background change |
+| Divider under the row | 1 px high, Grey 5 |
+| Close button | 25 × 25 px hit box |
+
+States captured: selected and unselected. The font style of the labels is not established; the sample sets Lato
+at 24 px to reach the measured cap height. "Color of unselected tabs" is a run-time key for a tab background,
+but this row has none. Native way: a mod does not add a tab here; it adds a section to a Settings page through
+the Settings framework.
+
+Measured: tree for cells, pixels for cap height and colours (SETTINGS, PACKAGES, HELP).
+{: .fn}
+
+### U12. Mark the selected tab by its text colour only
+
+**Should**
+
+Bitwig's large tabs have no underline, pill or box. The selected one is simply white among grey ones.
+
+- **Do:** keep the tabs in one row at the same size and change only the label's colour.
+- **Don't:** add an underline or a filled background to the selected tab.
+
+**Example:** in Settings, SETTINGS is white while PACKAGES and HELP are grey, above one 1 px divider.
+
+## Popup list
+
+The list a dropdown opens: rows, group headers in upper case and separators.
+
+<div class="stage"><div class="bw-menu" style="width:218px"><div class="bw-mhead">Preset Pages</div><div class="bw-mi"><i class="bw-ico" title="page icon"></i>Perform</div><div class="bw-mi"><i class="bw-ico" title="plus icon"></i>Add New Page</div><div class="bw-mhead">Device Pages</div><div class="bw-mi"><i class="bw-ico" title="page icon"></i>Default</div><div class="bw-msep"></div><div class="bw-mi"><i class="bw-ico" title="wrench icon"></i>Open Remote Controls Editor</div></div></div>
+
+| Part | Value |
+|---|---|
+| Window | 218 × 154 px on the measured list |
+| Rows from the window edge | 3 px left, right and top |
+| Item row | 25 px high, text box 15.5 px, cap height 10 px |
+| Group header row | 19.5 px high, orange upper case text, 8 px from the panel edge |
+| Separator row | 9 px high with one thin line |
+| Icon cell | 21 px wide, starting 7 px from the panel edge. Text starts at 31 px from the panel edge |
+| Fill and outline | "Menu background" `#3f3f3f`, outline "Menu stroke" `#272727` |
+| Text | "Menu text" `#ffffff`, style Menu 13 |
+| Corners | Square |
+
+States captured: at rest. The key of the orange header text is not established; the sample uses
+"Accent (default)". Whether the list has a shadow is unknown. Native way: the list of a dropdown built through a
+framework is Bitwig's own.
+
+Measured: tree for rows, pixels for the edge and the separator.
+{: .fn}
+
+### U13. Group a long list with headers and separators
+
+**Should**
+
+A flat list of many items has to be read from the top. Headers and separators let the user jump to the right
+group.
+
+- **Do:** name groups with the small upper case header and split unrelated items with a 9 px separator row.
+- **Don't:** indent items to show groups, or use empty rows as spacing.
+
+**Example:** the remote controls page list has the headers PRESET PAGES and DEVICE PAGES and one separator above
+"Open Remote Controls Editor".
+
+## Context menu
+
+The right-click menu: icon, label and shortcut per row, with separators between groups.
+
+<div class="stage"><div class="bw-menu" style="width:253px"><div class="bw-mi"><i class="bw-ico" title="tick icon"></i>Track active</div><div class="bw-msep"></div><div class="bw-mi"><i class="bw-ico" title="edit icon"></i>Open in Editor<kbd>Enter</kbd></div><div class="bw-msep"></div><div class="bw-mi"><i class="bw-ico" title="rename icon"></i>Rename<kbd>⌘R</kbd></div><div class="bw-msep"></div><div class="bw-mi hover"><i class="bw-ico" title="merge icon"></i>Merge Duplicate Patterns</div><div class="bw-msep"></div><div class="bw-mi"><i class="bw-ico none"></i>Add Track</div></div></div>
+
+| Part | Value |
+|---|---|
+| Window | 253 px wide on the measured track menu |
+| Rows from the window edge | 3 px left, right and top, of which 1 px is the outline and 2 px are fill |
+| Item row | 25 px high |
+| Separator row | 9 px high; its line is "Menu separator" `#8c8c8c`, one device pixel thick, 10 px from each window edge |
+| Icon | 21 × 21 px box in a cell that starts 7 px from the panel edge |
+| Label | Starts 31 px from the panel edge. Text box 15.5 px, cap height 10 px |
+| Shortcut | Right-aligned, ending 8 px from the panel's right edge, in "Menu Icon" `#c3c3c3` |
+| Fill, outline, corners | "Menu background", 1 px "Menu stroke", square |
+| Hovered row | 25 px high, inset 3 px from the window edge, radius 5 px, fill sampled `#c8c8c8`, label `#3f3f3f` |
+| Colour strip row | 53 px high, swatches 19 × 15.5 px at a pitch of 20 px |
+| Edit row (CUT, COPY, ...) | 39 px high, tiles 37 × 39 px with a 21 px icon and an upper case label |
+
+States captured: at rest and hovered. The hovered row turns light and its label dark; the key of that fill is not
+established. Whether the menu has a shadow is unknown. Native way: items added through the menus framework are
+rows of Bitwig's own menu.
+
+Measured: tree for rows and insets, pixels for outline, separator, hover fill and radius. One hovered row.
+{: .fn}
+
+### U14. Keep menu rows 25 high with the shortcut at the right
+
+**Should**
+
+A menu is scanned down its left edge for the label and across to the right for the key. Both columns have to be
+straight.
+
+- **Do:** keep the icon cell even for rows without an icon, right-align shortcuts, and separate groups with the
+  9 px row.
+- **Don't:** put the shortcut in the label, or tint a row to make it stand out.
+
+**Example:** in the track menu "Open in Editor" starts at the same inset as "Track active", and its shortcut
+"Enter" ends 8 px from the panel's right edge.
+
+## Browser row
+
+A row of a dark list: icon, label, and a chevron where the row opens further.
+
+<div class="stage g5"><div class="bw-list"><div style="flex:1"><div class="bw-brow"><i class="bw-ico" title="device icon"></i>Amp<span class="bw-chev"></span></div><div class="bw-brow"><i class="bw-ico" title="device icon"></i>Arpeggiator<span class="bw-chev"></span></div><div class="bw-brow"><i class="bw-ico" title="device icon"></i>Audio Receiver</div></div></div></div>
+
+| Part | Value |
+|---|---|
+| Row | 23 px high at a pitch of 23 px; 215 px wide in the browser |
+| Background | Grey 0 `#0f0f0f` |
+| Icon | Box 23 × 23 px, 8 px from the row's left edge; the drawn icon is 17 × 17 px |
+| Label | 5 px after the icon box, text box 13 px high, 5 px from the row top. "Dark tree text" `#ffffff` |
+| Chevron | Button 21 × 21 px, 12 px from the panel edge; the drawn chevron is 5 × 8 px |
+
+States captured: at rest. A selected row was not on any screenshot: the run-time keys are
+"Dark tree background (selected)" `#387097` and, when the list has no focus,
+"Dark tree background (standby selected)" `#2c3b45`, by the theme file only. Native way: content shown through
+Bitwig's own browser or lists is drawn by Bitwig.
+
+Measured: tree for boxes, pixels for the drawn icon and chevron, on six rows.
+{: .fn}
+
+### U15. Keep list rows 23 high with icon then label
+
+**Should**
+
+Lists are dense in Bitwig: 23 px rows without gaps. Taller rows show fewer items and look like another
+program's list.
+
+- **Do:** put a 17 px icon in a 23 px box, the label 5 px after it, and a chevron at the right only where the
+  row opens something.
+- **Don't:** add gaps or lines between rows, or a chevron on a row that opens nothing.
+
+**Example:** "Amp" and "Arpeggiator" in the device browser are 23 px rows with a chevron; a row without
+sub-items has none.
+
+## Scrollbar
+
+Two kinds were on screen: the thin scrollbar of a list, and the arranger's overview bar with its zoom strip.
+
+<div class="stage g5"><div class="bw-list" style="width:auto"><div class="bw-vscroll" style="height:69px"><i></i></div></div><div class="bw-hscroll" style="width:24em"><i style="width:60%"></i></div><div class="bw-zoom"><i class="bw-ico" title="left arrow"></i><i></i><i class="bw-ico" title="right arrow"></i></div></div>
+
+| Part | Value |
+|---|---|
+| List scrollbar track | 12 px wide. No track is drawn: it has the list's colour |
+| List scrollbar thumb | 4 px wide, at the track's right edge, flat, no stroke, square at the measured size of 4 × 8 px. Its colour equals Grey 4 |
+| Overview bar | 29 px high. Background Grey 2 with a sampled `#1f1f1f` line at top and bottom |
+| Overview thumb | 29 px high, 1 px outline sampled `#666666`, fill sampled `#404040`, radius 3.25 px |
+| Zoom strip | 318 × 21 px, end buttons 21 × 21 px, thumb drawn 90.5 × 17 px, sampled `#555555`, square |
+
+States captured: at rest. The run-time theme has scrollbar keys ("Scrollbar", "Modern Scrollbar Handle
+(active)" and others); which one each of these bars uses is not established. The radius of a list thumb at
+larger sizes is unknown. Native way: a scrolling area made through Bitwig's own containers gets Bitwig's
+scrollbar.
+
+Measured: tree for boxes, pixels for colours and radius. One list scrollbar was on screen.
+{: .fn}
+
+### U16. Keep a list scrollbar thin and flat
+
+**Should**
+
+In a list the scrollbar is a 4 px thumb with no visible track. It takes no attention until it is needed.
+
+- **Do:** reserve 12 px for it and draw only the thumb.
+- **Don't:** draw a wide track with arrows, or let the system's scrollbar show through.
+
+**Example:** the browser's scrollbar is a 12 px column in the list's own colour with a 4 px thumb at its right
+edge.
+
+## Track header
+
+The header of an arranger track: colour strip, icon, name, three buttons, volume and meter.
+
+<div class="stage g2"><div class="bw-track"><i style="--c:#e6bc53"></i><div><i class="bw-ico" style="width:17px;height:15px" title="track type icon"></i><span class="name">Track 1</span><span><span class="bw-tb3"><span class="rec" title="record arm, lit"></span><span>S</span><span>M</span></span><span class="bw-num vol">−9.0 dB</span></span><i class="bw-ico bw-meter" title="level meter"></i></div></div><div class="bw-track"><i style="--c:#a5c451"></i><div><i class="bw-ico" style="width:17px;height:15px" title="track type icon"></i><span class="name">Track 2</span><span><span class="bw-tb3"><span title="record arm"></span><span class="solo">S</span><span>M</span></span><span class="bw-num vol">−12.0 dB</span></span><i class="bw-ico bw-meter" title="level meter"></i></div></div></div>
+
+| Part | Value |
+|---|---|
+| Row | 43 px high at a pitch of 44 px. The header column is 200 px wide |
+| Colour strip | 15 px wide, then 1 px gap to the body |
+| Body | Fill not settled: one source gives the panel frame colour (Grey 5), another reads a darker background behind the volume field. The sample uses Grey 5. Content box 179 × 37 px, inset 1 px left and 3 px top |
+| Track icon | Box 17 × 15 px |
+| Name area | 58 × 33 px, 3 px after the icon |
+| Buttons | Three, 25.5 px, 25.5 px and 26 px wide and 17 px high, overlapping by 1 px: 75 px together. Icon box 15 × 15 px |
+| Button stroke | 1 px "Button stroke", 0.5 px top highlight. Outer left corners about 3 px, inner corners square; the right end fits 2.7, 0.9 and 2.3 on three tracks |
+| Volume field | 75 × 17 px, 3 px below the buttons, fill sampled `#383838`, radius 2.25 px. Value right-aligned |
+| Meter | 15 × 37 px at the right, 3 px from the edge |
+
+States captured: record arm lit ("Record button color" `#ec0808`) and solo lit (sampled `#d2c904`, key not
+established). No lit mute was on any screenshot. Native way: this is Bitwig's own surface. A mod does not draw a
+track header.
+
+Measured: tree for boxes, pixels for strokes, radii and colours, on six tracks.
+{: .fn}
+
+### U17. Leave the track header to Bitwig
+
+**Should**
+
+The track header is where users arm, solo and mute by position, without looking. A copy of it that differs by a
+pixel or a state breaks that habit.
+
+- **Do:** show track state in your own panel with the same order, the same letters S and M and the track's
+  colour.
+- **Don't:** draw over Bitwig's track header or reorder its buttons
+  ([P3](https://fatyzzz.github.io/patchbay-guideline/place.html#p3-put-mod-rows-below-bitwig-rows)).
+
+**Example:** each track header has its three buttons in a group of 75 px with the volume field of the same width
+right below it.
+
+## Device frame
+
+A device in the device panel: a rounded frame with a vertical header strip on its left.
+
+<div class="stage g0"><div class="bw-chain" style="padding:0"><i class="bw-slot bw-ico" title="slot between devices"></i><div class="bw-device"><i title="header strip: power button and vertical name"></i><div><div class="bw-kcell"><div class="bw-knob"><i></i></div>Pitch</div><div class="bw-kcell"><div class="bw-knob" style="--v:20%;--a:-40deg"><i></i></div>Attack</div><div class="bw-kcell"><div class="bw-knob" style="--v:28%;--a:-25deg"><i></i></div>Release</div></div></div><i class="bw-slot bw-ico" title="slot between devices"></i></div></div>
+
+| Part | Value |
+|---|---|
+| Device | 219 px high; its width follows its content (321.5 px and 809 px seen) |
+| Header strip | 27 px wide at the left, with content 21 × 213 px inset 3 px. Its name is written vertically, in upper case |
+| Header strip colour | Equals "Device Header (selected)" `#646464` on screen. Not confirmed by other evidence |
+| Frame | Grey 5: 3 px at the top, 3.5 px at the bottom, 3 px at the right, 3 px between strip and body |
+| Body fill | Equals "Grey Display Background" `#1d1d1d` drawn opaque. Not confirmed by other evidence |
+| Outer corner radius | 8 px |
+| Chain background | Grey 0 |
+| Slot between devices | 21 px wide, no gap to the device |
+| Chain top inset | 12 px |
+
+States captured: one look. Both devices on screen matched it; a selected and an unselected device were not told
+apart. Native way: this is Bitwig's own surface. A mod does not draw a device frame around its panel.
+
+Measured: tree for boxes, pixels for the frame, colours and radius, on two devices.
+{: .fn}
+
+### U18. Do not frame your panel as a device
+
+**Should**
+
+The frame with the strip on its left means a device in the chain: it can be moved, switched off and saved. A
+panel that only looks like one promises all that.
+
+- **Do:** use the device look only for something that is a device in the chain.
+- **Don't:** borrow the frame, the strip or the 8 px corners to decorate a panel.
+
+**Example:** a device is 219 px high with a 27 px strip at its left, and the next device follows after a slot of
+21 px.
+
+## Knob
+
+A round knob with a value ring around it and its label below.
+
+<div class="stage" style="background:#1d1d1d"><div class="bw-kcell"><div class="bw-knob"><i></i></div>Pitch</div><div class="bw-kcell" style="margin-left:-18px"><div class="bw-knob" style="--v:20%;--a:-40deg"><i></i></div>Attack</div></div>
+
+| Part | Value |
+|---|---|
+| Box | 45 × 45 px at a pitch of 52 px |
+| Body | 33 px across, outline to outline. Gradient sampled `#a3a3a3` to `#5b5b5b`; outline "Knob Stroke" `#232323`, one device pixel |
+| Value ring | 44 px across (1 px less than the box), solid core 1.5 px, 2.5 px with anti-aliasing, 3 px from the body |
+| Ring colours | Value arc "Knob Value Color" `#ff7d0f`; the rest of the ring sampled `#696969` |
+| Pointer | Equals "Knob Line" `#f2f2f2` on screen |
+| Label | Text box 13 px high, its top 40 px below the top of the knob box, so it overlaps the box by 5 px. Centred |
+| Body to label ink | 4 px |
+
+States captured: at rest, with different values. The start and end angles of the ring were not measured.
+Native way: a knob that Bitwig builds for a parameter is its own, with its own drag, automation and modulation
+([K7](https://fatyzzz.github.io/patchbay-guideline/input.html#k7-make-the-mouse-behave-as-in-bitwig)).
+
+Measured: tree for the box and label, pixels for body, ring and colours, on three knobs.
+{: .fn}
+
+### U19. Give a knob its value ring and a label
+
+**Should**
+
+The ring shows the value at a glance and the label below says what it is. A bare knob shows neither.
+
+- **Do:** draw the value arc in "Knob Value Color" on a grey ring, and centre a short label under the knob.
+- **Don't:** use a knob for a choice between a few named options. That is a segmented group or a dropdown.
+
+**Example:** "Pitch", "Attack" and "Release" are 45 px knob boxes 52 px apart, each with its label 4 px under
+the body.
+
+## Transport display
+
+The dark rounded display in the middle of the toolbar: tempo, time signature, position and time.
+
+<div class="stage g5"><div class="bw-transport"><div style="padding-left:5px"><i class="bw-ico" title="status icons"></i><i class="bw-ico" title="status icons"></i></div><div><span>250.00</span><span>4/4</span></div><div><span>31.1.1.50</span><span>0:28.830</span></div><div></div></div></div>
+
+| Part | Value |
+|---|---|
+| Box | 454.5 × 41 px, no stroke |
+| Fill | "Display Background" `#1c1c1c`, on the toolbar's Grey 5 |
+| Corner radius | 8 px |
+| Section separator | 1 px wide, full height, Grey 5 |
+| Section padding | 8 px after a separator, 7 px before the next |
+| Content | Two rows 17 px high with a gap of 2 px, or two rows of 21 px sharing 1 px |
+| Value text | Blue. Close to "Accent (hitech)" `#3ebaff`, which is unconfirmed |
+
+States captured: one, while stopped. The face of the numbers is not established, see [Type](https://fatyzzz.github.io/patchbay-guideline/type.html). Native
+way: this is Bitwig's own surface. A mod does not add to it or copy it
+([K6](https://fatyzzz.github.io/patchbay-guideline/input.html#k6-leave-the-transport-alone)).
+
+Measured: tree for boxes, pixels for the fill, radius and separators.
+{: .fn}
+
+### U20. Keep the transport look for the transport
+
+**Should**
+
+Blue numbers in a dark rounded display mean Bitwig's transport: tempo, position, time. The same look somewhere
+else reads as a second transport.
+
+- **Do:** show your own numbers in an ordinary value box.
+- **Don't:** copy the blue display for a counter or a clock of your own.
+
+**Example:** the display is 454.5 × 41 px with a radius of 8 px, split by 1 px separators into sections of two
+17 px rows.
+
+## Status bar
+
+The bar at the bottom of the window: icon buttons, the view switch and hints.
+
+<div class="stage" style="padding:0"><div class="bw-status"><span class="bw-ib"><i class="bw-ico" title="info icon"></i></span><em></em><span class="bw-view"><span class="on">Arrange</span><span>Mix</span><span>Edit</span></span><em></em><span class="bw-ib"><i class="bw-ico" title="panel icon"></i></span><span class="bw-ib"><i class="bw-ico" title="panel icon"></i></span><span class="bw-ib"><i class="bw-ico" title="panel icon"></i></span></div></div>
+
+| Part | Value |
+|---|---|
+| Bar | 33 px high, Grey 3, content 8 px from each end |
+| View switch | 125.5 × 21 px. Cells as wide as their labels: ARRANGE 58 px, MIX 27 px, EDIT 30.5 px, 5 px apart |
+| Cell label | Upper case, 3 px from the cell's left edge, text box 13 px high. Cap height 7.5 to 8.5 px (instances disagree) |
+| Selected view | Label in "Accent (default)". The cells have no fill, stroke or radius of their own |
+| Other views | Label in "Medium Light Text" |
+| Separator | A line 2 × 17 px in a cell 2 × 33 px |
+| Icon button | 25 × 33 px with a 19 × 19 px icon, at a pitch of 27 px |
+
+States captured: one view selected. The colour of the separator line was not sampled. Native way: a panel
+registered through the Panels framework gets its button in this bar from Bitwig.
+
+Measured: tree for boxes, pixels for the colours.
+{: .fn}
+
+### U21. Mark the active view by its label colour
+
+**Should**
+
+The view switch has no boxes: the active view is the one written in the accent colour. A filled button would be
+the loudest thing in the bar.
+
+- **Do:** keep bar buttons flat, and light the label or the icon of what is showing.
+- **Don't:** add a filled or outlined button to the status bar.
+
+**Example:** with the arranger showing, ARRANGE is in "Accent (default)" while MIX and EDIT are in "Medium Light
+Text".
+
+## Mixer strip
+
+One channel of the mixer: name, sends, buttons, pan, volume, meter and fader.
+
+<div class="stage" style="background:#5a5a5a"><div class="bw-strip"><div class="name" style="--c:#e6bc53">Track 1</div><div class="sends"><span class="bw-btn">FX 1</span><i class="bw-ico" title="send knob"></i></div><div class="body"><span class="bw-tb3 mix"><span class="rec" title="record arm, lit"></span><span>S</span><span>M</span></span><div class="bw-pan"><i></i></div><div class="bw-volrow"><span>-4.2</span><span class="bw-num">−9.0 dB</span></div><div class="bw-fad"><i class="bw-ico scale-col" title="dB scale"></i><span class="m"><i class="bw-ico"></i><i class="bw-ico"></i></span><span class="f"><i></i></span></div></div></div></div>
+
+| Part | Value |
+|---|---|
+| Strip | 85 px wide at a pitch of 86 px. The gap between strips equals Grey 6 on screen |
+| Name header | 85 × 46 px, with a name row of 85 × 19 px |
+| Sends row | 85 × 31.5 px: send button 52 × 21 px, send knob box 29 × 25.5 px |
+| Main body | 85 × 200 px, content inset 3 px |
+| Record, S, M | 27 × 21 px each, overlapping by 1 px, icon box 15 × 15 px. 1 px stroke, outer radius 3 px, inner corners square |
+| Pan | A bar 75 × 17 px in a cell 79 × 21 px, 3 px below the buttons, with an orange centre line |
+| Volume | Value field 59 × 17 px, with a peak readout 18 × 11 px to its left |
+| Meter | Box 13 × 126 px holding two channels of 6 × 118 px, 1 px apart |
+| dB scale | Column 18 × 126 px |
+| Fader | A fill 31 px wide, sampled `#79532d`, under a level line 1 px high in "Accent (default)". No separate track, and no handle was measured |
+
+States captured: record arm lit. The fill of the strip, of the pan bar and of the empty meter were not sampled;
+the sample uses Grey 5 and "Display Background" and marks the meter with dashed boxes. Native way: this is
+Bitwig's own surface. A mod does not draw a mixer strip.
+
+Measured: tree for boxes, pixels for strokes, the meter channels and the fader of one strip.
+{: .fn}
+
+### U22. Match the strip width in the mixer
+
+**Should**
+
+Everything in the mixer lines up in columns 85 px wide, one per track. Something of another width shifts every
+column to its right out of line with the arranger's tracks.
+
+- **Do:** if you show per-track controls next to the mixer, use columns of 85 px, 1 px apart, in track order.
+- **Don't:** draw your own fader with a handle. Bitwig's is a fill with a level line.
+
+**Example:** the strips in the mixer start 86 px apart, and each holds its buttons, pan bar and volume field in
+a body 79 px wide.
 
 
 ---
@@ -745,6 +2381,95 @@ Taste and polish. Break one when you have a reason.
 - [ ] Everything stays reachable in a narrow panel and at every zoom.
   [L7](https://fatyzzz.github.io/patchbay-guideline/look.html#l7-keep-everything-reachable-in-a-narrow-panel)
 - [ ] Advanced columns and options are opt-in. [L8](https://fatyzzz.github.io/patchbay-guideline/look.html#l8-show-less-by-default)
+
+**Colour**
+
+- [ ] Colour keys are names of the run-time theme, not names found only in `default.theme`.
+  [C1](https://fatyzzz.github.io/patchbay-guideline/colour.html#c1-use-the-run-time-key-names)
+- [ ] No colour was sampled from a screenshot and pasted in.
+  [C2](https://fatyzzz.github.io/patchbay-guideline/colour.html#c2-never-copy-a-colour-from-a-screenshot)
+- [ ] Surfaces use Grey 0 to Grey 6, the step Bitwig uses for that kind of surface.
+  [C3](https://fatyzzz.github.io/patchbay-guideline/colour.html#c3-build-surfaces-from-the-grey-ladder)
+- [ ] What is on is lit with "Accent (default)", with "Dark Text" on it.
+  [C4](https://fatyzzz.github.io/patchbay-guideline/colour.html#c4-use-accent-default-for-the-lit-state)
+- [ ] Text uses "Light Text", "Medium Light Text" and "Subtle Light Text" by importance.
+  [C5](https://fatyzzz.github.io/patchbay-guideline/colour.html#c5-use-the-three-levels-of-light-text)
+- [ ] Record red and the meter colours are used only for recording and level.
+  [C6](https://fatyzzz.github.io/patchbay-guideline/colour.html#c6-keep-semantic-colours-for-their-meaning)
+- [ ] Track colours are read from the track or clip, not hard-coded.
+  [C7](https://fatyzzz.github.io/patchbay-guideline/colour.html#c7-take-track-colours-from-the-track)
+- [ ] Keys with alpha are drawn with their alpha over the surface they sit on.
+  [C8](https://fatyzzz.github.io/patchbay-guideline/colour.html#c8-blend-alpha-colours-over-the-real-background)
+
+**Type**
+
+- [ ] Fonts are asked for by run-time style name, with a fallback style.
+  [T1](https://fatyzzz.github.io/patchbay-guideline/type.html#t1-ask-for-a-font-style-by-name)
+- [ ] Labels, values and button text are set in Default. [T2](https://fatyzzz.github.io/patchbay-guideline/type.html#t2-use-default-for-labels-and-values)
+- [ ] Letter case copies the same kind of Bitwig control. [T3](https://fatyzzz.github.io/patchbay-guideline/type.html#t3-follow-bitwig-letter-case)
+- [ ] Numbers are written in Bitwig's formats. [T4](https://fatyzzz.github.io/patchbay-guideline/type.html#t4-write-numbers-the-way-bitwig-does)
+- [ ] Values are centred in a dark display box and right-aligned in a light field and a volume box.
+  [T5](https://fatyzzz.github.io/patchbay-guideline/type.html#t5-align-value-text-as-that-kind-of-box-does)
+
+**Metrics**
+
+- [ ] Controls are 21 px high, or 17 px inside dense rows. [M1](https://fatyzzz.github.io/patchbay-guideline/metrics.html#m1-make-a-control-21-high)
+- [ ] Rows of 21 px are stacked with a gap of 3 px. [M2](https://fatyzzz.github.io/patchbay-guideline/metrics.html#m2-step-rows-by-24)
+- [ ] Cells of a group overlap by 1 px and have square inner corners.
+  [M3](https://fatyzzz.github.io/patchbay-guideline/metrics.html#m3-let-neighbours-share-one-border)
+- [ ] Panels and cards are 2 px apart, and a card's content is inset by 3 px.
+  [M4](https://fatyzzz.github.io/patchbay-guideline/metrics.html#m4-inset-by-2-3-and-5)
+- [ ] Each shape has the corner radius of the same kind of Bitwig shape. [M5](https://fatyzzz.github.io/patchbay-guideline/metrics.html#m5-round-by-role)
+- [ ] What can be pressed has an outline; what holds a value is flat.
+  [M6](https://fatyzzz.github.io/patchbay-guideline/metrics.html#m6-stroke-raised-controls-and-leave-fields-flat)
+- [ ] Text sits in a 13 px high box centred in its control. [M7](https://fatyzzz.github.io/patchbay-guideline/metrics.html#m7-give-text-a-13-high-box)
+
+**Components**
+
+- [ ] A button is 21 px high with the 1 px outline, top highlight, 3 px radius and a centred label.
+  [U1](https://fatyzzz.github.io/patchbay-guideline/components.html#u1-make-a-button-a-raised-control-21-high)
+- [ ] Toolbar buttons that belong together are joined, with 8 px between groups.
+  [U2](https://fatyzzz.github.io/patchbay-guideline/components.html#u2-group-toolbar-buttons-that-belong-together)
+- [ ] A toggle is a disc lit with "Accent (default)" when on, followed by its label.
+  [U3](https://fatyzzz.github.io/patchbay-guideline/components.html#u3-show-a-toggle-as-a-lit-disc-with-its-label)
+- [ ] A segmented group has cells of one width and exactly one lit.
+  [U4](https://fatyzzz.github.io/patchbay-guideline/components.html#u4-use-a-segmented-group-for-a-few-exclusive-choices)
+- [ ] A value sits centred in the flat dark 42 × 21 px box.
+  [U5](https://fatyzzz.github.io/patchbay-guideline/components.html#u5-show-a-value-in-a-flat-dark-box)
+- [ ] A text field is flat, without an outline, with an italic placeholder.
+  [U6](https://fatyzzz.github.io/patchbay-guideline/components.html#u6-leave-a-text-field-flat-and-without-an-outline)
+- [ ] A dropdown shows the current choice at the left and the small down arrow at the right.
+  [U7](https://fatyzzz.github.io/patchbay-guideline/components.html#u7-mark-a-dropdown-with-the-small-down-arrow)
+- [ ] A checkbox is a 17 px disc, lit with a dark tick when checked.
+  [U8](https://fatyzzz.github.io/patchbay-guideline/components.html#u8-draw-a-checkbox-as-a-disc-with-a-tick)
+- [ ] A slider has its value box 3 px to its right and an accent line at the end of the fill.
+  [U9](https://fatyzzz.github.io/patchbay-guideline/components.html#u9-pair-a-slider-with-its-value-box)
+- [ ] Sections are headed the way the Inspector or Settings heads them.
+  [U10](https://fatyzzz.github.io/patchbay-guideline/components.html#u10-head-a-section-with-bitwigs-own-bar-or-label)
+- [ ] In a row the label is at the left and the value box ends at the shared right edge.
+  [U11](https://fatyzzz.github.io/patchbay-guideline/components.html#u11-put-the-label-left-and-the-value-right)
+- [ ] The selected tab differs from the others by its text colour only.
+  [U12](https://fatyzzz.github.io/patchbay-guideline/components.html#u12-mark-the-selected-tab-by-its-text-colour-only)
+- [ ] A long popup list has group headers and 9 px separator rows.
+  [U13](https://fatyzzz.github.io/patchbay-guideline/components.html#u13-group-a-long-list-with-headers-and-separators)
+- [ ] Menu rows are 25 px high, keep the icon cell, and have the shortcut at the right.
+  [U14](https://fatyzzz.github.io/patchbay-guideline/components.html#u14-keep-menu-rows-25-high-with-the-shortcut-at-the-right)
+- [ ] List rows are 23 px high with a 17 px icon, then the label.
+  [U15](https://fatyzzz.github.io/patchbay-guideline/components.html#u15-keep-list-rows-23-high-with-icon-then-label)
+- [ ] A list scrollbar takes 12 px and shows only a thumb.
+  [U16](https://fatyzzz.github.io/patchbay-guideline/components.html#u16-keep-a-list-scrollbar-thin-and-flat)
+- [ ] Track state in your own panel copies the order, letters and colour of the track header.
+  [U17](https://fatyzzz.github.io/patchbay-guideline/components.html#u17-leave-the-track-header-to-bitwig)
+- [ ] The device frame is used only for a device in the chain.
+  [U18](https://fatyzzz.github.io/patchbay-guideline/components.html#u18-do-not-frame-your-panel-as-a-device)
+- [ ] A knob has its value arc in "Knob Value Color" and a short label under it.
+  [U19](https://fatyzzz.github.io/patchbay-guideline/components.html#u19-give-a-knob-its-value-ring-and-a-label)
+- [ ] Your own numbers are in an ordinary value box, not in the transport look.
+  [U20](https://fatyzzz.github.io/patchbay-guideline/components.html#u20-keep-the-transport-look-for-the-transport)
+- [ ] Bar buttons are flat, and the active view is marked by its label or icon colour.
+  [U21](https://fatyzzz.github.io/patchbay-guideline/components.html#u21-mark-the-active-view-by-its-label-colour)
+- [ ] Per-track controls next to the mixer use columns of 85 px, 1 px apart, in track order.
+  [U22](https://fatyzzz.github.io/patchbay-guideline/components.html#u22-match-the-strip-width-in-the-mixer)
 
 **Keys, mouse and sound**
 
