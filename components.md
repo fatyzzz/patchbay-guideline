@@ -22,8 +22,13 @@ not measured. The web font is Lato 400 and 700, so weights differ slightly from 
 on a Retina display only. The shape of ticks, arrows, knob pointers and knob arcs was not measured.
 {: .fn}
 
-Hover and pressed looks are missing for every control but the menu row: the hover captures show no change on a
-button, and no pressed state was captured. Disabled looks were not captured either.
+Hover and pressed looks were not captured for any control but the menu row: the hover captures show no change on
+a button, and no pressed state was captured. What is known comes from the program code of 6.1.10, not from
+pixels: a toggle icon is "Normal Toggle Icon" `#9e9e9e` at rest, "Mouse Over Toggle Icon" `#bababa` under the
+mouse, "Pressed Toggle Icon" `#858585` while held and "Active Toggle Icon (Playing)" `#dedede` when on. For a
+pressed button the code holds a face key, "Pressed button background", and a shape named "Pressed Button" with
+the same outline and radius and no inner lines. Which widgets use these keys and that shape was not followed in
+the code and not checked on screen. Disabled looks were not captured either.
 
 ## Button
 
@@ -36,9 +41,10 @@ A raised control with a centred label, in title case.
 | Height | 21 px |
 | Width | Set by the layout, not by the label: 151 px, 91 px, 81 px seen |
 | Outline | 1 px, "Button stroke" `#282828` |
-| Top highlight | 0.5 px under the top outline, sampled `#898989` on grey, `#ffa84e` on orange |
-| Fill | Vertical gradient, sampled `#646464` to `#545454`. Key not established |
-| Corner radius | 3 px |
+| Top highlight | 0.5 px under the top outline, "Knob Emboss Highlight" `#ffffff3c`. Sampled `#898989` on grey, `#ffa84e` on orange |
+| Bottom shadow | 0.5 px above the bottom outline, "Knob Emboss Shadow" `#0000003c`. Sampled `#414141` on grey |
+| Fill | "Button background" blended with the surface behind, then a vertical gradient: brightness +0.05 at the top, -0.025 at the bottom. Sampled `#646464` to `#545454` on Grey 3. See [Colour](colour.md#controls) |
+| Corner radius | 3 px measured at the outer edge. The code gives the shape a radius of 2.5 and a stroke of 1 |
 | Label | Text box 13 px high, centred. Cap height 7.5 px |
 | Gap to a neighbouring button | 3 px |
 
@@ -46,7 +52,8 @@ States captured: off, and on (the lit "Auto" button: sampled gradient `#ff8d17` 
 "Accent (default)" `#ff8713` at that contrast, with "Dark Text"). Native way: a button added through the
 Inspector or Settings framework is Bitwig's own.
 
-Tree: sizes. Pixels: strokes, fill, radius. Four buttons.
+Tree: sizes. Pixels: strokes, fill, radius. Four buttons. Code: the keys of the fill, the outline and the two
+inner lines, the gradient amounts, radius 2.5, stroke 1.
 {: .fn}
 
 ### U1. Make a button a raised control 21 high
@@ -149,7 +156,9 @@ the Inspector a dimmed variant: outline and dividers sampled `#323232`, off cell
 `#454545`, selected cell sampled `#61503f`, a dimmed orange. The label colours of the dimmed variant were not
 sampled. Native way: a choice added through the Inspector or Settings framework is Bitwig's own.
 
-Tree: sizes. Pixels: strokes, radius, colours. Five groups.
+Tree: sizes. Pixels: strokes, radius, colours. Five groups. Code: the default style of a button group has a gap
+of -1 between its buttons (the 1 px overlap), square inner corners, and tries to keep its buttons the same
+length.
 {: .fn}
 
 ### U4. Use a segmented group for a few exclusive choices
@@ -681,11 +690,16 @@ A round knob with a value ring around it and its label below.
 | Label | Text box 13 px high, its top 40 px below the top of the knob box, so it overlaps the box by 5 px. Centred |
 | Body to label ink | 4 px |
 
-States captured: at rest, with different values. The start and end angles of the ring were not measured.
+The ring starts at 130° and spans 280°, so it ends at 410° (50°): the angle of the value is 130° + 280° × value,
+with the value from 0 to 1. Angles run clockwise from the 3 o'clock direction, so the gap of 80° is at the
+bottom. The knob in this table is the size the code calls large; all five sizes are on
+[Metrics](metrics.md#knob-sizes).
+
+States captured: at rest, with different values.
 Native way: a knob that Bitwig builds for a parameter is its own, with its own drag, automation and modulation
 ([K7](input.md#k7-make-the-mouse-behave-as-in-bitwig)).
 
-Tree: box, label. Pixels: body, ring, colours. Three knobs.
+Tree: box, label. Pixels: body, ring, colours. Three knobs. Code: ring angles, the size table.
 {: .fn}
 
 ### U19. Give a knob its value ring and a label

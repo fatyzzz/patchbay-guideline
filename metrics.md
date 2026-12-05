@@ -13,7 +13,12 @@ here is in logical px (device px / 2), which is what the interface shows at 100 
 real: they are one device pixel. Colours on this page are named by their key, see [Colour](colour.md).
 
 How each value was measured is given under its table: **tree** means read from the rectangles of Bitwig's widget
-tree, **pixels** means measured on the screenshot.
+tree, **pixels** means measured on the screenshot, **code** means read from the program code of 6.1.10.
+{: .fn}
+
+In the code a size is a number of units, and one unit is 1 px at 100 % scale. Bitwig turns units into device
+pixels as units × s / 4 (rounded down for a whole number of units), where s is a whole number: 4 at 100 %, 8 at 200 %. So the interface scales
+in steps of 25 %, and the logical px on this page are the code's units. Code.
 {: .fn}
 
 ## The numbers that define the system
@@ -125,13 +130,34 @@ Tree; pixels for the Inspector frame and the gaps between cards and panels (both
 | Inspector section card, menu and popup window, inner corners of grouped buttons, list scrollbar thumb | 0 |
 
 Pixels, circle fit to the corner (about 0.1 device px): toolbar button 3.1, taken as 3; track header group end 2.7, 0.9, 2.3 on three tracks.
+Code: the plain button's shape has a radius of 2.5 and a stroke of 1. That fits a measured 3 if the 2.5 is the
+radius of the middle of the stroke, which was not proven.
+{: .fn}
+
+## Knob sizes
+
+The code defines five knob sizes. The box is what the layout sees; the body and the ring are drawn inside it.
+
+| Size | Box | Body radius | Ring radius | Ring width | Centre area radius |
+|---|---|---|---|---|---|
+| tiny | 21 × 19 | 6.5 | 9.5 | 1.5 | 2 |
+| small | 29 × 29 | 8.5 | 13 | 2 | 3 (not set, the default) |
+| normal | 37 × 37 | 12 | 17 | 2 | 3 |
+| large | 45 × 45 | 15.5 | 21 | 2 | 4 |
+| huge | 61 × 61 | 23 | 29 | 2 | 6 |
+
+The ring starts at 130° and spans 280° (see [Knob](components.md#knob)). The device knobs measured on
+[Components](components.md#knob) are the large size, and the pixels agree with the code: the body is 33 px
+across, which is 2 × 15.5 plus the outline, and the ring is 44 px across, which is 2 × 21 plus its width of 2.
+
+Code: the table and the angles. Pixels: the large size only. Where Bitwig uses the other four was not checked.
 {: .fn}
 
 ## Strokes
 
 | Element | Stroke |
 |---|---|
-| Raised control | 1 px outline in "Button stroke", then a 0.5 px lighter line under the top edge |
+| Raised control | 1 px outline in "Button stroke", then a 0.5 px lighter line under the top edge and a 0.5 px darker line above the bottom edge |
 | Sunken field | None: a flat dark fill straight on the surface |
 | Grouped buttons, segmented cells | One shared 1 px line between neighbours |
 | Menu and popup window | 1 px outline in "Menu stroke" |
@@ -140,9 +166,9 @@ Pixels, circle fit to the corner (about 0.1 device px): toolbar button 3.1, take
 | Arranger overview scrollbar thumb | 1 px outline |
 | Slider value line | 1.5 px in "Accent (default)" |
 | Settings list selection bar | 2 px wide, 23 px high, in "Accent (default)" |
-| Knob value ring | 1.5 px solid core, 2.5 px with its anti-aliasing |
+| Knob value ring | 1.5 px solid core, 2.5 px with its anti-aliasing. The code's ring width is 2 |
 
-Pixels.
+Pixels. Code: outline width 1 of the plain button, ring width 2.
 {: .fn}
 
 ## Text boxes
@@ -193,7 +219,10 @@ The widget rectangle is not always what is drawn. Use the drawn size for looks a
 ## Not measured
 
 - Hover and pressed looks of buttons: the hover captures show no change, and no pressed state was captured. The
-  only hover measured is the menu row.
+  only hover measured is the menu row. The keys the code holds for these states are on
+  [Components](components.md#scope).
+- The default size of a bare slider. A class in the code that looks like the slider widget prefers 75 × 13 and
+  accepts 13 × 5 as a minimum, but that it is the slider was not confirmed.
 - Shadows of menus and popups: the captures are cropped to the window, so whether one exists is unknown.
 - The radius of a list scrollbar thumb at larger sizes; scrollbars in the Inspector and in Settings.
 - Drum pads, the mixer fader handle and the RETURNS block.

@@ -51,6 +51,10 @@ scaling. That was measured on one example and is not a documented unit.
 | Title large | Lato Light | 24 | Use not established |
 | Section Header | Lato Semibold | 9 | Use not established |
 
+The face and size of 26 of these styles were also read from the font table in the program code of 6.1.10, and
+all 26 equal the dump. The other three (Detail editor title font, Invoke Action Name, Invoke Action Category)
+are defined elsewhere in the code and rest on the dump alone.
+
 Names such as "Fixed Grid FieldFont", "Bold Bigger" and "Bold Title" are not among the 29: a look-up of them
 finds nothing.
 

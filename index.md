@@ -55,6 +55,11 @@ finished. Those mods are a beta. The Tracker is at version 0.1.0: parts of it we
 self-test only, hearing its notes was confirmed through logs and not yet by ear, and Windows and Linux are
 untested. Several rules name a place where the mods themselves fall short.
 
+## Credits
+
+Some starting points came from [zezic/bitwig-research](https://github.com/zezic/bitwig-research) (GPL-3.0);
+every number here was re-checked on 6.1.10.
+
 ## Propose a change
 
 Open an Issue or a pull request at

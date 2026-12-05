@@ -62,6 +62,11 @@ finished. Those mods are a beta. The Tracker is at version 0.1.0: parts of it we
 self-test only, hearing its notes was confirmed through logs and not yet by ear, and Windows and Linux are
 untested. Several rules name a place where the mods themselves fall short.
 
+## Credits
+
+Some starting points came from [zezic/bitwig-research](https://github.com/zezic/bitwig-research) (GPL-3.0);
+every number here was re-checked on 6.1.10.
+
 ## Propose a change
 
 Open an Issue or a pull request at
@@ -479,6 +484,8 @@ Evidence in the tables below:
 
 - **screen**: a pixel in a stock screenshot equals the key's value after the contrast curve of that capture.
 - **name**: the role is read from the key's name alone. No pixel was matched, so the role is a guess.
+- **code**: the value, or the way the value is computed, was read from the program code of 6.1.10. For a plain
+  colour it equals the dump. It says nothing about the role unless the row says so.
 
 ## The grey ladder
 
@@ -503,7 +510,7 @@ evidence.
 | Text field, slider track, transport display | `Display Background` | <i class="sw" style="--c:#1c1c1c"></i>`#1c1c1c` | screen |
 | Value box in the Inspector | `Grey Display Background` | <i class="sw" style="--c:#1d1d1d64"></i>`#1d1d1d64` | screen, drawn opaque |
 | Tooltip background | `Tooltip Background` | <i class="sw" style="--c:#3c3c3c"></i>`#3c3c3c` | name |
-| Unselected tab | `Color of unselected tabs` | <i class="sw" style="--c:#323232"></i>`#323232` | name |
+| Unselected tab | `Color of unselected tabs` | <i class="sw" style="--c:#323232"></i>`#323232` | name; code: Grey 5 made darker, see [Derived keys](#derived-keys) |
 
 "Grey Display Background" is stored with alpha `64`, but the value box on screen equals its colour drawn opaque.
 "Display Background" is one step off on screen. Which of the two keys Bitwig reads there is not established.
@@ -525,8 +532,10 @@ point in the chain gives Grey 4. Which parts each covers is not established.
 
 | Role | Key | Stock value | Evidence |
 |---|---|---|---|
-| Push button face | `Button background` | <i class="sw" style="--c:#3b3b3b80"></i>`#3b3b3b80` | name; does not explain the screen, see below |
-| Push button face, pressed | `Pressed button background` | <i class="sw" style="--c:#28282880"></i>`#28282880` | name |
+| Push button face | `Button background` | <i class="sw" style="--c:#76767680"></i>`#76767680` | code (role and value), screen; blended, see below |
+| Push button face, pressed | `Pressed button background` | <i class="sw" style="--c:#50505080"></i>`#50505080` | name; value from code, blended |
+| Light line under a button's top edge | `Knob Emboss Highlight` | <i class="sw" style="--c:#ffffff3c"></i>`#ffffff3c` | code (role and value), screen |
+| Dark line above a button's bottom edge | `Knob Emboss Shadow` | <i class="sw" style="--c:#0000003c"></i>`#0000003c` | code (role and value), screen |
 | View toggle, selected | `Pressed view button background` | <i class="sw" style="--c:#373737"></i>`#373737` | name |
 | Light value box (Settings) | `Field background` | <i class="sw" style="--c:#d1d1d1"></i>`#d1d1d1` | screen |
 | Number field value bar | `Number field bar background` | <i class="sw" style="--c:#e57e0e"></i>`#e57e0e` | name |
@@ -535,9 +544,27 @@ point in the chain gives Grey 4. Which parts each covers is not established.
 | Scrollbar handle (classic) | `Scrollbar` | <i class="sw" style="--c:#787878"></i>`#787878` | name |
 | Close button hover | `Close button mouse over background` | <i class="sw" style="--c:#0000005a"></i>`#0000005a` | name |
 
-The plain button is not settled. Its face on screen is a vertical gradient that no key explains: "Button
-background" is `#3b3b3b` at half alpha and does not give the measured colour over Grey 5. Which key the button
-really uses is not established.
+The plain button is settled. Its default style in the code names "Button background" as the face, "Button
+stroke" as the outline, and "Knob Emboss Highlight" and "Knob Emboss Shadow" as the two inner lines. "Button
+background" is grey 118 at alpha 128, and it is a blended key: Bitwig mixes it with the surface behind the button
+before it draws. The dump shows such a key as `#3b3b3b80`, which is the colour already multiplied by its alpha
+and not a value to draw with; the same holds for `#28282880` of the pressed face.
+
+| Button on | Face before the gradient | Evidence |
+|---|---|---|
+| Grey 2 | <i class="sw" style="--c:#4e4e4e"></i>`#4e4e4e` | computed |
+| Grey 3 | <i class="sw" style="--c:#545454"></i>`#545454` | computed; screen (Settings) |
+| Grey 4 | <i class="sw" style="--c:#5a5a5a"></i>`#5a5a5a` | computed |
+| Grey 5 | <i class="sw" style="--c:#606060"></i>`#606060` | computed; screen (toolbar) |
+
+The face then gets a vertical gradient in three stops, by brightness (the V of HSV): +0.05 at the top, the
+blended colour in the middle, -0.025 at the bottom. Over Grey 3 that is `#616161`, `#545454`, `#4e4e4e`. Run
+through the contrast curve of the capture (Midtones 57, Black level 64) these predict the measured pixels of the
+Settings button to within one step: middle `#5a5a5a`, bottom `#545454`, outline `#2d2d2d`, highlight line
+`#898989`, shadow line `#414141`.
+
+Code: keys, modes, gradient amounts, the style's keys. Pixels: one Settings button, one toolbar button.
+{: .fn}
 
 ## State
 
@@ -547,7 +574,10 @@ really uses is not established.
 | Implicit on (subtle accent) | `Implicit On (subtle)` | <i class="sw" style="--c:#e47611"></i>`#e47611` | name |
 | Text on a lit control | `Dark Text` | <i class="sw" style="--c:#000000"></i>`#000000` | screen |
 | Drop indicator | `Drop Indicator` | <i class="sw" style="--c:#ffffff"></i>`#ffffff` | name |
-| Toggle icon under the mouse | `Mouse Over Toggle Icon` | <i class="sw" style="--c:#bababa"></i>`#bababa` | name |
+| Toggle icon, at rest | `Normal Toggle Icon` | <i class="sw" style="--c:#9e9e9e"></i>`#9e9e9e` | name; value from code |
+| Toggle icon under the mouse | `Mouse Over Toggle Icon` | <i class="sw" style="--c:#bababa"></i>`#bababa` | name; value from code |
+| Toggle icon, on | `Active Toggle Icon (Playing)` | <i class="sw" style="--c:#dedede"></i>`#dedede` | name; value from code |
+| Toggle icon, held down | `Pressed Toggle Icon` | <i class="sw" style="--c:#858585"></i>`#858585` | name; value from code |
 | Selected row in a dark list, list not focused | `Dark tree background (standby selected)` | <i class="sw" style="--c:#2c3b45"></i>`#2c3b45` | name |
 
 Bitwig has a second, blue accent, "Accent (hitech)" <i class="sw" style="--c:#3ebaff"></i>`#3ebaff`. The transport
@@ -595,7 +625,7 @@ surface behind them.
 | Menu separator line | `Menu separator` | <i class="sw" style="--c:#8c8c8c"></i>`#8c8c8c` | name |
 | Selected row in dark lists | `Dark tree background (selected)` | <i class="sw" style="--c:#387097"></i>`#387097` | name |
 | Light list row background | `List Item Background` | <i class="sw" style="--c:#d1d1d1"></i>`#d1d1d1` | name |
-| Light tree row, selected | `Selected Tree Item Background` | <i class="sw" style="--c:#9e9e9e"></i>`#9e9e9e` | name |
+| Light tree row, selected | `Selected Tree Item Background` | <i class="sw" style="--c:#9e9e9e"></i>`#9e9e9e` | name; code: derived, see [Derived keys](#derived-keys) |
 
 ## Timeline
 
@@ -605,7 +635,7 @@ surface behind them.
 | Time selection outline | `Time Selection Stroke` | <i class="sw" style="--c:#f7f7f7"></i>`#f7f7f7` | name |
 | Loop region shade | `Loop Region Background` | <i class="sw" style="--c:#ffffff32"></i>`#ffffff32` | name |
 
-That is 60 roles with a key.
+That is 65 roles with a key.
 
 ## Track colours
 
@@ -614,6 +644,60 @@ the top of the track context menu. They are screen values from a capture taken a
 the stored palette values are not established.
 
 <div class="palette"><span style="--c:#5a5a59">#5a5a59</span><span style="--c:#808080">#808080</span><span style="--c:#cdcdcd">#cdcdcd</span><span style="--c:#8c8fb0">#8c8fb0</span><span style="--c:#a87f48">#a87f48</span><span style="--c:#caa475">#caa475</span><span style="--c:#5d67ca">#5d67ca</span><span style="--c:#8a90e2">#8a90e2</span><span style="--c:#9b4fcf">#9b4fcf</span><span style="--c:#dc3e76">#dc3e76</span><span style="--c:#dc3428">#dc3428</span><span style="--c:#ff5d09">#ff5d09</span><span style="--c:#dca313">#dca313</span><span style="--c:#799e18">#799e18</span><span style="--c:#04a34c">#04a34c</span><span style="--c:#04ab99">#04ab99</span><span style="--c:#049fdb">#049fdb</span><span style="--c:#c07cf1">#c07cf1</span><span style="--c:#e36c96">#e36c96</span><span style="--c:#ed675c">#ed675c</span><span style="--c:#ff8943">#ff8943</span><span style="--c:#e6bc53">#e6bc53</span><span style="--c:#a5c451">#a5c451</span><span style="--c:#44be67">#44be67</span><span style="--c:#49d5bd">#49d5bd</span><span style="--c:#4accfe">#4accfe</span><span style="--c:#d4bdde">#d4bdde</span></div>
+
+## Derived keys
+
+Most keys hold a plain colour: 233 of the 258 that the code's colour table defines. The other 25 are computed
+when Bitwig draws, in one of three ways. A theme that changes the source colour moves them too. The shifts are in
+HSV: S is saturation, V is brightness, both on a scale of 0 to 1.
+
+**Blended on the surface behind** (6 keys). The colour is mixed with the surface by its alpha before drawing. The
+dump shows these multiplied by their alpha.
+
+| Key | Colour and alpha in the code |
+|---|---|
+| `Button background` | 118 grey, alpha 128 |
+| `Pressed button background` | 80 grey, alpha 128 |
+| `Checkbox background` | 98 grey, alpha 128 |
+| `View button background` | 46 grey, alpha 0 |
+| `Modern Scrollbar Handle (inactive)` | 130 grey, alpha 100 |
+| `Meter Hitech Background` | rgb 62, 186, 255, alpha 20 |
+
+**Shifted from the surface behind** (9 keys). The key has no colour of its own: it is the surface behind the
+widget, made lighter or darker. The value the dump shows for these is not a colour to use.
+
+| Key | Shift |
+|---|---|
+| `Knob Body` | V +0.08 |
+| `Knob Value Background` | V +0.15 |
+| `Knob Value Background (dark)` | V -0.15 |
+| `Slider background` | V -0.05 |
+| `Automation Chooser Background` | V -0.05 |
+| `Selected borderless button background` | V -0.05 |
+| `Pressed borderless button background` | V -0.09 |
+| `Icon Frame` | V -0.12 |
+| `Arranger Automation Curve Fill Color` | S -0.1, V -0.2 |
+
+**Shifted from another key** (10 keys). The dump shows the result for the stock theme.
+
+| Key | Source key | Shift |
+|---|---|---|
+| `Color of unselected tabs` | `Grey 5` | V -0.09 |
+| `Color of stroke between tabs` | `Grey 5` | V -0.5 |
+| `Selected Tree Item Background` | `Tree Item Background` | V -0.2 |
+| `Selected Tree Item Background (standby)` | `Tree Item Background` | V -0.1 |
+| `Dark tree selection frame` | `Dark tree background (selected)` | S -0.136, V +0.17 |
+| `Frame color of selection cursor in the tree.` | `Dark tree background (selected)` | V +0.06 |
+| `Frame color of selection cursor in the tree. (standby)` | `Dark tree background (standby selected)` | V +0.06 |
+| `Link Text Rollover` | `Link Text` | S -0.3, V +0.1 |
+| `Time Selection Implicit Fill` | `Time Selection Fill` | V -0.2 |
+| `Clip Content Automation Fill Color` | `Clip Content Automation Stroke Color` | S -0.7, V -0.85 |
+
+This settles how these values come about, not where each key is used: a row marked **name** above keeps that
+mark. The derived value is computed first and the contrast curve is applied after it.
+
+Code: all three tables. The plain colours in the code equal the dump, key for key.
+{: .fn}
 
 ## Contrast setting
 
@@ -638,7 +722,7 @@ value only if it asks for the colour by that name.
 - A mod can register a named colour of its own, with a default value, in the same registry. A theme can then
   override it by that name. Minimal Dark registers "Contrast Dark Ink" and "Search Hint Background" this way.
 
-Of the 60 keys on this page, 52 appear as names in the sample theme `themes/paper/paper.bte` (187 names, 183 of
+Of the 65 keys in the role tables, 57 appear as names in the sample theme `themes/paper/paper.bte` (187 names, 183 of
 them run-time names). These 8 do not: "Add Modulation Button Color", "Clip Automation Button Color",
 "Color of unselected tabs", "Selected Tree Item Background", "Send (post) value color", "Send (pre) value color",
 "Track Automation Button Color" and "User input text". Whether a `.bte` can set these 8 was not verified. They are
@@ -648,7 +732,9 @@ run-time names, so the loader should accept them, but nobody has tested it.
 
 - A key for: lit solo (sampled `#d9d004`), lit mute (none on any screenshot), the playhead (sampled `#44beff`),
   the hover state of ordinary buttons, disabled or dimmed controls.
-- The key of the plain button face, and of the hovered menu row (sampled `#c8c8c8`).
+- The key of the hovered menu row (sampled `#c8c8c8`).
+- The four toggle icon colours and the pressed button face on screen: their values are from the code, but no
+  hover or pressed state is on any screenshot.
 - The stored track palette values.
 - Tooltips, lit mute, time selections, loop region, meters with signal and light lists were not on any
   screenshot: their rows above rest on the key's name only.
@@ -840,6 +926,10 @@ scaling. That was measured on one example and is not a documented unit.
 | Title large | Lato Light | 24 | Use not established |
 | Section Header | Lato Semibold | 9 | Use not established |
 
+The face and size of 26 of these styles were also read from the font table in the program code of 6.1.10, and
+all 26 equal the dump. The other three (Detail editor title font, Invoke Action Name, Invoke Action Category)
+are defined elsewhere in the code and rest on the dump alone.
+
 Names such as "Fixed Grid FieldFont", "Bold Bigger" and "Bold Title" are not among the 29: a look-up of them
 finds nothing.
 
@@ -1023,7 +1113,12 @@ here is in logical px (device px / 2), which is what the interface shows at 100 
 real: they are one device pixel. Colours on this page are named by their key, see [Colour](https://fatyzzz.github.io/patchbay-guideline/colour.html).
 
 How each value was measured is given under its table: **tree** means read from the rectangles of Bitwig's widget
-tree, **pixels** means measured on the screenshot.
+tree, **pixels** means measured on the screenshot, **code** means read from the program code of 6.1.10.
+{: .fn}
+
+In the code a size is a number of units, and one unit is 1 px at 100 % scale. Bitwig turns units into device
+pixels as units × s / 4 (rounded down for a whole number of units), where s is a whole number: 4 at 100 %, 8 at 200 %. So the interface scales
+in steps of 25 %, and the logical px on this page are the code's units. Code.
 {: .fn}
 
 ## The numbers that define the system
@@ -1135,13 +1230,34 @@ Tree; pixels for the Inspector frame and the gaps between cards and panels (both
 | Inspector section card, menu and popup window, inner corners of grouped buttons, list scrollbar thumb | 0 |
 
 Pixels, circle fit to the corner (about 0.1 device px): toolbar button 3.1, taken as 3; track header group end 2.7, 0.9, 2.3 on three tracks.
+Code: the plain button's shape has a radius of 2.5 and a stroke of 1. That fits a measured 3 if the 2.5 is the
+radius of the middle of the stroke, which was not proven.
+{: .fn}
+
+## Knob sizes
+
+The code defines five knob sizes. The box is what the layout sees; the body and the ring are drawn inside it.
+
+| Size | Box | Body radius | Ring radius | Ring width | Centre area radius |
+|---|---|---|---|---|---|
+| tiny | 21 × 19 | 6.5 | 9.5 | 1.5 | 2 |
+| small | 29 × 29 | 8.5 | 13 | 2 | 3 (not set, the default) |
+| normal | 37 × 37 | 12 | 17 | 2 | 3 |
+| large | 45 × 45 | 15.5 | 21 | 2 | 4 |
+| huge | 61 × 61 | 23 | 29 | 2 | 6 |
+
+The ring starts at 130° and spans 280° (see [Knob](https://fatyzzz.github.io/patchbay-guideline/components.html#knob)). The device knobs measured on
+[Components](https://fatyzzz.github.io/patchbay-guideline/components.html#knob) are the large size, and the pixels agree with the code: the body is 33 px
+across, which is 2 × 15.5 plus the outline, and the ring is 44 px across, which is 2 × 21 plus its width of 2.
+
+Code: the table and the angles. Pixels: the large size only. Where Bitwig uses the other four was not checked.
 {: .fn}
 
 ## Strokes
 
 | Element | Stroke |
 |---|---|
-| Raised control | 1 px outline in "Button stroke", then a 0.5 px lighter line under the top edge |
+| Raised control | 1 px outline in "Button stroke", then a 0.5 px lighter line under the top edge and a 0.5 px darker line above the bottom edge |
 | Sunken field | None: a flat dark fill straight on the surface |
 | Grouped buttons, segmented cells | One shared 1 px line between neighbours |
 | Menu and popup window | 1 px outline in "Menu stroke" |
@@ -1150,9 +1266,9 @@ Pixels, circle fit to the corner (about 0.1 device px): toolbar button 3.1, take
 | Arranger overview scrollbar thumb | 1 px outline |
 | Slider value line | 1.5 px in "Accent (default)" |
 | Settings list selection bar | 2 px wide, 23 px high, in "Accent (default)" |
-| Knob value ring | 1.5 px solid core, 2.5 px with its anti-aliasing |
+| Knob value ring | 1.5 px solid core, 2.5 px with its anti-aliasing. The code's ring width is 2 |
 
-Pixels.
+Pixels. Code: outline width 1 of the plain button, ring width 2.
 {: .fn}
 
 ## Text boxes
@@ -1203,7 +1319,10 @@ The widget rectangle is not always what is drawn. Use the drawn size for looks a
 ## Not measured
 
 - Hover and pressed looks of buttons: the hover captures show no change, and no pressed state was captured. The
-  only hover measured is the menu row.
+  only hover measured is the menu row. The keys the code holds for these states are on
+  [Components](https://fatyzzz.github.io/patchbay-guideline/components.html#scope).
+- The default size of a bare slider. A class in the code that looks like the slider widget prefers 75 × 13 and
+  accepts 13 × 5 as a minimum, but that it is the slider was not confirmed.
 - Shadows of menus and popups: the captures are cropped to the window, so whether one exists is unknown.
 - The radius of a list scrollbar thumb at larger sizes; scrollbars in the Inspector and in Settings.
 - Drum pads, the mixer fader handle and the RETURNS block.
@@ -1325,8 +1444,13 @@ not measured. The web font is Lato 400 and 700, so weights differ slightly from 
 on a Retina display only. The shape of ticks, arrows, knob pointers and knob arcs was not measured.
 {: .fn}
 
-Hover and pressed looks are missing for every control but the menu row: the hover captures show no change on a
-button, and no pressed state was captured. Disabled looks were not captured either.
+Hover and pressed looks were not captured for any control but the menu row: the hover captures show no change on
+a button, and no pressed state was captured. What is known comes from the program code of 6.1.10, not from
+pixels: a toggle icon is "Normal Toggle Icon" `#9e9e9e` at rest, "Mouse Over Toggle Icon" `#bababa` under the
+mouse, "Pressed Toggle Icon" `#858585` while held and "Active Toggle Icon (Playing)" `#dedede` when on. For a
+pressed button the code holds a face key, "Pressed button background", and a shape named "Pressed Button" with
+the same outline and radius and no inner lines. Which widgets use these keys and that shape was not followed in
+the code and not checked on screen. Disabled looks were not captured either.
 
 ## Button
 
@@ -1339,9 +1463,10 @@ A raised control with a centred label, in title case.
 | Height | 21 px |
 | Width | Set by the layout, not by the label: 151 px, 91 px, 81 px seen |
 | Outline | 1 px, "Button stroke" `#282828` |
-| Top highlight | 0.5 px under the top outline, sampled `#898989` on grey, `#ffa84e` on orange |
-| Fill | Vertical gradient, sampled `#646464` to `#545454`. Key not established |
-| Corner radius | 3 px |
+| Top highlight | 0.5 px under the top outline, "Knob Emboss Highlight" `#ffffff3c`. Sampled `#898989` on grey, `#ffa84e` on orange |
+| Bottom shadow | 0.5 px above the bottom outline, "Knob Emboss Shadow" `#0000003c`. Sampled `#414141` on grey |
+| Fill | "Button background" blended with the surface behind, then a vertical gradient: brightness +0.05 at the top, -0.025 at the bottom. Sampled `#646464` to `#545454` on Grey 3. See [Colour](https://fatyzzz.github.io/patchbay-guideline/colour.html#controls) |
+| Corner radius | 3 px measured at the outer edge. The code gives the shape a radius of 2.5 and a stroke of 1 |
 | Label | Text box 13 px high, centred. Cap height 7.5 px |
 | Gap to a neighbouring button | 3 px |
 
@@ -1349,7 +1474,8 @@ States captured: off, and on (the lit "Auto" button: sampled gradient `#ff8d17` 
 "Accent (default)" `#ff8713` at that contrast, with "Dark Text"). Native way: a button added through the
 Inspector or Settings framework is Bitwig's own.
 
-Tree: sizes. Pixels: strokes, fill, radius. Four buttons.
+Tree: sizes. Pixels: strokes, fill, radius. Four buttons. Code: the keys of the fill, the outline and the two
+inner lines, the gradient amounts, radius 2.5, stroke 1.
 {: .fn}
 
 ### U1. Make a button a raised control 21 high
@@ -1452,7 +1578,9 @@ the Inspector a dimmed variant: outline and dividers sampled `#323232`, off cell
 `#454545`, selected cell sampled `#61503f`, a dimmed orange. The label colours of the dimmed variant were not
 sampled. Native way: a choice added through the Inspector or Settings framework is Bitwig's own.
 
-Tree: sizes. Pixels: strokes, radius, colours. Five groups.
+Tree: sizes. Pixels: strokes, radius, colours. Five groups. Code: the default style of a button group has a gap
+of -1 between its buttons (the 1 px overlap), square inner corners, and tries to keep its buttons the same
+length.
 {: .fn}
 
 ### U4. Use a segmented group for a few exclusive choices
@@ -1984,11 +2112,16 @@ A round knob with a value ring around it and its label below.
 | Label | Text box 13 px high, its top 40 px below the top of the knob box, so it overlaps the box by 5 px. Centred |
 | Body to label ink | 4 px |
 
-States captured: at rest, with different values. The start and end angles of the ring were not measured.
+The ring starts at 130° and spans 280°, so it ends at 410° (50°): the angle of the value is 130° + 280° × value,
+with the value from 0 to 1. Angles run clockwise from the 3 o'clock direction, so the gap of 80° is at the
+bottom. The knob in this table is the size the code calls large; all five sizes are on
+[Metrics](https://fatyzzz.github.io/patchbay-guideline/metrics.html#knob-sizes).
+
+States captured: at rest, with different values.
 Native way: a knob that Bitwig builds for a parameter is its own, with its own drag, automation and modulation
 ([K7](https://fatyzzz.github.io/patchbay-guideline/input.html#k7-make-the-mouse-behave-as-in-bitwig)).
 
-Tree: box, label. Pixels: body, ring, colours. Three knobs.
+Tree: box, label. Pixels: body, ring, colours. Three knobs. Code: ring angles, the size table.
 {: .fn}
 
 ### U19. Give a knob its value ring and a label

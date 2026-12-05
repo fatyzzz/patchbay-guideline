@@ -26,6 +26,8 @@ Evidence in the tables below:
 
 - **screen**: a pixel in a stock screenshot equals the key's value after the contrast curve of that capture.
 - **name**: the role is read from the key's name alone. No pixel was matched, so the role is a guess.
+- **code**: the value, or the way the value is computed, was read from the program code of 6.1.10. For a plain
+  colour it equals the dump. It says nothing about the role unless the row says so.
 
 ## The grey ladder
 
@@ -50,7 +52,7 @@ evidence.
 | Text field, slider track, transport display | `Display Background` | <i class="sw" style="--c:#1c1c1c"></i>`#1c1c1c` | screen |
 | Value box in the Inspector | `Grey Display Background` | <i class="sw" style="--c:#1d1d1d64"></i>`#1d1d1d64` | screen, drawn opaque |
 | Tooltip background | `Tooltip Background` | <i class="sw" style="--c:#3c3c3c"></i>`#3c3c3c` | name |
-| Unselected tab | `Color of unselected tabs` | <i class="sw" style="--c:#323232"></i>`#323232` | name |
+| Unselected tab | `Color of unselected tabs` | <i class="sw" style="--c:#323232"></i>`#323232` | name; code: Grey 5 made darker, see [Derived keys](#derived-keys) |
 
 "Grey Display Background" is stored with alpha `64`, but the value box on screen equals its colour drawn opaque.
 "Display Background" is one step off on screen. Which of the two keys Bitwig reads there is not established.
@@ -72,8 +74,10 @@ point in the chain gives Grey 4. Which parts each covers is not established.
 
 | Role | Key | Stock value | Evidence |
 |---|---|---|---|
-| Push button face | `Button background` | <i class="sw" style="--c:#3b3b3b80"></i>`#3b3b3b80` | name; does not explain the screen, see below |
-| Push button face, pressed | `Pressed button background` | <i class="sw" style="--c:#28282880"></i>`#28282880` | name |
+| Push button face | `Button background` | <i class="sw" style="--c:#76767680"></i>`#76767680` | code (role and value), screen; blended, see below |
+| Push button face, pressed | `Pressed button background` | <i class="sw" style="--c:#50505080"></i>`#50505080` | name; value from code, blended |
+| Light line under a button's top edge | `Knob Emboss Highlight` | <i class="sw" style="--c:#ffffff3c"></i>`#ffffff3c` | code (role and value), screen |
+| Dark line above a button's bottom edge | `Knob Emboss Shadow` | <i class="sw" style="--c:#0000003c"></i>`#0000003c` | code (role and value), screen |
 | View toggle, selected | `Pressed view button background` | <i class="sw" style="--c:#373737"></i>`#373737` | name |
 | Light value box (Settings) | `Field background` | <i class="sw" style="--c:#d1d1d1"></i>`#d1d1d1` | screen |
 | Number field value bar | `Number field bar background` | <i class="sw" style="--c:#e57e0e"></i>`#e57e0e` | name |
@@ -82,9 +86,27 @@ point in the chain gives Grey 4. Which parts each covers is not established.
 | Scrollbar handle (classic) | `Scrollbar` | <i class="sw" style="--c:#787878"></i>`#787878` | name |
 | Close button hover | `Close button mouse over background` | <i class="sw" style="--c:#0000005a"></i>`#0000005a` | name |
 
-The plain button is not settled. Its face on screen is a vertical gradient that no key explains: "Button
-background" is `#3b3b3b` at half alpha and does not give the measured colour over Grey 5. Which key the button
-really uses is not established.
+The plain button is settled. Its default style in the code names "Button background" as the face, "Button
+stroke" as the outline, and "Knob Emboss Highlight" and "Knob Emboss Shadow" as the two inner lines. "Button
+background" is grey 118 at alpha 128, and it is a blended key: Bitwig mixes it with the surface behind the button
+before it draws. The dump shows such a key as `#3b3b3b80`, which is the colour already multiplied by its alpha
+and not a value to draw with; the same holds for `#28282880` of the pressed face.
+
+| Button on | Face before the gradient | Evidence |
+|---|---|---|
+| Grey 2 | <i class="sw" style="--c:#4e4e4e"></i>`#4e4e4e` | computed |
+| Grey 3 | <i class="sw" style="--c:#545454"></i>`#545454` | computed; screen (Settings) |
+| Grey 4 | <i class="sw" style="--c:#5a5a5a"></i>`#5a5a5a` | computed |
+| Grey 5 | <i class="sw" style="--c:#606060"></i>`#606060` | computed; screen (toolbar) |
+
+The face then gets a vertical gradient in three stops, by brightness (the V of HSV): +0.05 at the top, the
+blended colour in the middle, -0.025 at the bottom. Over Grey 3 that is `#616161`, `#545454`, `#4e4e4e`. Run
+through the contrast curve of the capture (Midtones 57, Black level 64) these predict the measured pixels of the
+Settings button to within one step: middle `#5a5a5a`, bottom `#545454`, outline `#2d2d2d`, highlight line
+`#898989`, shadow line `#414141`.
+
+Code: keys, modes, gradient amounts, the style's keys. Pixels: one Settings button, one toolbar button.
+{: .fn}
 
 ## State
 
@@ -94,7 +116,10 @@ really uses is not established.
 | Implicit on (subtle accent) | `Implicit On (subtle)` | <i class="sw" style="--c:#e47611"></i>`#e47611` | name |
 | Text on a lit control | `Dark Text` | <i class="sw" style="--c:#000000"></i>`#000000` | screen |
 | Drop indicator | `Drop Indicator` | <i class="sw" style="--c:#ffffff"></i>`#ffffff` | name |
-| Toggle icon under the mouse | `Mouse Over Toggle Icon` | <i class="sw" style="--c:#bababa"></i>`#bababa` | name |
+| Toggle icon, at rest | `Normal Toggle Icon` | <i class="sw" style="--c:#9e9e9e"></i>`#9e9e9e` | name; value from code |
+| Toggle icon under the mouse | `Mouse Over Toggle Icon` | <i class="sw" style="--c:#bababa"></i>`#bababa` | name; value from code |
+| Toggle icon, on | `Active Toggle Icon (Playing)` | <i class="sw" style="--c:#dedede"></i>`#dedede` | name; value from code |
+| Toggle icon, held down | `Pressed Toggle Icon` | <i class="sw" style="--c:#858585"></i>`#858585` | name; value from code |
 | Selected row in a dark list, list not focused | `Dark tree background (standby selected)` | <i class="sw" style="--c:#2c3b45"></i>`#2c3b45` | name |
 
 Bitwig has a second, blue accent, "Accent (hitech)" <i class="sw" style="--c:#3ebaff"></i>`#3ebaff`. The transport
@@ -142,7 +167,7 @@ surface behind them.
 | Menu separator line | `Menu separator` | <i class="sw" style="--c:#8c8c8c"></i>`#8c8c8c` | name |
 | Selected row in dark lists | `Dark tree background (selected)` | <i class="sw" style="--c:#387097"></i>`#387097` | name |
 | Light list row background | `List Item Background` | <i class="sw" style="--c:#d1d1d1"></i>`#d1d1d1` | name |
-| Light tree row, selected | `Selected Tree Item Background` | <i class="sw" style="--c:#9e9e9e"></i>`#9e9e9e` | name |
+| Light tree row, selected | `Selected Tree Item Background` | <i class="sw" style="--c:#9e9e9e"></i>`#9e9e9e` | name; code: derived, see [Derived keys](#derived-keys) |
 
 ## Timeline
 
@@ -152,7 +177,7 @@ surface behind them.
 | Time selection outline | `Time Selection Stroke` | <i class="sw" style="--c:#f7f7f7"></i>`#f7f7f7` | name |
 | Loop region shade | `Loop Region Background` | <i class="sw" style="--c:#ffffff32"></i>`#ffffff32` | name |
 
-That is 60 roles with a key.
+That is 65 roles with a key.
 
 ## Track colours
 
@@ -161,6 +186,60 @@ the top of the track context menu. They are screen values from a capture taken a
 the stored palette values are not established.
 
 <div class="palette"><span style="--c:#5a5a59">#5a5a59</span><span style="--c:#808080">#808080</span><span style="--c:#cdcdcd">#cdcdcd</span><span style="--c:#8c8fb0">#8c8fb0</span><span style="--c:#a87f48">#a87f48</span><span style="--c:#caa475">#caa475</span><span style="--c:#5d67ca">#5d67ca</span><span style="--c:#8a90e2">#8a90e2</span><span style="--c:#9b4fcf">#9b4fcf</span><span style="--c:#dc3e76">#dc3e76</span><span style="--c:#dc3428">#dc3428</span><span style="--c:#ff5d09">#ff5d09</span><span style="--c:#dca313">#dca313</span><span style="--c:#799e18">#799e18</span><span style="--c:#04a34c">#04a34c</span><span style="--c:#04ab99">#04ab99</span><span style="--c:#049fdb">#049fdb</span><span style="--c:#c07cf1">#c07cf1</span><span style="--c:#e36c96">#e36c96</span><span style="--c:#ed675c">#ed675c</span><span style="--c:#ff8943">#ff8943</span><span style="--c:#e6bc53">#e6bc53</span><span style="--c:#a5c451">#a5c451</span><span style="--c:#44be67">#44be67</span><span style="--c:#49d5bd">#49d5bd</span><span style="--c:#4accfe">#4accfe</span><span style="--c:#d4bdde">#d4bdde</span></div>
+
+## Derived keys
+
+Most keys hold a plain colour: 233 of the 258 that the code's colour table defines. The other 25 are computed
+when Bitwig draws, in one of three ways. A theme that changes the source colour moves them too. The shifts are in
+HSV: S is saturation, V is brightness, both on a scale of 0 to 1.
+
+**Blended on the surface behind** (6 keys). The colour is mixed with the surface by its alpha before drawing. The
+dump shows these multiplied by their alpha.
+
+| Key | Colour and alpha in the code |
+|---|---|
+| `Button background` | 118 grey, alpha 128 |
+| `Pressed button background` | 80 grey, alpha 128 |
+| `Checkbox background` | 98 grey, alpha 128 |
+| `View button background` | 46 grey, alpha 0 |
+| `Modern Scrollbar Handle (inactive)` | 130 grey, alpha 100 |
+| `Meter Hitech Background` | rgb 62, 186, 255, alpha 20 |
+
+**Shifted from the surface behind** (9 keys). The key has no colour of its own: it is the surface behind the
+widget, made lighter or darker. The value the dump shows for these is not a colour to use.
+
+| Key | Shift |
+|---|---|
+| `Knob Body` | V +0.08 |
+| `Knob Value Background` | V +0.15 |
+| `Knob Value Background (dark)` | V -0.15 |
+| `Slider background` | V -0.05 |
+| `Automation Chooser Background` | V -0.05 |
+| `Selected borderless button background` | V -0.05 |
+| `Pressed borderless button background` | V -0.09 |
+| `Icon Frame` | V -0.12 |
+| `Arranger Automation Curve Fill Color` | S -0.1, V -0.2 |
+
+**Shifted from another key** (10 keys). The dump shows the result for the stock theme.
+
+| Key | Source key | Shift |
+|---|---|---|
+| `Color of unselected tabs` | `Grey 5` | V -0.09 |
+| `Color of stroke between tabs` | `Grey 5` | V -0.5 |
+| `Selected Tree Item Background` | `Tree Item Background` | V -0.2 |
+| `Selected Tree Item Background (standby)` | `Tree Item Background` | V -0.1 |
+| `Dark tree selection frame` | `Dark tree background (selected)` | S -0.136, V +0.17 |
+| `Frame color of selection cursor in the tree.` | `Dark tree background (selected)` | V +0.06 |
+| `Frame color of selection cursor in the tree. (standby)` | `Dark tree background (standby selected)` | V +0.06 |
+| `Link Text Rollover` | `Link Text` | S -0.3, V +0.1 |
+| `Time Selection Implicit Fill` | `Time Selection Fill` | V -0.2 |
+| `Clip Content Automation Fill Color` | `Clip Content Automation Stroke Color` | S -0.7, V -0.85 |
+
+This settles how these values come about, not where each key is used: a row marked **name** above keeps that
+mark. The derived value is computed first and the contrast curve is applied after it.
+
+Code: all three tables. The plain colours in the code equal the dump, key for key.
+{: .fn}
 
 ## Contrast setting
 
@@ -185,7 +264,7 @@ value only if it asks for the colour by that name.
 - A mod can register a named colour of its own, with a default value, in the same registry. A theme can then
   override it by that name. Minimal Dark registers "Contrast Dark Ink" and "Search Hint Background" this way.
 
-Of the 60 keys on this page, 52 appear as names in the sample theme `themes/paper/paper.bte` (187 names, 183 of
+Of the 65 keys in the role tables, 57 appear as names in the sample theme `themes/paper/paper.bte` (187 names, 183 of
 them run-time names). These 8 do not: "Add Modulation Button Color", "Clip Automation Button Color",
 "Color of unselected tabs", "Selected Tree Item Background", "Send (post) value color", "Send (pre) value color",
 "Track Automation Button Color" and "User input text". Whether a `.bte` can set these 8 was not verified. They are
@@ -195,7 +274,9 @@ run-time names, so the loader should accept them, but nobody has tested it.
 
 - A key for: lit solo (sampled `#d9d004`), lit mute (none on any screenshot), the playhead (sampled `#44beff`),
   the hover state of ordinary buttons, disabled or dimmed controls.
-- The key of the plain button face, and of the hovered menu row (sampled `#c8c8c8`).
+- The key of the hovered menu row (sampled `#c8c8c8`).
+- The four toggle icon colours and the pressed button face on screen: their values are from the code, but no
+  hover or pressed state is on any screenshot.
 - The stored track palette values.
 - Tooltips, lit mute, time selections, loop region, meters with signal and light lists were not on any
   screenshot: their rows above rest on the key's name only.
