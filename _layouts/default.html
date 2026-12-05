@@ -19,6 +19,7 @@
 <div class="frame">
   <aside class="side">
     <a class="brand" href="{{ '/' | relative_url }}"><span class="logo" aria-hidden="true"></span>PATCHBAY GUIDELINE</a>
+    <button class="find" id="find" type="button" aria-haspopup="dialog">Search <kbd>⌘K</kbd></button>
     <details class="nav" id="nav" open>
       <summary>Pages and contents</summary>
       <nav aria-label="Pages">
@@ -52,6 +53,16 @@
     </footer>
   </main>
 </div>
+
+<dialog id="pal" aria-label="Search the guideline">
+  <div class="palbox">
+    <input id="palq" type="text" role="combobox" aria-expanded="true" aria-controls="pall" aria-autocomplete="list"
+      aria-label="Search the guideline" placeholder="Search rules, colour keys, sizes, words" autocomplete="off" spellcheck="false">
+    <ol id="pall" role="listbox" aria-label="Results"></ol>
+    <p class="palhint"><kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</p>
+  </div>
+</dialog>
+<script src="{{ '/assets/search.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 
 <script>
 (function () {

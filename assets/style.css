@@ -95,8 +95,31 @@ li.tick:has(input:checked) { color: var(--faint); }
 .credits a { color: var(--dim); text-decoration: underline; }
 .credits a:hover { color: var(--bright); }
 
+/* search palette */
+.find { display: flex; justify-content: space-between; align-items: center; width: calc(100% - 32px); margin: 0 16px 12px; padding: 6px 10px;
+  font: inherit; color: var(--dim); background: var(--field); border: 1px solid var(--edge); border-radius: 4px; cursor: pointer; }
+.find:hover { color: var(--bright); }
+.find kbd, .palhint kbd { font: 11px var(--mono); color: var(--dim); }
+#pal { width: min(640px, calc(100vw - 24px)); margin: 12vh auto 0; padding: 0; color: var(--text); background: var(--g2);
+  border: 1px solid var(--g5); border-radius: 6px; box-shadow: 0 12px 40px #000a; }
+#pal::backdrop { background: #0009; }
+.palbox { display: flex; flex-direction: column; max-height: 70vh; }
+#palq { font: 16px var(--ui); color: var(--bright); background: var(--field); border: 0; border-bottom: 1px solid var(--edge); padding: 14px 16px; outline: 0; }
+#palq::placeholder { color: var(--dim); }
+#pall { list-style: none; margin: 0; padding: 6px 0; overflow-y: auto; font-size: 14px; line-height: 1.4; }
+#pall a { display: block; padding: 7px 16px; color: var(--text); }
+#pall a:hover { text-decoration: none; }
+#pall li[aria-selected="true"] a { background: var(--g4); box-shadow: inset 3px 0 0 var(--accent); }
+#pall i { float: right; margin-left: 12px; font-style: normal; font-size: 12px; color: var(--dim); }
+#pall b { display: block; color: var(--bright); }
+#pall span { display: block; color: var(--dim); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#pall mark { background: none; color: var(--accent); }
+#pall .none { padding: 10px 16px; color: var(--dim); }
+.palhint { margin: 0; padding: 7px 16px; border-top: 1px solid var(--edge); font-size: 12px; color: var(--dim); }
+
 @media (max-width: 760px) {
   .frame { display: block; }
+  #pal { margin-top: 12px; }
   .side { position: static; height: auto; overflow: visible; border-right: 0; border-bottom: 1px solid var(--edge); padding: 0; }
   .brand { padding: 14px 16px 10px; }
   .nav summary { display: list-item; padding: 10px 16px; border-top: 1px solid var(--edge); color: var(--bright); font-weight: 700; cursor: pointer; }
