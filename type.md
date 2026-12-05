@@ -9,10 +9,10 @@ with them.
 
 ## Scope
 
-Measured on Bitwig Studio 6.1.10, macOS, stock theme. Unofficial. The styles come from a dump of the run-time
+Same as [Colour](colour.md#scope). The styles come from a dump of the run-time
 theme, the faces from the font files Bitwig ships, and "where used" from letter heights measured in screenshots,
 to about half a pixel. Several styles share a face and a size, so a measurement often cannot tell them apart;
-the table says where that is the case. Windows and Linux were not measured.
+the table says where that is the case.
 
 ## Font styles
 

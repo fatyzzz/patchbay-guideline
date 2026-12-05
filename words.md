@@ -5,7 +5,7 @@ title: Words, docs and releases
 What a mod says about itself is part of the mod: its labels, its README, its changelog and what it claims to
 have been tested on.
 
-The examples show how the fatyzzz mods do it today. They are a beta, not proof that a rule is fully met.
+Examples come from the fatyzzz mods, a beta: see [About the examples](index.md#about-the-examples).
 
 ### W1. Use plain words and helpful empty states
 

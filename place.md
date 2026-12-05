@@ -6,7 +6,7 @@ A mod should feel like a part of Bitwig that was always there. That starts with 
 build any of this is in [Patchbay's SDK docs](https://github.com/shaboogen-dev/Patchbay/tree/main/docs/sdk); this
 page is only about where things go.
 
-The examples show how the fatyzzz mods do it today. They are a beta, not proof that a rule is fully met.
+Examples come from the fatyzzz mods, a beta: see [About the examples](index.md#about-the-examples).
 
 ### P1. Put it where Bitwig keeps it
 

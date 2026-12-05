@@ -8,10 +8,9 @@ boxes. Use them when you lay out a panel, so that your rows line up with Bitwig'
 
 ## Scope
 
-Measured on Bitwig Studio 6.1.10, macOS, stock theme. Unofficial. The captures were taken on a Retina display at
-200 % scaling; every value here is in logical px (device px / 2), which is what the interface shows at 100 %
-scale. Half-pixel values are real: they are one device pixel. Windows and Linux were not measured. Colours on
-this page are named by their key, see [Colour](colour.md).
+Same as [Colour](colour.md#scope). The captures were taken on a Retina display at 200 % scaling; every value
+here is in logical px (device px / 2), which is what the interface shows at 100 % scale. Half-pixel values are
+real: they are one device pixel. Colours on this page are named by their key, see [Colour](colour.md).
 
 How each value was measured is given under its table: **tree** means read from the rectangles of Bitwig's widget
 tree, **pixels** means measured on the screenshot.
@@ -66,7 +65,7 @@ a menu row with its separator is 25 + 9, a popup header is 19.5 and the Inspecto
 | Knobs in a device | 52 px | Knob box 45 px |
 | Mixer strips | 86 px | Strip 85 px, gap 1 px |
 
-Measured: tree.
+Tree.
 {: .fn}
 
 ## Control heights
@@ -83,7 +82,7 @@ Measured: tree.
 | Arranger overview scrollbar | 29 px |
 | Settings tab cell | 61 px |
 
-Measured: tree.
+Tree.
 {: .fn}
 
 ## Insets and gaps
@@ -109,8 +108,7 @@ Measured: tree.
 | Browser list from its panel | 3 px |
 | Mixer strip body to its content | 3 px |
 
-Measured: tree, and pixels for the Inspector frame, the gap between cards and the gap between panels (both
-methods agree on 2).
+Tree; pixels for the Inspector frame and the gaps between cards and panels (both agree on 2).
 {: .fn}
 
 ## Radii
@@ -126,9 +124,7 @@ methods agree on 2).
 | Device frame, transport display | 8 px |
 | Inspector section card, menu and popup window, inner corners of grouped buttons, list scrollbar thumb | 0 |
 
-Measured: pixels, by fitting a circle to the anti-aliased corner. The fit resolves about 0.1 device px; the
-toolbar button fits 3.1 and is treated as 3. The right end of the track header button group fits 2.7, 0.9 and
-2.3 on three tracks: the instances disagree.
+Pixels, circle fit to the corner (about 0.1 device px): toolbar button 3.1, taken as 3; track header group end 2.7, 0.9, 2.3 on three tracks.
 {: .fn}
 
 ## Strokes
@@ -146,7 +142,7 @@ toolbar button fits 3.1 and is treated as 3. The right end of the track header b
 | Settings list selection bar | 2 px wide, 23 px high, in "Accent (default)" |
 | Knob value ring | 1.5 px solid core, 2.5 px with its anti-aliasing |
 
-Measured: pixels.
+Pixels.
 {: .fn}
 
 ## Text boxes
@@ -178,7 +174,7 @@ Text boxes: tree. Cap heights: pixels. The font and its size cannot be read from
 | Context menu | 253 px wide on the measured track menu |
 | Settings: label column and control column | 185 px and 373 px, 3 px apart |
 
-Measured: tree.
+Tree.
 {: .fn}
 
 ## Tree and pixels disagree

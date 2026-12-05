@@ -30,10 +30,10 @@ makes a mod feel like a part of Bitwig. Not by the authors of Patchbay (shabooge
 - [Where things go](place.md): menus, Inspector, Settings, actions, names, switches.
 - [Project data and safety](data.md): real data, Undo, projects without the mod, failing safely.
 - [Look](look.md): theme colours, fonts, contrast, layout.
-- [Colour](colour.md): theme keys by role, the grey ladder, the accent, track colours.
-- [Type](type.md): font styles, case, number formats.
-- [Metrics](metrics.md): control heights, row pitch, insets, radii, strokes.
-- [Components](components.md): every stock control with size, states, keys and a live sample.
+- [Colour](colour.md): theme keys by role with stock values, the grey ladder, the accent, track colours, contrast, how themes apply.
+- [Type](type.md): font styles, letter case, number formats, alignment in value boxes.
+- [Metrics](metrics.md): control heights, row pitches, insets, radii, strokes, text boxes.
+- [Components](components.md): each stock control with its sizes, captured states, theme keys and a drawn sample.
 - [Keys, mouse and sound](input.md): shortcuts, note offs, the transport, the mouse.
 - [Words, docs and releases](words.md): labels, README, support table, changelog, releases, tests.
 - [Checklist](checklist.md): every rule as a tick box.

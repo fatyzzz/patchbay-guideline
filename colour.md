@@ -9,6 +9,7 @@ rules here say which keys.
 
 ## Scope
 
+This scope holds for Colour, [Type](type.md), [Metrics](metrics.md) and [Components](components.md).
 Measured on Bitwig Studio 6.1.10, macOS, stock theme, in a session without theme mods. Unofficial: the values
 come from a dump of the run-time theme and from pixels of screenshots, not from Bitwig GmbH. Windows and Linux
 were not measured. A stock value is the value in the run-time theme; at the factory contrast setting it is also
@@ -175,6 +176,27 @@ changes nothing: the stock values on this page are the colours on screen. At any
 Midtones 57 and Black level 64, "Accent (default)" `#ff8713` is drawn as `#ff8d17` and Grey 5 `#494949` as
 `#4f4f4f`. A mod that draws through Bitwig with a key gets the curve for free.
 
+## Themes change keys, not your code
+
+A third-party theme does not repaint your mod. It changes the value behind a key name, and your mod gets the new
+value only if it asks for the colour by that name.
+
+- With the mod Framework: Themes (`bte-theme-loader`) a theme is a `.bte` text file of lines
+  `Colour name: #rrggbb` or `#rrggbbaa`.
+- The loader replaces Bitwig's colour of that name at the moment Bitwig registers it. Every widget and mod that
+  asks for the colour by name then gets the theme's value.
+- The theme is read once, when Bitwig starts: after changing it, restart Bitwig.
+- A name the theme leaves out keeps Bitwig's value. `Gradient: false` turns off the shades Bitwig derives from a
+  colour.
+- A mod can register a named colour of its own, with a default value, in the same registry. A theme can then
+  override it by that name. Minimal Dark registers "Contrast Dark Ink" and "Search Hint Background" this way.
+
+Of the 60 keys on this page, 52 appear as names in the sample theme `themes/paper/paper.bte` (187 names, 183 of
+them run-time names). These 8 do not: "Add Modulation Button Color", "Clip Automation Button Color",
+"Color of unselected tabs", "Selected Tree Item Background", "Send (post) value color", "Send (pre) value color",
+"Track Automation Button Color" and "User input text". Whether a `.bte` can set these 8 was not verified. They are
+run-time names, so the loader should accept them, but nobody has tested it.
+
 ## Not established
 
 - A key for: lit solo (sampled `#d9d004`), lit mute (none on any screenshot), the playhead (sampled `#44beff`),
@@ -288,3 +310,29 @@ Bitwig never shows.
 
 **Example:** "Medium Light Text" is `#ffffffb4`. Over Grey 3 it comes out as `#c3c3c3`, the colour of labels,
 ruler numbers and status bar text.
+
+### C9. Ask for the colour by key when you draw, and never keep your own copy of the value
+
+**Should**
+
+A theme is applied at startup, so a colour read once and cached is not wrong today. The contrast setting changes
+while Bitwig runs, though, and a copy goes stale. A hex literal in place of the key makes a theme useless.
+
+- **Do:** look the key up each time you draw and let Bitwig draw it.
+- **Don't:** store the value in a field at load time, or write the hex into the code.
+
+**Example:** with a theme that sets "Accent (default)", a mod that asks for that key when it draws shows the
+theme's accent. One that wrote `#ff8713` into its code stays stock orange.
+
+### C10. Give your own colours a name
+
+**Should**
+
+When no Bitwig key fits, a colour without a name cannot be reached by a theme.
+
+- **Do:** register a named colour with a default derived from a Grey step or "Accent (default)", so a theme
+  author can override it by that name, and list your names in your README.
+- **Don't:** reuse a Bitwig name for a colour of your own.
+
+**Example:** Minimal Dark registers "Contrast Dark Ink" and "Search Hint Background" with default values. A
+`.bte` theme can set either by its name.

@@ -100,6 +100,10 @@ Taste and polish. Break one when you have a reason.
   [C7](colour.md#c7-take-track-colours-from-the-track)
 - [ ] Keys with alpha are drawn with their alpha over the surface they sit on.
   [C8](colour.md#c8-blend-alpha-colours-over-the-real-background)
+- [ ] Colours are looked up by key when drawn; no copy of a value is kept and no hex is written in the code.
+  [C9](colour.md#c9-ask-for-the-colour-by-key-when-you-draw-and-never-keep-your-own-copy-of-the-value)
+- [ ] Colours of your own have names of your own, defaults from Grey N or Accent, and are listed in the README.
+  [C10](colour.md#c10-give-your-own-colours-a-name)
 
 **Type**
 

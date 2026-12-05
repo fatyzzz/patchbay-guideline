@@ -5,7 +5,7 @@ title: Project data and safety
 The project belongs to the user and will outlive your mod. Most rules on this page are Must: ignoring them loses
 notes, breaks Undo or takes Bitwig down.
 
-The examples show how the fatyzzz mods do it today. They are a beta, not proof that a rule is fully met.
+Examples come from the fatyzzz mods, a beta: see [About the examples](index.md#about-the-examples).
 
 ### D1. Edit the real project data
 

@@ -12,10 +12,10 @@ Draw a control yourself only where Bitwig has none, and then to these numbers.
 
 ## Scope
 
-Measured on Bitwig Studio 6.1.10, macOS, stock theme. Unofficial. Sizes are logical px (device px / 2), as shown
+Same as [Colour](colour.md#scope). Sizes are logical px (device px / 2), as shown
 at 100 % scale; see [Metrics](metrics.md). Colours are named by key with the stock value, see
 [Colour](colour.md). A colour marked **sampled** has no established key: it was taken from a capture at Midtones
-57, Black level 64 and is a little lighter than at the factory setting. Windows and Linux were not measured.
+57, Black level 64 and is a little lighter than at the factory setting.
 
 About the samples: icons are not copied. A dashed box marks the place and size of an icon or of a part that was
 not measured. The web font is Lato 400 and 700, so weights differ slightly from Bitwig's. Half-pixel lines show
@@ -46,7 +46,7 @@ States captured: off, and on (the lit "Auto" button: sampled gradient `#ff8d17` 
 "Accent (default)" `#ff8713` at that contrast, with "Dark Text"). Native way: a button added through the
 Inspector or Settings framework is Bitwig's own.
 
-Measured: tree for sizes, pixels for strokes, fill and radius, on four buttons.
+Tree: sizes. Pixels: strokes, fill, radius. Four buttons.
 {: .fn}
 
 ### U1. Make a button a raised control 21 high
@@ -81,7 +81,7 @@ The large buttons of the top toolbar: an upper case label or an icon. A corner t
 States captured: off only. The fill was not sampled on its own; the sample uses the plain button's. Native way:
 an action registered through the frameworks gets its button from Bitwig.
 
-Measured: tree for boxes and gaps, pixels for strokes, radii and the triangle (FILE, PLAY, ADD, EDIT).
+Tree: boxes, gaps. Pixels: strokes, radii, triangle. FILE, PLAY, ADD, EDIT.
 {: .fn}
 
 ### U2. Group toolbar buttons that belong together
@@ -113,7 +113,7 @@ An icon toggle with a label: a disc that is lit when on.
 States captured: on only (lit disc in "Accent (default)"). The off look was not captured. Native way: a toggle
 added through the Inspector framework is Bitwig's own.
 
-Measured: tree for boxes and gaps, pixels for the drawn disc (Enable, Active).
+Tree: boxes, gaps. Pixels: disc. Enable, Active.
 {: .fn}
 
 ### U3. Show a toggle as a lit disc with its label
@@ -149,7 +149,7 @@ the Inspector a dimmed variant: outline and dividers sampled `#323232`, off cell
 `#454545`, selected cell sampled `#61503f`, a dimmed orange. The label colours of the dimmed variant were not
 sampled. Native way: a choice added through the Inspector or Settings framework is Bitwig's own.
 
-Measured: tree for sizes, pixels for strokes, radius and colours, on five groups.
+Tree: sizes. Pixels: strokes, radius, colours. Five groups.
 {: .fn}
 
 ### U4. Use a segmented group for a few exclusive choices
@@ -184,7 +184,7 @@ States captured: at rest only. The digits are orange in the dark box and dark in
 not established. Native way: a number added through the Inspector or Settings framework is Bitwig's own field,
 with Bitwig's own drag ([K7](input.md#k7-make-the-mouse-behave-as-in-bitwig)).
 
-Measured: tree for boxes, pixels for fill, radius and alignment, on three Inspector boxes and three in Settings.
+Tree: boxes. Pixels: fill, radius, alignment. Three Inspector and three Settings boxes.
 {: .fn}
 
 ### U5. Show a value in a flat dark box
@@ -217,7 +217,7 @@ A sunken field for a name or a search.
 States captured: empty with placeholder. Focus and typed text were not captured. Native way: a text field added
 through a framework is Bitwig's own, with its own editing keys.
 
-Measured: tree for boxes, pixels for fill and radius. One text field and one search field were on screen.
+Tree: boxes. Pixels: fill, radius. One text and one search field.
 {: .fn}
 
 ### U6. Leave a text field flat and without an outline
@@ -249,7 +249,7 @@ A raised control that opens a popup list. A small down arrow at the right marks 
 States captured: closed, at rest. The open list is [Popup list](#popup-list). Native way: a choice added through
 the Inspector or Settings framework is Bitwig's own.
 
-Measured: tree for boxes, pixels for strokes, radius and the arrow, on four dropdowns.
+Tree: boxes. Pixels: strokes, radius, arrow. Four dropdowns.
 {: .fn}
 
 ### U7. Mark a dropdown with the small down arrow
@@ -282,7 +282,7 @@ States captured: checked and unchecked. In the sample the checked disc is "Accen
 one "Checkbox background", a run-time key that is unconfirmed for it. Native way: an on/off setting added through
 the Settings or Inspector framework is Bitwig's own.
 
-Measured: tree for the row, pixels for the drawn discs, on five checkboxes.
+Tree: row. Pixels: discs. Five checkboxes.
 {: .fn}
 
 ### U8. Draw a checkbox as a disc with a tick
@@ -317,7 +317,7 @@ A sunken track with a filled part, and the value in a box beside it.
 States captured: at rest only. Native way: a ranged setting added through the Settings framework is Bitwig's
 own slider.
 
-Measured: tree for boxes, pixels for the frame, colours and radius, on the four Contrast sliders in Settings.
+Tree: boxes. Pixels: frame, colours, radius. The four Contrast sliders in Settings.
 {: .fn}
 
 ### U9. Pair a slider with its value box
@@ -353,7 +353,7 @@ States captured: at rest. The style of the header text is not established. Nativ
 Inspector framework gets Bitwig's header and card; a section added through the Settings framework gets its label
 and divider.
 
-Measured: tree for boxes, pixels for the band, the radii and the divider.
+Tree: boxes. Pixels: band, radii, divider.
 {: .fn}
 
 ### U10. Head a section with Bitwig's own bar or label
@@ -388,7 +388,7 @@ A parameter row of the Inspector: a title line with the label at the left, and f
 
 States captured: at rest. Native way: a row added through the Inspector framework is laid out by Bitwig.
 
-Measured: tree, on seven parameter rows and three label and value rows.
+Tree: seven parameter rows, three label and value rows.
 {: .fn}
 
 ### U11. Put the label left and the value right
@@ -425,7 +425,7 @@ at 24 px to reach the measured cap height. "Color of unselected tabs" is a run-t
 but this row has none. Native way: a mod does not add a tab here; it adds a section to a Settings page through
 the Settings framework.
 
-Measured: tree for cells, pixels for cap height and colours (SETTINGS, PACKAGES, HELP).
+Tree: cells. Pixels: cap height, colours. SETTINGS, PACKAGES, HELP.
 {: .fn}
 
 ### U12. Mark the selected tab by its text colour only
@@ -461,7 +461,7 @@ States captured: at rest. The key of the orange header text is not established; 
 "Accent (default)". Whether the list has a shadow is unknown. Native way: the list of a dropdown built through a
 framework is Bitwig's own.
 
-Measured: tree for rows, pixels for the edge and the separator.
+Tree: rows. Pixels: edge, separator.
 {: .fn}
 
 ### U13. Group a long list with headers and separators
@@ -501,7 +501,7 @@ States captured: at rest and hovered. The hovered row turns light and its label 
 established. Whether the menu has a shadow is unknown. Native way: items added through the menus framework are
 rows of Bitwig's own menu.
 
-Measured: tree for rows and insets, pixels for outline, separator, hover fill and radius. One hovered row.
+Tree: rows, insets. Pixels: outline, separator, hover fill, radius. One hovered row.
 {: .fn}
 
 ### U14. Keep menu rows 25 high with the shortcut at the right
@@ -537,7 +537,7 @@ States captured: at rest. A selected row was not on any screenshot: the run-time
 "Dark tree background (standby selected)" `#2c3b45`, by the theme file only. Native way: content shown through
 Bitwig's own browser or lists is drawn by Bitwig.
 
-Measured: tree for boxes, pixels for the drawn icon and chevron, on six rows.
+Tree: boxes. Pixels: icon, chevron. Six rows.
 {: .fn}
 
 ### U15. Keep list rows 23 high with icon then label
@@ -573,7 +573,7 @@ States captured: at rest. The run-time theme has scrollbar keys ("Scrollbar", "M
 larger sizes is unknown. Native way: a scrolling area made through Bitwig's own containers gets Bitwig's
 scrollbar.
 
-Measured: tree for boxes, pixels for colours and radius. One list scrollbar was on screen.
+Tree: boxes. Pixels: colours, radius. One list scrollbar.
 {: .fn}
 
 ### U16. Keep a list scrollbar thin and flat
@@ -610,7 +610,7 @@ States captured: record arm lit ("Record button color" `#ec0808`) and solo lit (
 established). No lit mute was on any screenshot. Native way: this is Bitwig's own surface. A mod does not draw a
 track header.
 
-Measured: tree for boxes, pixels for strokes, radii and colours, on six tracks.
+Tree: boxes. Pixels: strokes, radii, colours. Six tracks.
 {: .fn}
 
 ### U17. Leave the track header to Bitwig
@@ -649,7 +649,7 @@ A device in the device panel: a rounded frame with a vertical header strip on it
 States captured: one look. Both devices on screen matched it; a selected and an unselected device were not told
 apart. Native way: this is Bitwig's own surface. A mod does not draw a device frame around its panel.
 
-Measured: tree for boxes, pixels for the frame, colours and radius, on two devices.
+Tree: boxes. Pixels: frame, colours, radius. Two devices.
 {: .fn}
 
 ### U18. Do not frame your panel as a device
@@ -685,7 +685,7 @@ States captured: at rest, with different values. The start and end angles of the
 Native way: a knob that Bitwig builds for a parameter is its own, with its own drag, automation and modulation
 ([K7](input.md#k7-make-the-mouse-behave-as-in-bitwig)).
 
-Measured: tree for the box and label, pixels for body, ring and colours, on three knobs.
+Tree: box, label. Pixels: body, ring, colours. Three knobs.
 {: .fn}
 
 ### U19. Give a knob its value ring and a label
@@ -720,7 +720,7 @@ States captured: one, while stopped. The face of the numbers is not established,
 way: this is Bitwig's own surface. A mod does not add to it or copy it
 ([K6](input.md#k6-leave-the-transport-alone)).
 
-Measured: tree for boxes, pixels for the fill, radius and separators.
+Tree: boxes. Pixels: fill, radius, separators.
 {: .fn}
 
 ### U20. Keep the transport look for the transport
@@ -755,7 +755,7 @@ The bar at the bottom of the window: icon buttons, the view switch and hints.
 States captured: one view selected. The colour of the separator line was not sampled. Native way: a panel
 registered through the Panels framework gets its button in this bar from Bitwig.
 
-Measured: tree for boxes, pixels for the colours.
+Tree: boxes. Pixels: colours.
 {: .fn}
 
 ### U21. Mark the active view by its label colour
@@ -794,7 +794,7 @@ States captured: record arm lit. The fill of the strip, of the pan bar and of th
 the sample uses Grey 5 and "Display Background" and marks the meter with dashed boxes. Native way: this is
 Bitwig's own surface. A mod does not draw a mixer strip.
 
-Measured: tree for boxes, pixels for strokes, the meter channels and the fader of one strip.
+Tree: boxes. Pixels: strokes, meter channels, fader. One strip.
 {: .fn}
 
 ### U22. Match the strip width in the mixer

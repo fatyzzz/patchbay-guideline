@@ -5,8 +5,7 @@ title: Keys, mouse and sound
 Keys, the transport and what comes out of the speakers are Bitwig's. A mod borrows them for a moment and gives
 them back.
 
-The examples show how the fatyzzz mods do it today. They are a beta: the Tracker's sound was confirmed through
-logs, not yet by a listening test, and Windows and Linux are untested.
+Examples come from the fatyzzz mods, a beta: see [About the examples](index.md#about-the-examples).
 
 ### K1. Leave Bitwig shortcuts alone
 

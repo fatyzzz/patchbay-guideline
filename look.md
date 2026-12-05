@@ -8,7 +8,7 @@ its own looks pasted on. All rules here are Should: breaking them hurts nobody's
 The exact values are on four pages of their own: [Colour](colour.md) has the theme keys and stock values,
 [Type](type.md) the font styles, [Metrics](metrics.md) the sizes, and [Components](components.md) each control.
 
-The examples show how the fatyzzz mods do it today. They are a beta, not proof that a rule is fully met.
+Examples come from the fatyzzz mods, a beta: see [About the examples](index.md#about-the-examples).
 
 ### L1. Read colours from the active theme
 
@@ -22,6 +22,8 @@ Users pick a theme, often a third-party one. Hard-coded colours make your panel 
 **Example:** the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) reads names of
 Bitwig's run-time theme, such as "Accent (default)", the Grey steps and "Knob Value Color".
 A missing colour keeps a built-in value shifted to the theme's brightness. It re-reads them while Bitwig runs.
+
+How a third-party theme reaches your mod is in [Themes change keys, not your code](colour.md#themes-change-keys-not-your-code).
 
 ### L2. Use Bitwig fonts and follow the UI scale
 
