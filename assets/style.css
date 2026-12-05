@@ -36,14 +36,14 @@ svg { width: 15px; height: 15px; fill: currentColor; }
 .menu:hover { color: #fff; text-decoration: none; }
 .display { display: flex; gap: 2px; background: var(--field); border-radius: 4px; padding: 4px 6px; box-shadow: inset 0 0 0 1px #0a0a0a; }
 .lcd { display: flex; flex-direction: column; align-items: flex-end; padding: 0 12px; min-width: 96px; line-height: 1.15; }
-.lcd + .lcd { border-left: 1px solid #262626; min-width: 210px; }
+.lcd + .lcd { border-left: 1px solid #262626; width: 280px; }
 .lcd b { font: 400 20px var(--ui); color: var(--bright); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
 .lcd small { font-size: 11px; color: var(--dim); max-width: 230px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Inspector + arranger */
-.frame { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: calc(100vh - 92px); }
+  .frame { display: grid; grid-template-columns: 280px minmax(0, 1fr); min-height: calc(100vh - 92px); }
 .inspector { background: var(--insp); border-right: 1px solid #0e0e0e; font-size: 13px; padding-bottom: 20px; }
-.inspector > * { position: relative; }
+.inspector-in { position: sticky; top: 58px; max-height: calc(100vh - 92px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #333 transparent; }
 .sect { display: flex; align-items: center; justify-content: center; position: relative; height: 30px; font-size: 11.5px;
   font-weight: 700; letter-spacing: .05em; color: var(--text); background: #212121; border-top: 1px solid #0e0e0e; }
 .sect .chev { position: absolute; left: 10px; color: var(--dim); font-size: 10px; }
@@ -68,7 +68,7 @@ svg { width: 15px; height: 15px; fill: currentColor; }
   background-image: repeating-linear-gradient(90deg, transparent 0 24px, #2a2a2a 24px 25px); }
 .tick { position: absolute; top: 0; bottom: 0; padding: 3px 0 0 5px; border-left: 1px solid #555; font-size: 11px; color: var(--text); }
 .tick:hover { color: #fff; text-decoration: none; background: #262626; }
-.playhead { position: absolute; top: 0; bottom: -100vh; width: 0; border-left: 1px solid var(--bright); pointer-events: none; z-index: 2; opacity: .55; }
+.playhead { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px solid var(--bright); pointer-events: none; z-index: 2; opacity: .55; }
 .playhead::before { content: ""; position: absolute; top: 0; left: -6px; border: 6px solid transparent; border-top: 8px solid var(--bright); }
 
 /* track header strip */
@@ -115,8 +115,8 @@ ol li::marker, ul li::marker { color: var(--dim); }
 .device-body { padding: 2px 14px 10px 14px; border-left: 3px solid var(--track); }
 .device.should .device-body { border-left-color: color-mix(in srgb, var(--track) 35%, #262626); }
 .device-body ul { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 4px; }
-.device-body ul li { display: flex; gap: 10px; align-items: baseline; background: var(--field); border-radius: 3px; padding: 6px 10px; }
-.device-body ul li strong { flex: none; display: inline-grid; place-items: center; min-width: 48px; height: 18px; border-radius: 3px; font-size: 10px;
+.device-body ul li { background: var(--field); border-radius: 3px; padding: 6px 10px 6px 70px; text-indent: -60px; }
+.device-body ul li strong { display: inline-block; text-align: center; text-indent: 0; line-height: 18px; margin-right: 10px; min-width: 50px; height: 18px; border-radius: 3px; font-size: 10px;
   letter-spacing: .05em; text-transform: uppercase; color: #121212; transform: translateY(-1px); }
 .device-body ul li:first-child strong { background: var(--green); }
 .device-body ul li:nth-child(2) strong { background: var(--red); color: #fff; }
