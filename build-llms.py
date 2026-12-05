@@ -26,5 +26,6 @@ idx += ["", "## Optional", "", "- [Everything in one file](%s/llms-full.txt)" % 
 full = ["# Patchbay mod guideline", "", "> " + intro + " Source: " + SITE + "/", ""]
 for p, t, b in pages:
     full += ["", "---", "", "<!-- %s/%s -->" % (SITE, p.replace(".md", ".html")), "", "# " + t, "", b, ""]
-(root / "llms-full.txt").write_text("\n".join(full))
+for name in ("llms-full.txt", "full-llms.txt"):  # the same file under both names
+    (root / name).write_text("\n".join(full))
 print("llms.txt %d lines, llms-full.txt %d words" % (len(idx), len(" ".join(full).split())))

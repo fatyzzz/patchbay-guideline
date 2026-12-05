@@ -84,7 +84,7 @@ Taste and polish. Break one when you have a reason.
 
 **Colour**
 
-- [ ] Colour keys are names of the run-time theme, not names found only in `default.theme`.
+- [ ] Colour keys are names of the run-time theme.
   [C1](colour.md#c1-use-the-run-time-key-names)
 - [ ] No colour was sampled from a screenshot and pasted in.
   [C2](colour.md#c2-never-copy-a-colour-from-a-screenshot)

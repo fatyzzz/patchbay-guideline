@@ -534,7 +534,7 @@ A row of a dark list: icon, label, and a chevron where the row opens further.
 
 States captured: at rest. A selected row was not on any screenshot: the run-time keys are
 "Dark tree background (selected)" `#387097` and, when the list has no focus,
-"Dark tree background (standby selected)" `#2c3b45`, by the theme file only. Native way: content shown through
+"Dark tree background (standby selected)" `#2c3b45`, going by the key names only. Native way: content shown through
 Bitwig's own browser or lists is drawn by Bitwig.
 
 Tree: boxes. Pixels: icon, chevron. Six rows.

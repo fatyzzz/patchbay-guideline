@@ -51,8 +51,8 @@ scaling. That was measured on one example and is not a documented unit.
 | Title large | Lato Light | 24 | Use not established |
 | Section Header | Lato Semibold | 9 | Use not established |
 
-Names such as "Fixed Grid FieldFont", "Bold Bigger" and "Bold Title" exist only in `default.theme`, whose font
-styles still point at OpenSans and DroidSansMono. Bitwig 6.1.10 ships neither file: those names are stale.
+Names such as "Fixed Grid FieldFont", "Bold Bigger" and "Bold Title" are not among the 29: a look-up of them
+finds nothing.
 
 ## Specimens
 
@@ -162,7 +162,7 @@ A style carries face, size and the user's scaling. A face and a size of your own
 when Bitwig changes its fonts.
 
 - **Do:** look up one of the 29 run-time styles, with a fallback style for a name that is missing.
-- **Don't:** load a font file by path, or ask for a name that exists only in `default.theme`.
+- **Don't:** load a font file by path, or ask for a style name that is not one of the 29.
 
 **Example:** "Console" is a run-time style (Source Code Pro 12). "Fixed Grid FieldFont" is a name from the theme
 file and is not among the 29.

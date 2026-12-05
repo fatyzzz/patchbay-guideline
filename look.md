@@ -37,7 +37,7 @@ A different typeface or a fixed pixel size is the fastest way to look foreign, a
 
 **Example:** the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) asks for the
 "Fixed Grid FieldFont" style, then "Console", for its grid, and sizes everything from Bitwig's UI font size. Only
-"Console" is one of the 29 run-time styles; the first name exists only in the theme file. On
+"Console" is one of the 29 run-time styles; the first name is not. On
 Windows and Linux this is untested and the fallback may not be monospace.
 
 ### L3. Use one accent and keep cursor selection and playhead apart

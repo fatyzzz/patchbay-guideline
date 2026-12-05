@@ -21,16 +21,11 @@ A hex value is right for one theme at one contrast setting. A key is right for a
 
 - The run-time theme has 261 colours and 29 font styles. It is defined in Bitwig's code. A mod's look-up by name
   sees only these names.
-- `default.theme` in Bitwig's Resources folder is a second theme with partly different names. Only 164 of the 261
-  run-time names also exist there, and 91 of those have a different value. Names such as "Panel body", "On",
-  "Selection" and "Hole (dark)" exist only in the file: a mod cannot look them up.
-- "Grey 0" to "Grey 6" and "Accent (default)" exist only at run time.
 
 Evidence in the tables below:
 
 - **screen**: a pixel in a stock screenshot equals the key's value after the contrast curve of that capture.
-- **file**: `default.theme` uses the same name for that part of a widget. This says what the name means; it is
-  weaker than a pixel.
+- **name**: the role is read from the key's name alone. No pixel was matched, so the role is a guess.
 
 ## The grey ladder
 
@@ -51,15 +46,14 @@ evidence.
 | Ruler, status bar, Inspector section card | `Grey 3` | <i class="sw" style="--c:#323232"></i>`#323232` | screen |
 | One point sampled in the device chain | `Grey 4` | <i class="sw" style="--c:#3d3d3d"></i>`#3d3d3d` | screen |
 | Panel frame: toolbar, Inspector header, track header, dividers | `Grey 5` | <i class="sw" style="--c:#494949"></i>`#494949` | screen |
-| Window background | `Window background` | <i class="sw" style="--c:#0f0f0f"></i>`#0f0f0f` | file; same value as Grey 0 |
+| Window background | `Window background` | <i class="sw" style="--c:#0f0f0f"></i>`#0f0f0f` | name; same value as Grey 0 |
 | Text field, slider track, transport display | `Display Background` | <i class="sw" style="--c:#1c1c1c"></i>`#1c1c1c` | screen |
 | Value box in the Inspector | `Grey Display Background` | <i class="sw" style="--c:#1d1d1d64"></i>`#1d1d1d64` | screen, drawn opaque |
-| Tooltip background | `Tooltip Background` | <i class="sw" style="--c:#3c3c3c"></i>`#3c3c3c` | file |
-| Unselected tab | `Color of unselected tabs` | <i class="sw" style="--c:#323232"></i>`#323232` | file |
+| Tooltip background | `Tooltip Background` | <i class="sw" style="--c:#3c3c3c"></i>`#3c3c3c` | name |
+| Unselected tab | `Color of unselected tabs` | <i class="sw" style="--c:#323232"></i>`#323232` | name |
 
 "Grey Display Background" is stored with alpha `64`, but the value box on screen equals its colour drawn opaque.
-`default.theme` gives the value box to "Display Background" instead, which is one step off on screen. Which of
-the two keys Bitwig reads there is not established.
+"Display Background" is one step off on screen. Which of the two keys Bitwig reads there is not established.
 
 The device chain has two readings that disagree: the pixel runs next to the devices give Grey 0, and one sampled
 point in the chain gives Grey 4. Which parts each covers is not established.
@@ -68,25 +62,25 @@ point in the chain gives Grey 4. Which parts each covers is not established.
 
 | Role | Key | Stock value | Evidence |
 |---|---|---|---|
-| Outline of buttons, dropdowns, light value boxes | `Button stroke` | <i class="sw" style="--c:#282828"></i>`#282828` | screen and file |
-| Tooltip outline | `Tooltip Stroke` | <i class="sw" style="--c:#a4a4a4"></i>`#a4a4a4` | file |
-| Dark rounded sub-frame outline | `Dark Panel Sub-frame Stroke` | <i class="sw" style="--c:#383838"></i>`#383838` | file |
-| List separator | `List Separator` | <i class="sw" style="--c:#9c9c9c"></i>`#9c9c9c` | file |
-| Separator line in dark lists | `Dark tree separator` | <i class="sw" style="--c:#565656"></i>`#565656` | file |
+| Outline of buttons, dropdowns, light value boxes | `Button stroke` | <i class="sw" style="--c:#282828"></i>`#282828` | screen |
+| Tooltip outline | `Tooltip Stroke` | <i class="sw" style="--c:#a4a4a4"></i>`#a4a4a4` | name |
+| Dark rounded sub-frame outline | `Dark Panel Sub-frame Stroke` | <i class="sw" style="--c:#383838"></i>`#383838` | name |
+| List separator | `List Separator` | <i class="sw" style="--c:#9c9c9c"></i>`#9c9c9c` | name |
+| Separator line in dark lists | `Dark tree separator` | <i class="sw" style="--c:#565656"></i>`#565656` | name |
 
 ## Controls
 
 | Role | Key | Stock value | Evidence |
 |---|---|---|---|
-| Push button face | `Button background` | <i class="sw" style="--c:#3b3b3b80"></i>`#3b3b3b80` | file; does not explain the screen, see below |
-| Push button face, pressed | `Pressed button background` | <i class="sw" style="--c:#28282880"></i>`#28282880` | file |
-| View toggle, selected | `Pressed view button background` | <i class="sw" style="--c:#373737"></i>`#373737` | file |
-| Light value box (Settings) | `Field background` | <i class="sw" style="--c:#d1d1d1"></i>`#d1d1d1` | screen and file |
-| Number field value bar | `Number field bar background` | <i class="sw" style="--c:#e57e0e"></i>`#e57e0e` | file |
-| Knob value arc | `Knob Value Color` | <i class="sw" style="--c:#ff7d0f"></i>`#ff7d0f` | screen and file |
-| Knob outline | `Knob Stroke` | <i class="sw" style="--c:#232323"></i>`#232323` | file |
-| Scrollbar handle (classic) | `Scrollbar` | <i class="sw" style="--c:#787878"></i>`#787878` | file |
-| Close button hover | `Close button mouse over background` | <i class="sw" style="--c:#0000005a"></i>`#0000005a` | file |
+| Push button face | `Button background` | <i class="sw" style="--c:#3b3b3b80"></i>`#3b3b3b80` | name; does not explain the screen, see below |
+| Push button face, pressed | `Pressed button background` | <i class="sw" style="--c:#28282880"></i>`#28282880` | name |
+| View toggle, selected | `Pressed view button background` | <i class="sw" style="--c:#373737"></i>`#373737` | name |
+| Light value box (Settings) | `Field background` | <i class="sw" style="--c:#d1d1d1"></i>`#d1d1d1` | screen |
+| Number field value bar | `Number field bar background` | <i class="sw" style="--c:#e57e0e"></i>`#e57e0e` | name |
+| Knob value arc | `Knob Value Color` | <i class="sw" style="--c:#ff7d0f"></i>`#ff7d0f` | screen |
+| Knob outline | `Knob Stroke` | <i class="sw" style="--c:#232323"></i>`#232323` | name |
+| Scrollbar handle (classic) | `Scrollbar` | <i class="sw" style="--c:#787878"></i>`#787878` | name |
+| Close button hover | `Close button mouse over background` | <i class="sw" style="--c:#0000005a"></i>`#0000005a` | name |
 
 The plain button is not settled. Its face on screen is a vertical gradient that no key explains: "Button
 background" is `#3b3b3b` at half alpha and does not give the measured colour over Grey 5. Which key the button
@@ -97,11 +91,11 @@ really uses is not established.
 | Role | Key | Stock value | Evidence |
 |---|---|---|---|
 | Lit toggle, selected segment, active view, value line | `Accent (default)` | <i class="sw" style="--c:#ff8713"></i>`#ff8713` | screen |
-| Implicit on (subtle accent) | `Implicit On (subtle)` | <i class="sw" style="--c:#e47611"></i>`#e47611` | file |
-| Text on a lit control | `Dark Text` | <i class="sw" style="--c:#000000"></i>`#000000` | screen and file |
-| Drop indicator | `Drop Indicator` | <i class="sw" style="--c:#ffffff"></i>`#ffffff` | file |
-| Toggle icon under the mouse | `Mouse Over Toggle Icon` | <i class="sw" style="--c:#bababa"></i>`#bababa` | file |
-| Selected row in a dark list, list not focused | `Dark tree background (standby selected)` | <i class="sw" style="--c:#2c3b45"></i>`#2c3b45` | file |
+| Implicit on (subtle accent) | `Implicit On (subtle)` | <i class="sw" style="--c:#e47611"></i>`#e47611` | name |
+| Text on a lit control | `Dark Text` | <i class="sw" style="--c:#000000"></i>`#000000` | screen |
+| Drop indicator | `Drop Indicator` | <i class="sw" style="--c:#ffffff"></i>`#ffffff` | name |
+| Toggle icon under the mouse | `Mouse Over Toggle Icon` | <i class="sw" style="--c:#bababa"></i>`#bababa` | name |
+| Selected row in a dark list, list not focused | `Dark tree background (standby selected)` | <i class="sw" style="--c:#2c3b45"></i>`#2c3b45` | name |
 
 Bitwig has a second, blue accent, "Accent (hitech)" <i class="sw" style="--c:#3ebaff"></i>`#3ebaff`. The transport
 numbers and the playhead marker are close to it on screen, but neither is an exact match, so it is unconfirmed.
@@ -110,14 +104,14 @@ numbers and the playhead marker are close to it on screen, but neither is an exa
 
 | Role | Key | Stock value | Evidence |
 |---|---|---|---|
-| Primary text: names, button labels | `Light Text` | <i class="sw" style="--c:#ffffff"></i>`#ffffff` | screen and file |
+| Primary text: names, button labels | `Light Text` | <i class="sw" style="--c:#ffffff"></i>`#ffffff` | screen |
 | Secondary text: labels, ruler numbers, status bar | `Medium Light Text` | <i class="sw" style="--c:#ffffffb4"></i>`#ffffffb4` | screen |
-| Dimmed text: hints, placeholder | `Subtle Light Text` | <i class="sw" style="--c:#ffffff78"></i>`#ffffff78` | screen and file |
-| Menu item text | `Menu text` | <i class="sw" style="--c:#ffffff"></i>`#ffffff` | screen and file |
+| Dimmed text: hints, placeholder | `Subtle Light Text` | <i class="sw" style="--c:#ffffff78"></i>`#ffffff78` | screen |
+| Menu item text | `Menu text` | <i class="sw" style="--c:#ffffff"></i>`#ffffff` | screen |
 | Menu shortcut text | `Menu Icon` | <i class="sw" style="--c:#c3c3c3"></i>`#c3c3c3` | screen |
-| Typed user input text | `User input text` | <i class="sw" style="--c:#ff8200"></i>`#ff8200` | file |
-| Error text | `Error Text` | <i class="sw" style="--c:#ff3232c8"></i>`#ff3232c8` | file |
-| Text in dark lists | `Dark tree text` | <i class="sw" style="--c:#ffffff"></i>`#ffffff` | screen and file |
+| Typed user input text | `User input text` | <i class="sw" style="--c:#ff8200"></i>`#ff8200` | name |
+| Error text | `Error Text` | <i class="sw" style="--c:#ff3232c8"></i>`#ff3232c8` | name |
+| Text in dark lists | `Dark tree text` | <i class="sw" style="--c:#ffffff"></i>`#ffffff` | screen |
 
 "Medium Light Text" and "Subtle Light Text" are white with alpha (`b4` and `78`). They get their grey from the
 surface behind them.
@@ -126,37 +120,37 @@ surface behind them.
 
 | Role | Key | Stock value | Evidence |
 |---|---|---|---|
-| Record arm, lit | `Record button color` | <i class="sw" style="--c:#ec0808"></i>`#ec0808` | file |
-| Monitoring toggle, lit | `Monitoring buttons color` | <i class="sw" style="--c:#cfc500"></i>`#cfc500` | file |
-| Automation override indicator | `User Automation Override Color` | <i class="sw" style="--c:#27d927"></i>`#27d927` | file |
-| Track automation button | `Track Automation Button Color` | <i class="sw" style="--c:#4f9ddb"></i>`#4f9ddb` | file |
-| Clip automation button | `Clip Automation Button Color` | <i class="sw" style="--c:#d93232"></i>`#d93232` | file |
-| Add-modulation button | `Add Modulation Button Color` | <i class="sw" style="--c:#bb33b1"></i>`#bb33b1` | file |
-| Send knob value, pre fader | `Send (pre) value color` | <i class="sw" style="--c:#4df4ff"></i>`#4df4ff` | file |
-| Send knob value, post fader | `Send (post) value color` | <i class="sw" style="--c:#ffe019"></i>`#ffe019` | file |
-| Level meter | `Meter Normal` | <i class="sw" style="--c:#8ccb2a"></i>`#8ccb2a` | file |
-| Level meter, clipping | `Meter Clipping` | <i class="sw" style="--c:#ff0000"></i>`#ff0000` | file |
-| Level meter, track muted | `Meter Muted` | <i class="sw" style="--c:#979797"></i>`#979797` | file |
-| Progress bar | `Progress bar` | <i class="sw" style="--c:#5cbcff"></i>`#5cbcff` | file |
+| Record arm, lit | `Record button color` | <i class="sw" style="--c:#ec0808"></i>`#ec0808` | name |
+| Monitoring toggle, lit | `Monitoring buttons color` | <i class="sw" style="--c:#cfc500"></i>`#cfc500` | name |
+| Automation override indicator | `User Automation Override Color` | <i class="sw" style="--c:#27d927"></i>`#27d927` | name |
+| Track automation button | `Track Automation Button Color` | <i class="sw" style="--c:#4f9ddb"></i>`#4f9ddb` | name |
+| Clip automation button | `Clip Automation Button Color` | <i class="sw" style="--c:#d93232"></i>`#d93232` | name |
+| Add-modulation button | `Add Modulation Button Color` | <i class="sw" style="--c:#bb33b1"></i>`#bb33b1` | name |
+| Send knob value, pre fader | `Send (pre) value color` | <i class="sw" style="--c:#4df4ff"></i>`#4df4ff` | name |
+| Send knob value, post fader | `Send (post) value color` | <i class="sw" style="--c:#ffe019"></i>`#ffe019` | name |
+| Level meter | `Meter Normal` | <i class="sw" style="--c:#8ccb2a"></i>`#8ccb2a` | name |
+| Level meter, clipping | `Meter Clipping` | <i class="sw" style="--c:#ff0000"></i>`#ff0000` | name |
+| Level meter, track muted | `Meter Muted` | <i class="sw" style="--c:#979797"></i>`#979797` | name |
+| Progress bar | `Progress bar` | <i class="sw" style="--c:#5cbcff"></i>`#5cbcff` | name |
 
 ## Lists and menus
 
 | Role | Key | Stock value | Evidence |
 |---|---|---|---|
-| Menu and popup background | `Menu background` | <i class="sw" style="--c:#3f3f3f"></i>`#3f3f3f` | screen and file |
+| Menu and popup background | `Menu background` | <i class="sw" style="--c:#3f3f3f"></i>`#3f3f3f` | screen |
 | Menu and popup outline | `Menu stroke` | <i class="sw" style="--c:#272727"></i>`#272727` | screen |
-| Menu separator line | `Menu separator` | <i class="sw" style="--c:#8c8c8c"></i>`#8c8c8c` | file |
-| Selected row in dark lists | `Dark tree background (selected)` | <i class="sw" style="--c:#387097"></i>`#387097` | file |
-| Light list row background | `List Item Background` | <i class="sw" style="--c:#d1d1d1"></i>`#d1d1d1` | file |
-| Light tree row, selected | `Selected Tree Item Background` | <i class="sw" style="--c:#9e9e9e"></i>`#9e9e9e` | file |
+| Menu separator line | `Menu separator` | <i class="sw" style="--c:#8c8c8c"></i>`#8c8c8c` | name |
+| Selected row in dark lists | `Dark tree background (selected)` | <i class="sw" style="--c:#387097"></i>`#387097` | name |
+| Light list row background | `List Item Background` | <i class="sw" style="--c:#d1d1d1"></i>`#d1d1d1` | name |
+| Light tree row, selected | `Selected Tree Item Background` | <i class="sw" style="--c:#9e9e9e"></i>`#9e9e9e` | name |
 
 ## Timeline
 
 | Role | Key | Stock value | Evidence |
 |---|---|---|---|
-| Time selection fill | `Time Selection Fill` | <i class="sw" style="--c:#7dc3d05d"></i>`#7dc3d05d` | file |
-| Time selection outline | `Time Selection Stroke` | <i class="sw" style="--c:#f7f7f7"></i>`#f7f7f7` | file |
-| Loop region shade | `Loop Region Background` | <i class="sw" style="--c:#ffffff32"></i>`#ffffff32` | file |
+| Time selection fill | `Time Selection Fill` | <i class="sw" style="--c:#7dc3d05d"></i>`#7dc3d05d` | name |
+| Time selection outline | `Time Selection Stroke` | <i class="sw" style="--c:#f7f7f7"></i>`#f7f7f7` | name |
+| Loop region shade | `Loop Region Background` | <i class="sw" style="--c:#ffffff32"></i>`#ffffff32` | name |
 
 That is 60 roles with a key.
 
@@ -202,23 +196,23 @@ run-time names, so the loader should accept them, but nobody has tested it.
 - A key for: lit solo (sampled `#d9d004`), lit mute (none on any screenshot), the playhead (sampled `#44beff`),
   the hover state of ordinary buttons, disabled or dimmed controls.
 - The key of the plain button face, and of the hovered menu row (sampled `#c8c8c8`).
-- Which widgets draw from the run-time theme and which from `default.theme`.
 - The stored track palette values.
 - Tooltips, lit mute, time selections, loop region, meters with signal and light lists were not on any
-  screenshot: their rows above rest on the file only.
+  screenshot: their rows above rest on the key's name only.
 
 ### C1. Use the run-time key names
 
 **Should**
 
-A mod can look up only the 261 names of the run-time theme. A name copied from `default.theme` may not exist
-there, or may hold another value.
+A mod can look up only the 261 names of the run-time theme. They are defined in Bitwig's code.
 
 - **Do:** take key names from the tables on this page, and keep a fallback for a name a theme lacks.
-- **Don't:** look up "Panel body", "On" or "Selection": they exist only in the theme file.
+- **Don't:** take a name or a value from the file `themes/default.theme` in Bitwig's Resources folder. No code in
+  Bitwig 6.1.10 names that file. 97 of the 261 run-time names are missing from it and 91 more hold another value
+  there.
 
-**Example:** "Window background" is `#0f0f0f` at run time and `#2e2e2e` in `default.theme`. The panels on screen
-match the run-time greys, not the file's "Panel body" `#464646`.
+**Example:** the file has "Panel body" `#464646`, which a mod cannot look up, and "Window background" `#2e2e2e`,
+which is `#0f0f0f` in Bitwig. The panels on screen match the run-time greys.
 
 ### C2. Never copy a colour from a screenshot
 
@@ -256,7 +250,7 @@ Lit toggles, the selected segment and the active view are all drawn in "Accent (
 is [L3](look.md#l3-use-one-accent-and-keep-cursor-selection-and-playhead-apart).
 
 - **Do:** read "Accent (default)" for what is on, and put "Dark Text" on it.
-- **Don't:** invent an orange, or use the theme file's "On" `#d8720f`.
+- **Don't:** invent an orange.
 
 **Example:** the lit Peak/RMS segment in Settings is "Accent (default)" with black text. The same key colours
 the ARRANGE label in the status bar.
