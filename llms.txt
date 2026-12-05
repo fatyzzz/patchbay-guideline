@@ -7,7 +7,7 @@
 - [Patchbay mod guideline](https://fatyzzz.github.io/patchbay-guideline/index.html): rules overview
 - [Where things go](https://fatyzzz.github.io/patchbay-guideline/place.html): rules P1, P2, P3, P4, P5, P6, P7
 - [Project data and safety](https://fatyzzz.github.io/patchbay-guideline/data.html): rules D1, D2, D3, D4, D5, D6, D7, D8, D9
-- [Look](https://fatyzzz.github.io/patchbay-guideline/look.html): rules L1, L2, L3, L4, L5, L6, L7, L8
+- [Look](https://fatyzzz.github.io/patchbay-guideline/look.html): rules L1, L3, L4, L5, L6, L7, L8
 - [Colour](https://fatyzzz.github.io/patchbay-guideline/colour.html): rules C1, C2, C3, C4, C5, C6, C7, C8, C9, C10
 - [Type](https://fatyzzz.github.io/patchbay-guideline/type.html): rules T1, T2, T3, T4, T5
 - [Metrics](https://fatyzzz.github.io/patchbay-guideline/metrics.html): rules M1, M2, M3, M4, M5, M6, M7

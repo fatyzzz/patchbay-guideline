@@ -360,26 +360,9 @@ Users pick a theme, often a third-party one. Hard-coded colours make your panel 
 - **Do:** read theme colours by name at run time, with a fallback for names a theme lacks.
 - **Don't:** hard-code a dark palette and call it Bitwig's.
 
-**Example:** the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) reads names of
-Bitwig's run-time theme, such as "Accent (default)", the Grey steps and "Knob Value Color".
-A missing colour keeps a built-in value shifted to the theme's brightness. It re-reads them while Bitwig runs.
-
-How a third-party theme reaches your mod is in [Themes change keys, not your code](https://fatyzzz.github.io/patchbay-guideline/colour.html#themes-change-keys-not-your-code).
-
-### L2. Use Bitwig fonts and follow the UI scale
-
-**Should**
-
-A different typeface or a fixed pixel size is the fastest way to look foreign, and it breaks on a scaled display.
-
-- **Do:** take fonts from Bitwig's font styles, the monospace one for grids, and derive every size from the UI
-  scale.
-- **Don't:** bundle a font or size things in fixed pixels.
-
 **Example:** the [Tracker](https://github.com/fatyzzz/fatyzzz-tools/tree/main/fatyzzz-tracker) asks for the
-"Fixed Grid FieldFont" style, then "Console", for its grid, and sizes everything from Bitwig's UI font size. Only
-"Console" is one of the 29 run-time styles; the first name is not. On
-Windows and Linux this is untested and the fallback may not be monospace.
+"Console" style for its grid and sizes everything from Bitwig's UI font size. If a theme has no such style, it draws the UI font in fixed cells.
+On Windows and Linux this is untested and "Console" may not be monospace.
 
 ### L3. Use one accent and keep cursor selection and playhead apart
 
@@ -970,8 +953,7 @@ when Bitwig changes its fonts.
 - **Do:** look up one of the 29 run-time styles, with a fallback style for a name that is missing.
 - **Don't:** load a font file by path, or ask for a style name that is not one of the 29.
 
-**Example:** "Console" is a run-time style (Source Code Pro 12). "Fixed Grid FieldFont" is a name from the theme
-file and is not among the 29.
+**Example:** "Console" is a run-time style (Source Code Pro 12). "Fixed Grid FieldFont" is not among the 29.
 
 ### T2. Use Default for labels and values
 

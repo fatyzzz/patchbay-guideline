@@ -164,8 +164,7 @@ when Bitwig changes its fonts.
 - **Do:** look up one of the 29 run-time styles, with a fallback style for a name that is missing.
 - **Don't:** load a font file by path, or ask for a style name that is not one of the 29.
 
-**Example:** "Console" is a run-time style (Source Code Pro 12). "Fixed Grid FieldFont" is a name from the theme
-file and is not among the 29.
+**Example:** "Console" is a run-time style (Source Code Pro 12). "Fixed Grid FieldFont" is not among the 29.
 
 ### T2. Use Default for labels and values
 
